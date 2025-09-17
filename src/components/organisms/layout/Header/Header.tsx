@@ -27,7 +27,7 @@ const Header = () => {
         <p className={styles.navItem}>About</p>
       </nav>
       <div className={styles.languageSelector}>
-        en <ChevronDown />
+        <p>en</p> <ChevronDown width={16} height={16} />
       </div>
     </header>
   );

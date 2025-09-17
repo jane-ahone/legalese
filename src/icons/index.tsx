@@ -55,12 +55,12 @@ const Menu = () => {
     </svg>
   );
 };
-const ChevronDown = () => {
+const ChevronDown = ({ width = 26, height = 24 }) => {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
-      width="26"
-      height="24"
+      width={width}
+      height={height}
       viewBox="0 0 26 24"
       fill="none"
     >

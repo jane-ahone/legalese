@@ -4,10 +4,30 @@ import styles from "./page.module.css";
 
 export default function Home() {
   return (
-    <div>
+    <>
       <Header />
+
+      {/* Hero */}
+
       <section className={styles.hero}>
-        <div className={styles.heroBlur}></div>
+        <div className={styles.heroBlur}>
+          <h1 className={styles.heroTitle}>Legalese</h1>
+          <h2 className={styles.heroSubtitle}>
+            Find Any Law in the Cameroonian Penal Code
+          </h2>
+          <p className={styles.heroDescription}>
+            Search through the complete penal code quickly and easily.
+          </p>
+          <p className={styles.heroDescription}>
+            No more flipping through thick books or hundred page PDFs
+          </p>
+          <p className={styles.heroDisclaimer}>
+            This is not legal advice - purely a reference tool for reading
+            actual legal text
+          </p>
+          <button className={styles.heroButton}>Get started</button>
+        </div>
+
         <Image
           src="/Monument.png"
           alt="Image of the Reunification Monument"
@@ -16,6 +36,6 @@ export default function Home() {
           className={styles.heroImg}
         />
       </section>
-    </div>
+    </>
   );
 }
