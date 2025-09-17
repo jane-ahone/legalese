@@ -1,23 +1,35 @@
-import { ChevronDown, Menu } from "@/icons";
-import React from "react";
+import { Menu, ChevronDown } from "@/icons";
+import styles from "./header.module.css";
 
-const HeaderSub = () => {
+const Header = () => {
   return (
-    <header>
-      <nav>
-        <Menu />
-        <p>Menu</p>
+    <header className={styles.header}>
+      <nav className={styles.navPrimary} aria-label="Main menu">
+        <button className={styles.menuButton}>
+          <Menu />
+          <span className={styles.menuLabel}>Menu</span>
+        </button>
       </nav>
-      <h1>Legalese</h1>
-      <nav>
-        <p>About</p>
-        <p>Search Laws</p>
+
+      <h1 className={styles.title}>Legalese</h1>
+
+      <nav className={styles.navSecondary} aria-label="Secondary menu">
+        <ul className={styles.navList}>
+          <li className={styles.navItem}>
+            <a href="#about">About</a>
+          </li>
+          <li className={styles.navItem}>
+            <a href="#search-laws">Search Laws</a>
+          </li>
+        </ul>
+        
+          <button className={styles.languageButton}>
+            en <ChevronDown width={16} height={16} />
+          </button>
+   
       </nav>
-      <div>
-        en <ChevronDown />
-      </div>
     </header>
   );
 };
 
-export default HeaderSub;
+export default Header;
