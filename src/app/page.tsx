@@ -4,6 +4,7 @@ import styles from "./page.module.css";
 import Link from "next/link";
 import DescriptionCard from "@/components/templates/descriptionCard";
 import DescriptionCards from "@/components/templates/descriptionCard";
+import Card from "@/components/organisms/Card";
 
 const data = [
   {
@@ -65,6 +66,20 @@ export default function Home() {
       <DescriptionCards data={data} />
 
       {/* Quick Access section */}
+
+      <section className="py-20 bg-gray-100">
+        <div className="container mx-auto px-6">
+          <h2 className="text-4xl md:text-5xl font-serif font-bold text-center mb-12">
+            Quick Access to Popular Sections
+          </h2>
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+            <Card />
+            <Card />
+            <Card />
+            <Card />
+          </div>
+        </div>
+      </section>
     </>
   );
 }
