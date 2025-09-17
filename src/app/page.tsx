@@ -2,6 +2,26 @@ import Header from "@/components/organisms/layout/Header/Header";
 import Image from "next/image";
 import styles from "./page.module.css";
 import Link from "next/link";
+import DescriptionCard from "@/components/templates/descriptionCard";
+import DescriptionCards from "@/components/templates/descriptionCard";
+
+const data = [
+  {
+    title: "Browse by Category",
+    subtitle: " Organized Like the Official Code",
+    desc: "All sections arranged exactly as they appear in the official penal code, from preliminary provisions to specific offenses.",
+  },
+  {
+    title: "Find Any Section Fast",
+    subtitle: " Organized Like the Official Code",
+    desc: "Search by keywords, offense names, or section numbers. Get to the exact law you need in seconds.",
+  },
+  {
+    title: "Quick Navigation",
+    subtitle: "Jump Around Easily ",
+    desc: "Bookmark sections, go back to previous searches, and move between related laws without losing your place",
+  },
+];
 
 export default function Home() {
   return (
@@ -26,7 +46,9 @@ export default function Home() {
             This is not legal advice - purely a reference tool for reading
             actual legal text
           </p>
-          <Link href='/penal'><button className={styles.heroButton}>Get Started</button></Link>
+          <Link href="/penal">
+            <button className={styles.heroButton}>Get Started</button>
+          </Link>
         </div>
 
         <Image
@@ -37,6 +59,12 @@ export default function Home() {
           className={styles.heroImg}
         />
       </section>
+
+      {/* Description section */}
+
+      <DescriptionCards data={data} />
+
+      {/* Quick Access section */}
     </>
   );
 }
