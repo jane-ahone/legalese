@@ -32,3 +32,7 @@ h5,
 h6 {
   font-family: "Playfair Display", serif;
 }
+
+svg{
+  display: inline-block;
+}

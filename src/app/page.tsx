@@ -1,6 +1,7 @@
 import Header from "@/components/organisms/layout/Header/Header";
 import Image from "next/image";
 import styles from "./page.module.css";
+import Link from "next/link";
 
 export default function Home() {
   return (
@@ -25,7 +26,7 @@ export default function Home() {
             This is not legal advice - purely a reference tool for reading
             actual legal text
           </p>
-          <button className={styles.heroButton}>Get started</button>
+          <Link href='/penal'><button className={styles.heroButton}>Get Started</button></Link>
         </div>
 
         <Image

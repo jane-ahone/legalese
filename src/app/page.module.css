@@ -38,15 +38,14 @@
 .heroDescription {
   font-size: 1.25rem;
   font-weight: 400;
-  line-height: 2.25; 
+  line-height: 2.25;
 }
 
 .heroDisclaimer {
   font-size: 0.875rem;
   font-style: italic;
-  line-height: 2.5; 
+  line-height: 2.5;
 }
-
 
 .heroButton {
   margin-top: 3rem;
@@ -54,7 +53,7 @@
   background: #fff;
   cursor: pointer;
   padding: 0.7rem 2.875rem;
-  transition: background 0.3s ease;
+  transition: color background 0.3s ease;
 
   /* Text styling */
 
@@ -64,5 +63,5 @@
 }
 
 .heroButton:hover {
-  background: #0059c9;
+  background: #ffffff79
 }
