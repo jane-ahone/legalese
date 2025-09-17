@@ -1,0 +1,64 @@
+/* Header.module.css */
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  border-bottom: 1px solid #e5e7eb; /* light gray */
+  position: sticky;
+  top: 0;
+  background: transparent;
+  transition: all 0.3s ease;
+  z-index: 1000;
+}
+
+.scrolled {
+  background: var(--app-brown);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+  color: white !important;
+}
+
+.logo {
+  color: #111827; /* near-black */
+  font-size: 2.25rem;
+  font-style: normal;
+  font-weight: 800;
+}
+
+.nav {
+  display: flex;
+  gap: 4.5rem;
+}
+
+.navItem {
+  font-size: 1rem;
+  color: #374151; /* gray-700 */
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  transition: color 0.2s ease-in-out;
+}
+
+.navItem:hover {
+  color: #111827;
+}
+
+.languageSelector {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.95rem;
+  color: #374151;
+  cursor: pointer;
+}
+
+.languageSelector:hover {
+  color: #111827;
+}
+
+.icon {
+  width: 1rem;
+  height: 1rem;
+}

@@ -10,9 +10,9 @@ const ChevronRight = () => {
       <path
         d="M9 18L15 12L9 6"
         stroke="#757575"
-        stroke-width="2.5"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeWidth="2.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
     </svg>
   );
@@ -29,9 +29,9 @@ const ExternalLink = () => {
       <path
         d="M18 11.8402V17.2657C18 17.7453 17.7893 18.2053 17.4142 18.5445C17.0391 18.8837 16.5304 19.0742 16 19.0742H5C4.46957 19.0742 3.96086 18.8837 3.58579 18.5445C3.21071 18.2053 3 17.7453 3 17.2657V7.31888C3 6.83924 3.21071 6.37923 3.58579 6.04007C3.96086 5.70091 4.46957 5.51037 5 5.51037H11M15 2.79761H21M21 2.79761V8.22314M21 2.79761L10 12.7444"
         stroke="#1E1E1E"
-        stroke-width="2.5"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeWidth="2.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
     </svg>
   );
@@ -48,9 +48,9 @@ const Menu = () => {
       <path
         d="M4 16H28M4 8H28M4 24H28"
         stroke="#F3F3F3"
-        stroke-width="3"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeWidth="3"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
     </svg>
   );
@@ -67,9 +67,9 @@ const ChevronDown = () => {
       <path
         d="M6.75 9L13.0227 15L19.2955 9"
         stroke="#F3F3F3"
-        stroke-width="2"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
     </svg>
   );
@@ -86,9 +86,9 @@ const X = () => {
       <path
         d="M23.1206 8.00917L8.08709 22.9723M8.10547 7.99072L23.1022 22.9907"
         stroke="#1E1E1E"
-        stroke-width="2.5"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeWidth="2.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
     </svg>
   );

@@ -1,0 +1,13 @@
+.hero {
+  max-height: 100vh;
+}
+
+.heroBlur {
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(3.5px);
+}
+
+.heroImg {
+  height: 100vh;
+  object-fit: cover;
+}
