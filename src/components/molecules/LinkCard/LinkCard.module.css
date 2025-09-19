@@ -1,0 +1,31 @@
+.section {
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem;
+  border-radius: 1rem;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  font-family: Arial, sans-serif;
+}
+
+.externalLink {
+  align-self: self-end;
+  cursor: pointer;
+  transition: fill 0.2s ease;
+}
+
+.externalLink:hover {
+  /* fill: #0051a3; */
+}
+
+.chapterTitle {
+  font-size: 1.1rem;
+  font-weight: bold;
+  margin-bottom: 0.5rem;
+  color: #222;
+}
+
+.chapterContent {
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: #555;
+}

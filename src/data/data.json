@@ -1,0 +1,214 @@
+ [
+  {
+    "book_id": 1,
+    "parts": [
+      {
+        "part_num": 1,
+        "title": "null",
+        "chapters": [
+          {
+            "chap_num": 1,
+            "title": "PRELIMINARY PROVISIONS"
+          },
+          {
+            "chap_num": 2,
+            "title": "APPLICATION OF CRIMINAL LAW IN TIME"
+          },
+          {
+            "chap_num": 3,
+            "title": "APPLICATION IN SPACE"
+          },
+          {
+            "chap_num": 4,
+            "title": "FOREIGN CRIMINAL LAW AND JUDGMENTS"
+          }
+        ]
+      },
+      {
+        "part_num": 2,
+        "title": "punishment and prevention",
+        "chapters": [
+          {
+            "chap_num": 1,
+            "title": "PRELIMINARY PROVISIONS"
+          },
+          {
+            "chap_num": 2,
+            "title": "PRINCIPAL PENALTIES"
+          },
+          {
+            "chap_num": 3,
+            "title": "ACCESSORY PENALTIES"
+          },
+          {
+            "chap_num": 4,
+            "title": "PREVENTIVE MEASURES"
+          },
+          {
+            "chap_num": 5,
+            "title": "RECOGNIZANCE"
+          },
+          {
+            "chap_num": 6,
+            "title": "CONCURRENT AND CONSECUTIVE SENTENCES"
+          },
+          {
+            "chap_num": 7,
+            "title": "SUSPENSION AND REMISSION OF SENTENCE"
+          },
+          {
+            "chap_num": 8,
+            "title": "EXPUNGEMENT OF THE CONVICTION"
+          }
+        ]
+      },
+      {
+        "part_num": 3,
+        "title": "criminal responsibilities of natural persons and corporate bodies",
+        "chapters": [
+          {
+            "chap_num": 1,
+            "title": "GENERAL PROVISIONS"
+          },
+          {
+            "chap_num": 2,
+            "title": "IRRESPONSIBILITY AND DIMINISHED RESPONSIBILITY"
+          },
+          {
+            "chap_num": 3,
+            "title": "AGGRAVATION OF CRIMINAL RESPONSIBILITY OF NATURAL PERSONS AND CORPORATE BODIES"
+          },
+          {
+            "chap_num": 4,
+            "title": "MITIGATION AND SELECTION OF SENTENCE"
+          },
+          {
+            "chap_num": 5,
+            "title": "ATTEMPT AND CONSPIRACY"
+          },
+          {
+            "chap_num": 6,
+            "title": "PARTICIPATION"
+          }
+        ]
+      },
+      {
+        "part_num": 4,
+        "title": "state laws",
+        "chapters": [
+          {
+            "chap_num": -1,
+            "title": "null"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "book_id": 2,
+    "parts": [
+      {
+        "part_num": 1,
+        "title": "felonies and misdemeanours against the state",
+        "chapters": [
+          {
+            "chap_num": 1,
+            "title": "THE SECURITY OF THE STATE"
+          },
+          {
+            "chap_num": 2,
+            "title": "OFFENCES AGAINST THE CONSTITUTION"
+          },
+          {
+            "chap_num": 3,
+            "title": "OFFENCES COMMITTED BY PUBLIC SERVANTS."
+          },
+          {
+            "chap_num": 4,
+            "title": "OFFENCES AGAINST PUBLIC AUTHORITY"
+          },
+          {
+            "chap_num": 5,
+            "title": "OFFENCES AGAINST STATE GUARANTEES"
+          }
+        ]
+      },
+      {
+        "part_num": 2,
+        "title": "felonies and misdemeanours against the general interest",
+        "chapters": [
+          {
+            "chap_num": 1,
+            "title": "PUBLIC SAFETY"
+          },
+          {
+            "chap_num": 2,
+            "title": "OFFENCES AGAINST PUBLIC PEACE"
+          },
+          {
+            "chap_num": 3,
+            "title": "PUBLIC ECONOMY"
+          },
+          {
+            "chap_num": 4,
+            "title": "PUBLIC HEALTH"
+          },
+          {
+            "chap_num": 5,
+            "title": "PUBLIC DECENCY"
+          },
+          {
+            "chap_num": 6,
+            "title": "PUBLIC WORSHIP"
+          }
+        ]
+      },
+      {
+        "part_num": 3,
+        "title": "felonies and misdemeanours against private interest",
+        "chapters": [
+          {
+            "chap_num": 1,
+            "title": "THE PERSON"
+          },
+          {
+            "chap_num": 2,
+            "title": "PRIVATE LIBERTY AND TRANQUILITY"
+          },
+          {
+            "chap_num": 3,
+            "title": "CONFIDENCE"
+          },
+          {
+            "chap_num": 4,
+            "title": "PROPERTY"
+          },
+          {
+            "chap_num": 4,
+            "title": "CHILDREN AND THE FAMILY RIGHTS"
+          }
+        ]
+      },
+      {
+        "part_num": 4,
+        "title": "simple offences",
+        "chapters": [
+          {
+            "chap_num": -1,
+            "title": "null"
+          }
+        ]
+      },
+      {
+        "part_num": 5,
+        "title": "transitional and final provisions",
+        "chapters": [
+          {
+            "chap_num": -1,
+            "title": "null"
+          }
+        ]
+      }
+    ]
+  }
+]

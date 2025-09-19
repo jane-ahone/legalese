@@ -1,16 +1,18 @@
 .container {
-  display: flex;
-  padding: 2rem;
+  display: grid;
+  grid-template-columns: 0.25fr 1fr;
   min-height: 100vh;
 }
 .section {
   padding: 1.5rem;
-  background-color: #fdfdfd;
-  border-radius: 8px;
-  border: 1px solid #e0e0e0;
   margin-bottom: 1.5rem;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
-  font-family: Arial, sans-serif;
+}
+
+.cardSection {
+  margin: 2rem 0 0 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
 }
 
 .bookTitle {
