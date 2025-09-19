@@ -1,6 +1,8 @@
 import { ChevronRight } from "@/icons";
 import styles from "./sidebarmain.module.css";
+import data from "@/data/data.json";
 
+console.log("Penal partitions", data);
 const Options = () => {
   return (
     <li className={styles.linkItem}>
