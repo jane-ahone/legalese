@@ -1,17 +1,21 @@
-.penalContainer{
-  background: rgba(0, 0, 0, 0.8);
-  position: relative;
-  z-index: 100;
+.penalContainer {
+  padding: 2rem;
 }
 
-
+.penalModal {
+  background: rgba(0, 0, 0, 0.8);
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+}
 
 .penal {
   /* max-width: 900px; */
   margin: 0 auto;
   color: #333;
-
-  
 }
 
 .headerTitle {
@@ -21,6 +25,7 @@
   font-size: 6rem;
   font-style: italic;
   font-weight: 800;
+  margin: 3rem 0 1rem 0;
 }
 
 .headerDesc {
@@ -49,10 +54,9 @@
   color: #000;
   font-family: "Playfair Display";
   font-size: 4rem;
-  font-style: normal;
   font-weight: 500;
-  line-height: normal;
   color: #222;
+  text-decoration: underline;
 }
 
 .sectionDesc {

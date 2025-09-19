@@ -1,15 +1,28 @@
 .sidebarContainer {
   position: absolute;
-  top: 2rem;
+  top: 4rem;
   padding: 0 0 0 2rem;
 }
 
-.sidebar {
+.sidebarContent {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  height: 750px;
+}
+
+.navPrimary,
+.navSecondary {
+  overflow-y: scroll;
   width: 100%;
   background-color: #f9f9f9;
   border-right: 1px solid #ddd;
-  border-radius: 0.5rem;
+  border-radius: 0.5rem 0 0 0.5rem;
   padding: 2rem;
+}
+
+.navSecondary {
+  border-radius: 0 0.5rem 0.5rem 0;
+  background: #edefee;
 }
 .exitIcon {
   width: 2.81531rem;
@@ -35,6 +48,7 @@
   font-family: Geist Mono;
   font-size: 0.75rem;
   font-weight: 700;
+  cursor: pointer;
   transition: color 0.2s ease-in-out;
 }
 
@@ -50,6 +64,7 @@
 }
 
 .linkItem {
+  position: relative;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -80,6 +95,12 @@
   font-size: 0.9rem;
   margin: 0;
   color: #222;
+}
+
+.linkSubChapter {
+  margin-left: 1rem;
+  font-size: 0.8rem;
+  line-height: 1.75;
 }
 
 .icon {

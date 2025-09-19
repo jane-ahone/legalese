@@ -6,11 +6,12 @@
   align-items: center;
   padding: 1.25rem 2rem;
   border-bottom: 1px solid #95959527; /* light gray */
-  position: fixed;
+  /* position: fixed; */
   top: 0;
   left: 0;
   right: 0;
-  background-color: transparent;
+  /* background-color: transparent; */
+  background-color: var(--app-brown);
   color: white;
   transition: all 0.3s ease;
   z-index: 1000;
@@ -19,7 +20,6 @@
 .scrolled {
   background-color: var(--app-brown);
   box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
- 
 }
 
 .logo {

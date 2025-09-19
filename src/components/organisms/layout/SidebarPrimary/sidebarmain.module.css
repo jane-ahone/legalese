@@ -1,0 +1,41 @@
+.sidebar {
+  width: 40%;
+  background-color: #f9f9f9;
+  border-right: 1px solid #ddd;
+}
+
+.linkList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.linkItem {
+  display: flex;
+  align-items: center;
+  padding: 0.75rem;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.linkItem:hover {
+  background-color: #eee;
+}
+
+.linkContent {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.linkText {
+  font-size: 0.95rem;
+  color: #333;
+  margin: 0;
+}
+
+.bookTitle {
+  font-weight: bold;
+  color: #222;
+}
