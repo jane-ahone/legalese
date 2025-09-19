@@ -1,0 +1,94 @@
+.sidebarContainer {
+  position: absolute;
+  top: 2rem;
+  padding: 0 0 0 2rem;
+}
+
+.sidebar {
+  width: 100%;
+  background-color: #f9f9f9;
+  border-right: 1px solid #ddd;
+  border-radius: 0.5rem;
+  padding: 2rem;
+}
+.exitIcon {
+  width: 2.81531rem;
+  height: 2.80906rem;
+  background-color: white;
+  border-radius: 50%;
+  margin: 0 0 1rem 0;
+}
+
+.header {
+  margin-bottom: 1.5rem;
+  display: grid;
+  justify-items: start;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.bookTitle {
+  font-size: 1rem;
+  font-weight: bold;
+  margin: 0.5rem 0;
+  color: #333;
+  font-family: Geist Mono;
+  font-size: 0.75rem;
+  font-weight: 700;
+  transition: color 0.2s ease-in-out;
+}
+
+.bookTitleSelected {
+  color: #2b986a;
+}
+
+.linkList {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  row-gap: 1rem;
+}
+
+.linkItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem;
+  border-bottom: 1px solid #d9d9d9;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.linkItem:hover {
+  background-color: #eee;
+}
+
+.linkContent {
+  display: flex;
+  flex-direction: column;
+}
+
+.linkNum {
+  font-size: 0.85rem;
+  font-weight: bold;
+  margin: 0;
+  color: #666;
+}
+
+.linkTitle {
+  font-size: 0.9rem;
+  margin: 0;
+  color: #222;
+}
+
+.icon {
+  flex-shrink: 0;
+  color: #999;
+}
+
+@media (min-width: 475px) {
+  .sidebar {
+    width: 350px;
+  }
+}

@@ -1,11 +1,16 @@
 import { Menu, ChevronDown } from "@/icons";
 import styles from "./header.module.css";
+import { Dispatch, SetStateAction } from "react";
 
-const Header = () => {
+interface HeaderProps {
+  setIsOpen: Dispatch<SetStateAction<boolean>>;
+}
+
+const Header = ({ setIsOpen }: HeaderProps) => {
   return (
     <header className={styles.header}>
       <nav className={styles.navPrimary} aria-label="Main menu">
-        <button className={styles.menuButton}>
+        <button onClick={() => setIsOpen(true)} className={styles.menuButton}>
           <Menu />
           <span className={styles.menuLabel}>Menu</span>
         </button>
@@ -22,11 +27,10 @@ const Header = () => {
             <a href="#search-laws">Search Laws</a>
           </li>
         </ul>
-        
-          <button className={styles.languageButton}>
-            en <ChevronDown width={16} height={16} />
-          </button>
-   
+
+        <button className={styles.languageButton}>
+          en <ChevronDown width={16} height={16} />
+        </button>
       </nav>
     </header>
   );

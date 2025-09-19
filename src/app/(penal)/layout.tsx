@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import Footer from "@/components/organisms/layout/Footer/Footer";
-import HeaderSub from "@/components/organisms/layout/HeaderSub/page";
+
 
 export const metadata: Metadata = {
   title: "Create Next App",
@@ -15,8 +15,8 @@ export default function ContentLayout({
 }>) {
   return (
     <>
-      <HeaderSub />
-      <main className="px-9">{children}</main>
+      
+     {children}
     </>
   );
 }

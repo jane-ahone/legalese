@@ -1,7 +1,17 @@
+.penalContainer{
+  background: rgba(0, 0, 0, 0.8);
+  position: relative;
+  z-index: 100;
+}
+
+
+
 .penal {
   /* max-width: 900px; */
   margin: 0 auto;
   color: #333;
+
+  
 }
 
 .headerTitle {

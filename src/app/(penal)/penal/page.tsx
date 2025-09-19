@@ -1,5 +1,10 @@
+'use client'
+
 import Card from "@/components/organisms/Card";
 import styles from "./page.module.css";
+import Sidebar from "@/components/organisms/layout/Sidebar/Sidebar";
+import HeaderSub from "@/components/organisms/layout/HeaderSub/page";
+import { useState } from "react";
 interface SectionDataType {
   title: string;
   desc: string;
@@ -32,8 +37,12 @@ const Section = ({ title, desc }: SectionDataType) => {
 };
 
 const Penal = () => {
+  const [isOpen, setIsOpen] = useState(true);
   return (
+    <main className={styles.penalContainer}>
+    <HeaderSub setIsOpen={setIsOpen} />
     <div className={styles.penal}>
+      {isOpen && <Sidebar setIsOpen={setIsOpen} />}
       <header className={styles.header}>
         <h1 className={styles.headerTitle}>Penal Code</h1>
         <p className={styles.headerDesc}>
@@ -65,6 +74,7 @@ const Penal = () => {
         </div>
       </section>
     </div>
+    </main>
   );
 };
 
