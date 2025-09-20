@@ -24,7 +24,7 @@
 }
 
 .heroTitle {
-  font-size: 5rem;
+  font-size: 5.5rem;
   font-weight: 800;
   margin-bottom: 2rem;
 }
@@ -63,5 +63,5 @@
 }
 
 .heroButton:hover {
-  background: #ffffff79
+  background: #ffffff79;
 }

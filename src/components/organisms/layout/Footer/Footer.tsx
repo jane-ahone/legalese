@@ -7,7 +7,7 @@ const Footer = () => {
       <nav className={styles.navSection} aria-label="Legal documents">
         <ul className={styles.navList}>
           <li className={styles.navItem}>
-            <a className={styles.navLink} href="/penal-code">
+            <a className={styles.navLink} href="/penal">
               Penal Code
             </a>
           </li>
