@@ -10,9 +10,8 @@
 
 .linkItem {
   display: flex;
-  align-items: center;
+  flex-direction: column;
   padding: 0.75rem;
-  border-radius: 6px;
   cursor: pointer;
   transition: background-color 0.2s ease;
 }
@@ -22,7 +21,10 @@
   font-family: Inter;
   font-size: 1.5rem;
   font-weight: 600;
-  line-height: 150%; /* 2.25rem */
+  line-height: 1.75;
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
 }
 
 .linkText {
@@ -31,11 +33,45 @@
   margin: 0;
 }
 
-.bookNum {
-  margin-left: 1rem;
-}
-
 .bookTitle {
   font-weight: bold;
   color: #222;
+}
+
+/* Options*/
+.optionItem {
+  list-style: none;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.75rem;
+  margin: 0.5rem;
+  transition: background 0.2s ease;
+}
+
+.optionItem:hover {
+  background: #f9fafb;
+}
+
+.optionContent {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.optionIcon {
+  flex-shrink: 0;
+  color: #6b7280; /* gray-500 */
+}
+
+.optionText {
+  font-size: 0.875rem;
+  color: #1f2937; /* gray-800 */
+}
+
+.optionNum {
+  font-weight: 600;
+  color: #4f46e5; /* indigo-600 */
+}
+
+.optionTitle {
+  font-weight: 500;
 }

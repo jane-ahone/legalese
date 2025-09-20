@@ -1,8 +1,10 @@
 interface IconProps {
+  width: number;
+  height: number;
   className?: string;
 }
 
-const ChevronRight = ({ width = 24, height = 24 }) => {
+const ChevronRight = ({ width = 24, height = 24, className }: IconProps) => {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -10,6 +12,7 @@ const ChevronRight = ({ width = 24, height = 24 }) => {
       height={height}
       viewBox="0 0 24 24"
       fill="none"
+      className={className}
     >
       <path
         d="M9 18L15 12L9 6"

@@ -1,6 +1,4 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
-import Footer from "@/components/organisms/layout/Footer/Footer";
 import SidebarMain from "@/components/organisms/layout/SidebarPrimary/SidebarMain";
 import HeaderAlternate from "@/components/organisms/layout/HeaderSub/headeralternate";
 
@@ -15,9 +13,9 @@ export default function SidebarLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <div className="px-9 pt-9">
+    <div className="px-6 pt-6">
       <HeaderAlternate />
-      <main className="grid grid-cols-[0.25fr_1fr] min-h-screen">
+      <main className="grid grid-cols-[0.4fr_1fr] min-h-screen">
         <SidebarMain />
         {children}
       </main>

@@ -1,6 +1,5 @@
- [
+[
   {
-    "book_id": 1,
     "parts": [
       {
         "part_num": 1,
@@ -105,7 +104,6 @@
     ]
   },
   {
-    "book_id": 2,
     "parts": [
       {
         "part_num": 1,
