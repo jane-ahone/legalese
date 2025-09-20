@@ -1,0 +1,212 @@
+/* ChapterTemplate.module.css */
+
+.container {
+  display: flex;
+  max-width: 1200px;
+  margin: 0 auto;
+  position: relative;
+}
+
+.chapter {
+  flex: 1;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 2rem;
+  line-height: 1.6;
+  color: #333;
+}
+
+.header {
+  border-bottom: 2px solid #e0e0e0;
+  padding-bottom: 1rem;
+  margin-bottom: 2rem;
+}
+
+.breadcrumb {
+  font-size: 0.9rem;
+  color: #666;
+  margin-bottom: 0.5rem;
+}
+
+.title {
+  font-size: 2.2rem;
+  font-weight: 600;
+}
+
+.content {
+  font-size: 1.1rem;
+}
+
+.lead {
+  font-size: 1.2rem;
+  font-style: italic;
+  color: #444;
+  border-left: 4px solid #8a8a8a;
+  padding-left: 1.5rem;
+  margin: 1.5rem 0;
+}
+
+.section {
+  margin: 2.5rem 0;
+}
+
+.sectionTitle {
+  font-size: 1.6rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid #e8e8e8;
+}
+
+.subsection {
+  margin: 2rem 0;
+  scroll-margin-top: 20px;
+}
+
+.subsectionTitle {
+  font-size: 1.3rem;
+  font-weight: 500;
+  margin-bottom: 0.8rem;
+}
+
+/* Table of Contents Styles */
+.tocSidebar {
+  position: sticky;
+  top: 2rem;
+  align-self: flex-start;
+  width: 250px;
+  margin-left: 2rem;
+  max-height: calc(100vh - 4rem);
+  overflow-y: auto;
+}
+
+.tocContainer {
+  background-color: #f8f9fa;
+  border-radius: 8px;
+  padding: 1.5rem;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.tocTitle {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-top: 0;
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid #ddd;
+}
+
+.tocList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.tocList li {
+  margin-bottom: 0.8rem;
+}
+
+.tocList button {
+  background: none;
+  border: none;
+  text-align: left;
+  padding: 0;
+  cursor: pointer;
+  color: #555;
+  font-size: 0.95rem;
+  transition: color 0.2s ease;
+}
+
+.tocList button:hover {
+  color: #2980b9;
+}
+
+.tocList .active button {
+  color: #2980b9;
+  font-weight: 600;
+}
+
+/* Tags Section Styles */
+.tagsSection {
+  margin: 3rem 0;
+  padding-top: 2rem;
+  border-top: 1px solid #e8e8e8;
+}
+
+.tagsTitle {
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: #2c3e50;
+  margin-bottom: 1.2rem;
+}
+
+.tagsContainer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+}
+
+.tag {
+  background-color: #e8f4fc;
+  color: #2c3e50;
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.tag:hover {
+  background-color: #d1e9f9;
+  transform: translateY(-2px);
+}
+
+/* Responsive design */
+@media (max-width: 1000px) {
+  .container {
+    flex-direction: column;
+  }
+
+  .tocSidebar {
+    position: relative;
+    width: 100%;
+    margin-left: 0;
+    margin-top: 2rem;
+    top: 0;
+  }
+
+  .chapter {
+    padding: 1.5rem;
+  }
+
+  .title {
+    font-size: 1.8rem;
+  }
+
+  .sectionTitle {
+    font-size: 1.4rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .chapter {
+    padding: 1rem;
+  }
+
+  .title {
+    font-size: 1.6rem;
+  }
+
+  .sectionTitle {
+    font-size: 1.3rem;
+  }
+
+  .subsectionTitle {
+    font-size: 1.2rem;
+  }
+
+  .tocContainer {
+    padding: 1rem;
+  }
+}

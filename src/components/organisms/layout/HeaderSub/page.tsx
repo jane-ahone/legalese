@@ -1,6 +1,7 @@
 import { Menu, ChevronDown } from "@/icons";
 import styles from "./header.module.css";
 import { Dispatch, SetStateAction } from "react";
+import Link from "next/link";
 
 interface HeaderProps {
   setIsOpen: Dispatch<SetStateAction<boolean>>;
@@ -16,7 +17,9 @@ const Header = ({ setIsOpen }: HeaderProps) => {
         </button>
       </nav>
 
-      <h1 className={styles.title}>Legalese</h1>
+      <h1 className={styles.title}>
+        <Link href="/">Legalese</Link>
+      </h1>
 
       <nav className={styles.navSecondary} aria-label="Secondary menu">
         <ul className={styles.navList}>

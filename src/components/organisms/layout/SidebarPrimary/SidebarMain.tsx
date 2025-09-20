@@ -51,8 +51,6 @@ function iterate({
     iterating = values.findIndex((element: any) => Array.isArray(element));
     const childPrefix = toSentenceCase(keys[iterating]).slice(0, -1);
 
-    console.log("books/", id, prefix, childPrefix, index);
-
     return (
       <li
         key={index}
@@ -101,7 +99,7 @@ const Options = ({
 }: OptionType) => {
   return (
     <div className={styles.optionContent}>
-      <Link href={id}>
+      <Link href={`/penal/${id}`}>
         <p className={styles.optionText}>
           <span className={styles.optionNum}>
             {prefix} {num}:

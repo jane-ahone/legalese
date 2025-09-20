@@ -1,6 +1,6 @@
-import type { Metadata } from "next";
-import SidebarMain from "@/components/organisms/layout/SidebarPrimary/SidebarMain";
 import HeaderAlternate from "@/components/organisms/layout/HeaderSub/headeralternate";
+import SidebarMain from "@/components/organisms/layout/SidebarPrimary/SidebarMain";
+import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Create Next App",
