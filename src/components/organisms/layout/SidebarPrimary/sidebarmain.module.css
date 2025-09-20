@@ -1,6 +1,8 @@
 .sidebar {
   background-color: #f9f9f9;
   border-right: 1px solid #ddd;
+  overflow-y: scroll;
+  max-height: 100vh;
 }
 
 .linkList {
@@ -23,7 +25,7 @@
   font-weight: 600;
   line-height: 1.75;
   display: flex;
-  gap: 1.5rem;
+  gap: 0.5rem;
   align-items: center;
 }
 
@@ -41,10 +43,18 @@
 /* Options*/
 .optionItem {
   list-style: none;
-  padding: 0.5rem 0.75rem;
-  border-radius: 0.75rem;
-  margin: 0.5rem;
+  padding: 1rem 1rem;
+  margin: 0rem 0.5rem 0 0.5rem;
   transition: background 0.2s ease;
+}
+
+.optionItemBorder {
+  border-left: 2px solid #bdbdbd9a;
+  transition: border 0.2s ease;
+}
+
+.optionItemActive {
+  border-color: #8a8a8a;
 }
 
 .optionItem:hover {
@@ -58,8 +68,12 @@
 }
 
 .optionIcon {
-  flex-shrink: 0;
   color: #6b7280; /* gray-500 */
+  transition: transform 0.2s ease-in-out;
+}
+
+.rotate {
+  rotate: 90deg;
 }
 
 .optionText {
@@ -69,7 +83,7 @@
 
 .optionNum {
   font-weight: 600;
-  color: #4f46e5; /* indigo-600 */
+  color: #504b03; /* indigo-600 */
 }
 
 .optionTitle {
