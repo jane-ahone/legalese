@@ -39,10 +39,24 @@ export default function Header() {
         </ul>
       </nav>
 
-      {/* Language Selector */}
-      <button className={styles.languageSelector} aria-label="Select language">
-        en <ChevronDown width={16} height={16} />
-      </button>
+      <section className={styles.languageSelectorCntr}>
+        {/* Language Selector */}
+        <button
+          className={styles.languageSelector}
+          aria-label="Select language"
+        >
+          <span>en</span>{" "}
+          <ChevronDown
+            className={styles.languageSelectorIcon}
+            width={16}
+            height={16}
+          />
+        </button>
+        <div className={styles.languageOptions}>
+          <button lang="en">en</button>
+          <button lang="fr">fr</button>
+        </div>
+      </section>
     </header>
   );
 }

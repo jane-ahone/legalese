@@ -153,7 +153,7 @@ const Sidebar = ({ setIsOpen, isOpen }: SidebarProps) => {
   if (!isOpen) return null;
 
   return (
-    <aside className={styles.sidebarContainer}>
+    <aside  className={styles.sidebarContainer}>
       <button onClick={() => setIsOpen(false)} className={styles.exitIcon}>
         <X width={24} height={24} />
       </button>

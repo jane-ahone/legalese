@@ -42,19 +42,12 @@
   margin: 0;
   padding: 0;
 }
-
-.navItem a {
-  text-decoration: none;
-  font-size: 1rem;
+.navItem {
+  transition: all 0.5s ease;
 }
 
-.navItem a:hover {
-  color: #000;
-}
-
-.languageSelector {
-  display: flex;
-  align-items: center;
+.navItem:hover {
+  transform: translateY(-2px);
 }
 
 .languageButton {
@@ -65,4 +58,77 @@
   background: none;
   border: none;
   cursor: pointer;
+}
+
+.languageSelectorCntr {
+  position: relative;
+  display: inline-block;
+}
+
+.languageSelector {
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+}
+
+.languageSelector:hover {
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.languageSelector:active {
+  transform: translateY(0);
+}
+
+.languageSelectorCntr:hover .languageSelectorIcon {
+  rotate: 180deg;
+}
+
+.languageOptions {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  margin-top: 0.5rem;
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  background-color: white;
+  color: black;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.5rem;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1),
+    0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  min-width: 20px;
+  opacity: 0;
+  transform: translateY(-10px);
+  visibility: hidden;
+  transition: all 0.2s ease-in-out;
+}
+
+/* Show dropdown when active */
+.languageSelectorCntr:hover .languageOptions {
+  opacity: 1;
+  transform: translateY(0);
+  visibility: visible;
+}
+
+.languageOptions > button {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem;
+  background: transparent;
+  border: none;
+  border-radius: 0.25rem;
+  cursor: pointer;
+  font-size: 0.9rem;
+  color: #374151;
+  transition: all 0.15s ease-in-out;
+  text-align: left;
+}
+
+.languageOptions > button:hover {
+  background: #01060f;
+  color: white;
 }

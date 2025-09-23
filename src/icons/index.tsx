@@ -5,7 +5,12 @@ interface IconProps {
   onClick?: () => void;
 }
 
-const ChevronRight = ({ width = 24, height = 24, className, onClick }: IconProps) => {
+const ChevronRight = ({
+  width = 24,
+  height = 24,
+  className,
+  onClick,
+}: IconProps) => {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -46,12 +51,12 @@ const ExternalLink = ({ className }: IconProps) => {
     </svg>
   );
 };
-const Menu = () => {
+const Menu = ({ width = 32, height = 32 }: IconProps) => {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
-      width="32"
-      height="32"
+      width={width}
+      height={height}
       viewBox="0 0 32 32"
       fill="none"
     >
@@ -65,7 +70,7 @@ const Menu = () => {
     </svg>
   );
 };
-const ChevronDown = ({ width = 26, height = 24 }:IconProps) => {
+const ChevronDown = ({ width = 26, height = 24, className }: IconProps) => {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -73,6 +78,7 @@ const ChevronDown = ({ width = 26, height = 24 }:IconProps) => {
       height={height}
       viewBox="0 0 26 24"
       fill="none"
+      className={className}
     >
       <path
         d="M6.75 9L13.0227 15L19.2955 9"
@@ -84,7 +90,7 @@ const ChevronDown = ({ width = 26, height = 24 }:IconProps) => {
     </svg>
   );
 };
-const X = ({ width = 31, height = 31 }:IconProps) => {
+const X = ({ width = 31, height = 31 }: IconProps) => {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"

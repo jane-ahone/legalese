@@ -12,7 +12,7 @@ const Header = ({ setIsOpen }: HeaderProps) => {
     <header className={styles.header}>
       <nav className={styles.navPrimary} aria-label="Main menu">
         <button onClick={() => setIsOpen(true)} className={styles.menuButton}>
-          <Menu />
+          <Menu width={20} height={20}  />
           <span className={styles.menuLabel}>Menu</span>
         </button>
       </nav>
@@ -31,9 +31,24 @@ const Header = ({ setIsOpen }: HeaderProps) => {
           </li>
         </ul>
 
-        <button className={styles.languageButton}>
-          en <ChevronDown width={16} height={16} />
-        </button>
+        <section className={styles.languageSelectorCntr}>
+          {/* Language Selector */}
+          <button
+            className={styles.languageSelector}
+            aria-label="Select language"
+          >
+            <span>en</span>{" "}
+            <ChevronDown
+              className={styles.languageSelectorIcon}
+              width={16}
+              height={16}
+            />
+          </button>
+          <div className={styles.languageOptions}>
+            <button lang="en">en</button>
+            <button lang="fr">fr</button>
+          </div>
+        </section>
       </nav>
     </header>
   );

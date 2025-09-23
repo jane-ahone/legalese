@@ -6,6 +6,7 @@ import Sidebar from "@/components/organisms/layout/Sidebar/Sidebar";
 import HeaderSub from "@/components/organisms/layout/HeaderSub/page";
 import { useState } from "react";
 import Link from "next/link";
+import clsx from "clsx";
 interface SectionDataType {
   title: string;
   desc: string;
@@ -45,15 +46,19 @@ const Section = ({ title, desc, href }: SectionDataType) => {
 
 const Penal = () => {
   const [isOpen, setIsOpen] = useState(false);
+
   return (
     <main className={styles.penalContainer}>
       <HeaderSub setIsOpen={setIsOpen} />
-      {isOpen && (
-        <div className={styles.penalModal}>
-          {isOpen && <Sidebar setIsOpen={setIsOpen} isOpen={isOpen} />}
-        </div>
-      )}
-      <div className={styles.penal}>
+
+      <div
+        id="sidebar-modal"
+        className={clsx(styles.penalModal, { [styles.finalPosition]: isOpen })}
+      >
+        <Sidebar setIsOpen={setIsOpen} isOpen={isOpen} />
+      </div>
+
+      <section className={styles.penal}>
         <header className={styles.header}>
           <h1 className={styles.headerTitle}>Penal Code</h1>
           <p className={styles.headerDesc}>
@@ -89,7 +94,7 @@ const Penal = () => {
             </div>
           </div>
         </section>
-      </div>
+      </section>
     </main>
   );
 };

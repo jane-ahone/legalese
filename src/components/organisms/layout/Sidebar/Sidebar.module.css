@@ -1,13 +1,15 @@
+
+
 .sidebarContainer {
   position: absolute;
-  top: 4rem;
+  top: 2rem;
   padding: 0 0 0 2rem;
 }
 
 .sidebarContent {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  height: 750px;
+  height: 80vh;
 }
 
 .navPrimary,
