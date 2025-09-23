@@ -1,6 +1,6 @@
 interface IconProps {
-  width: number;
-  height: number;
+  width?: number;
+  height?: number;
   className?: string;
   onClick?: () => void;
 }
@@ -65,7 +65,7 @@ const Menu = () => {
     </svg>
   );
 };
-const ChevronDown = ({ width = 26, height = 24 }) => {
+const ChevronDown = ({ width = 26, height = 24 }:IconProps) => {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -84,7 +84,7 @@ const ChevronDown = ({ width = 26, height = 24 }) => {
     </svg>
   );
 };
-const X = ({ width = 31, height = 31 }) => {
+const X = ({ width = 31, height = 31 }:IconProps) => {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"

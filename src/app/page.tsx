@@ -2,7 +2,6 @@ import Header from "@/components/organisms/layout/Header/Header";
 import Image from "next/image";
 import styles from "./page.module.css";
 import Link from "next/link";
-import DescriptionCard from "@/components/templates/descriptionCard";
 import DescriptionCards from "@/components/templates/descriptionCard";
 import Card from "@/components/organisms/Card";
 
