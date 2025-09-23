@@ -1,4 +1,3 @@
-import React, { useState, useEffect, useRef } from "react";
 import styles from "./ChapterTemplate.module.css";
 
 const ChapterTemplate = () => {

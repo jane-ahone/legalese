@@ -19,7 +19,7 @@ interface OptionType {
 }
 
 interface IterateType {
-  iteratee: any;
+  iteratee: unknown;
   prefix: string;
   openMap: Record<string, boolean>;
   toggle: (id: string) => void;
