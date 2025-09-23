@@ -310,7 +310,7 @@ const Options = ({
     <li
       className={styles.linkItem}
       onMouseEnter={() => {
-        setOnHovered ? setOnHovered(true) : null;
+        setOnHovered?.(true);
         handleSelection(type, data.part_num, data.chap_num);
       }}
     >
