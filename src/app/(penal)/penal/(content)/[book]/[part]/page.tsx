@@ -295,7 +295,7 @@ const page = () => {
     <section className={styles.section}>
       <p className={styles.bookTitle}>
         Part {selectedPart}:{" "}
-        {bookParts[selectedBook - 1].parts[selectedPart].title}
+        {bookParts[selectedBook - 1].parts[selectedPart].title }
       </p>
       <p className={styles.bookContent}>{bookParts[selectedBook - 1].desc}</p>
 

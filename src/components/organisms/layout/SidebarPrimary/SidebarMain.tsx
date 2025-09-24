@@ -102,7 +102,7 @@ const Options = ({
       <Link href={`/penal/${id}`}>
         <p className={styles.optionText}>
           <span className={styles.optionNum}>
-            {prefix} {num}:
+            {prefix.toUpperCase()} {num}:
           </span>{" "}
           <span className={styles.optionTitle}>{toSentenceCase(title)}</span>
         </p>
@@ -138,8 +138,8 @@ const SidebarMain = () => {
               <ChevronRight
                 width={16}
                 height={16}
-                onClick={() => toggle("Book-1")}
-                className={`shrink-0 ${openMap["Book-1"] ? styles.rotate : ""}`}
+                onClick={() => toggle("book-1")}
+                className={`shrink-0 ${openMap["book-1"] ? styles.rotate : ""}`}
               />
               <Link href="/penal/book-1">
                 <p className={styles.linkText}>
@@ -151,15 +151,15 @@ const SidebarMain = () => {
               </Link>
             </div>
             <ul>
-              {openMap["Book-1"] && (
+              {openMap["book-1"] && (
                 <ul>
                   {iterate({
                     iteratee: data[0].parts,
-                    prefix: "Part",
+                    prefix: "part",
                     openMap,
                     toggle,
                     setOpenMap,
-                    parentId: "Book-1/",
+                    parentId: "book-1/",
                   })}
                 </ul>
               )}
@@ -171,8 +171,8 @@ const SidebarMain = () => {
               <ChevronRight
                 width={16}
                 height={16}
-                className={`shrink-0 ${openMap["Book-2"] ? styles.rotate : ""}`}
-                onClick={() => toggle("Book-2")}
+                className={`shrink-0 ${openMap["book-2"] ? styles.rotate : ""}`}
+                onClick={() => toggle("book-2")}
               />
               <Link href="/penal/book-2">
                 <p className={styles.linkText}>
@@ -181,15 +181,15 @@ const SidebarMain = () => {
                 </p>
               </Link>
             </div>
-            {openMap["Book-2"] && (
+            {openMap["book-2"] && (
               <ul>
                 {iterate({
                   iteratee: data[1].parts,
-                  prefix: "Part",
+                  prefix: "part",
                   openMap,
                   toggle,
                   setOpenMap,
-                  parentId: "Book-2/",
+                  parentId: "book-2/",
                 })}
               </ul>
             )}
