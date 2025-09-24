@@ -55,6 +55,13 @@
   margin: 0;
 }
 
+/* Desktop */
+@media (min-width: 1024px) {
+  .footerBrand {
+    font-size: clamp(12rem, 18vw, 17.0625rem);
+  }
+}
+
 /* Tablet Styles */
 @media (max-width: 1024px) {
   .footer {
