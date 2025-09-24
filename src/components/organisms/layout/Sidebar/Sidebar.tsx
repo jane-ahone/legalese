@@ -22,7 +22,7 @@ interface OptionProps {
   setOnHovered?: Dispatch<SetStateAction<boolean>>;
 }
 
-interface ChapterDataType {
+export interface ChapterDataType {
   part_num?: number;
   chap_num?: number;
   title: string;

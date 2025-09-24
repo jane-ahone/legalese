@@ -141,12 +141,14 @@ const SidebarMain = () => {
                 onClick={() => toggle("Book-1")}
                 className={`shrink-0 ${openMap["Book-1"] ? styles.rotate : ""}`}
               />
-              <p className={styles.linkText}>
-                <span className={styles.bookNum}>Book 1:</span>{" "}
-                <span className={styles.bookTitle}>
-                  Criminal Law - Application of Criminal Law
-                </span>
-              </p>
+              <Link href="/penal/book-1">
+                <p className={styles.linkText}>
+                  <span className={styles.bookNum}>Book 1:</span>{" "}
+                  <span className={styles.bookTitle}>
+                    Criminal Law - Application of Criminal Law
+                  </span>
+                </p>
+              </Link>
             </div>
             <ul>
               {openMap["Book-1"] && (
@@ -172,10 +174,12 @@ const SidebarMain = () => {
                 className={`shrink-0 ${openMap["Book-2"] ? styles.rotate : ""}`}
                 onClick={() => toggle("Book-2")}
               />
-              <p className={styles.linkText}>
-                <span className={styles.bookNum}>Book 2:</span>{" "}
-                <span className={styles.bookTitle}>Particular Crimes</span>
-              </p>
+              <Link href="/penal/book-2">
+                <p className={styles.linkText}>
+                  <span className={styles.bookNum}>Book 2:</span>{" "}
+                  <span className={styles.bookTitle}>Particular Crimes</span>
+                </p>
+              </Link>
             </div>
             {openMap["Book-2"] && (
               <ul>
