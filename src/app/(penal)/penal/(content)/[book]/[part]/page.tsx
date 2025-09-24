@@ -283,7 +283,7 @@ const page = () => {
 
   const [selectedBook, selectedPart] = routeProcessing(pathname);
 
-  console.log(selectedBook);
+  console.log(selectedBook, selectedPart);
 
   // Add more robust things
 
@@ -295,7 +295,7 @@ const page = () => {
     <section className={styles.section}>
       <p className={styles.bookTitle}>
         Part {selectedPart}:{" "}
-        {bookParts[selectedBook - 1].parts[selectedPart].title }
+        {bookParts[selectedBook - 1].parts[selectedPart-1].title }
       </p>
       <p className={styles.bookContent}>{bookParts[selectedBook - 1].desc}</p>
 
