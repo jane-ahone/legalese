@@ -138,7 +138,7 @@
   }
 
   .footerBrand {
-    font-size: clamp(2rem, 20vw, 5rem);
+    font-size: clamp(2rem, 18vw, 5rem);
   }
 
   .navLink,

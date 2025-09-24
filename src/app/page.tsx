@@ -36,12 +36,15 @@ export default function Home() {
           <h2 className={styles.heroSubtitle}>
             Find Any Law in the Cameroonian Penal Code
           </h2>
-          <p className={styles.heroDescription}>
-            Search through the complete penal code quickly and easily.
-          </p>
-          <p className={styles.heroDescription}>
-            No more flipping through thick books or hundred page PDFs
-          </p>
+          <div>
+            <p className={styles.heroDescription}>
+              Search through the complete penal code quickly and easily.
+            </p>
+            <p className={styles.heroDescription}>
+              No more flipping through thick books or hundred page PDFs
+            </p>
+          </div>
+
           <p className={styles.heroDisclaimer}>
             This is not legal advice - purely a reference tool for reading
             actual legal text
