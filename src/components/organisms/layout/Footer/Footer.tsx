@@ -23,9 +23,7 @@ const Footer = () => {
           </li>
         </ul>
       </nav>
-
       <p className={styles.footerBrand}>Legalese</p>
-
       <nav className={styles.navSection} aria-label="Footer">
         <ul className={styles.navList}>
           <div>

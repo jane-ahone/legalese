@@ -36,15 +36,15 @@ const LinkCard = ({ type, title, content }: LinkCardProps) => {
   const destinationUrl = constructUrl(type, pathname, title);
 
   return (
-    <section className={styles.section}>
-      <Link href={destinationUrl} className="self-end">
+    <Link href={destinationUrl} className={styles.sectionCntr}>
+      <section className={styles.section}>
         <ExternalLink className={styles.externalLink} />
         <p className={styles.chapterTitle}>
           {type} {title}
         </p>
         <p className={styles.chapterContent}>{content}</p>
-      </Link>
-    </section>
+      </section>
+    </Link>
   );
 };
 

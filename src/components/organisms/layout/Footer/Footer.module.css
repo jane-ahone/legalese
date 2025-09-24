@@ -1,5 +1,4 @@
 /* Footer.module.css */
-
 .footer {
   background-color: var(--app-brown);
   color: #fff;
@@ -9,7 +8,6 @@
   flex-direction: column;
   gap: 2rem;
 }
-
 
 .navList {
   list-style: none;
@@ -21,9 +19,17 @@
   gap: 1.5rem;
 }
 
-.navList div{
-    display: flex;
-    gap: 3rem;
+.navList div {
+  display: flex;
+  gap: 3rem;
+}
+
+.navItem {
+  transition: transform 0.2s ease;
+}
+
+.navItem:hover {
+  transform: translateY(-1px);
 }
 
 .navLink {
@@ -41,10 +47,102 @@
 }
 
 .footerBrand {
-  font-family: Playfair Display, "serif";
+  font-family: "Playfair Display", serif;
   color: #fff;
-  font-family: "Playfair Display";
   font-size: 17.0625rem;
   font-weight: 900;
   font-variant: all-small-caps;
+  margin: 0;
+}
+
+/* Tablet Styles */
+@media (max-width: 1024px) {
+  .footer {
+    padding: 2rem 1.5rem;
+  }
+
+  .footerBrand {
+    font-size: clamp(9rem, 12vw, 17.0625rem);
+  }
+
+  .navList div {
+    gap: 2rem;
+  }
+}
+
+/* Mobile Styles */
+@media (max-width: 768px) {
+  .footer {
+    padding: 2rem 1rem;
+    gap: 1.5rem;
+  }
+
+  .footerBrand {
+    font-size: clamp(3rem, 15vw, 8rem);
+    order: -1; /* Move brand to top */
+  }
+
+  .navList {
+    justify-content: center;
+    gap: 1rem;
+  }
+
+  .navList div {
+    flex-direction: column;
+    gap: 1rem;
+    align-items: center;
+  }
+
+  /* Stack the two navigation sections vertically */
+  .footer > .navSection:first-child .navList {
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .footer > .navSection:last-child .navList {
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+}
+
+/* Small Mobile Styles */
+@media (max-width: 480px) {
+  .footer {
+    padding: 1.5rem 0.75rem;
+    gap: 1.25rem;
+  }
+
+  .footerBrand {
+    font-size: clamp(2.5rem, 18vw, 6rem);
+  }
+
+  .navList {
+    gap: 0.75rem;
+  }
+
+  .navList div {
+    gap: 0.75rem;
+  }
+
+  .navLink,
+  .navText {
+    font-size: 0.9rem;
+  }
+}
+
+/* Very Small Mobile */
+@media (max-width: 360px) {
+  .footer {
+    padding: 1.25rem 0.5rem;
+  }
+
+  .footerBrand {
+    font-size: clamp(2rem, 20vw, 5rem);
+  }
+
+  .navLink,
+  .navText {
+    font-size: 0.85rem;
+  }
 }

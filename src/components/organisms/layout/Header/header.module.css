@@ -1,11 +1,10 @@
 /* Header.module.css */
-
 .header {
   display: flex;
   justify-content: space-between;
   align-items: center;
   padding: 1.25rem 2rem;
-  border-bottom: 1px solid #95959527; /* light gray */
+  border-bottom: 1px solid #95959527;
   position: fixed;
   top: 0;
   left: 0;
@@ -25,11 +24,21 @@
   font-size: 2.25rem;
   font-style: normal;
   font-weight: 800;
+  z-index: 1001;
+}
+
+/* Navigation */
+.nav {
+  display: flex;
+  align-items: center;
 }
 
 .navList {
   display: flex;
   gap: 4.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
 }
 
 .navItem {
@@ -45,6 +54,15 @@
   transform: translateY(-2px);
 }
 
+.navItem a {
+  color: inherit;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+/* Language Selector */
 .languageSelectorCntr {
   position: relative;
   display: inline-block;
@@ -54,6 +72,12 @@
   font-size: 0.95rem;
   cursor: pointer;
   transition: all 0.2s ease-in-out;
+  background: transparent;
+  border: none;
+  color: inherit;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
 }
 
 .languageSelector:hover {
@@ -64,8 +88,12 @@
   transform: translateY(0);
 }
 
+.languageSelectorIcon {
+  transition: transform 0.2s ease;
+}
+
 .languageSelectorCntr:hover .languageSelectorIcon {
-  rotate: 180deg;
+  transform: rotate(180deg);
 }
 
 .languageOptions {
@@ -84,14 +112,13 @@
   border-radius: 0.5rem;
   box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1),
     0 4px 6px -2px rgba(0, 0, 0, 0.05);
-  min-width: 20px;
+  min-width: 60px;
   opacity: 0;
   transform: translateY(-10px);
   visibility: hidden;
   transition: all 0.2s ease-in-out;
 }
 
-/* Show dropdown when active */
 .languageSelectorCntr:hover .languageOptions {
   opacity: 1;
   transform: translateY(0);
@@ -118,3 +145,199 @@
   color: white;
 }
 
+/* Mobile Menu Button (Hamburger) */
+.mobileMenuBtn {
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 24px;
+  height: 20px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  z-index: 1001;
+  transition: all 0.3s ease;
+}
+
+.mobileMenuBtn span {
+  display: block;
+  height: 2px;
+  width: 100%;
+  background-color: currentColor;
+  border-radius: 1px;
+  transition: all 0.3s ease;
+  transform-origin: center;
+}
+
+.mobileMenuBtn.open span:nth-child(1) {
+  transform: translateY(9px) rotate(45deg);
+}
+
+.mobileMenuBtn.open span:nth-child(2) {
+  opacity: 0;
+}
+
+.mobileMenuBtn.open span:nth-child(3) {
+  transform: translateY(-9px) rotate(-45deg);
+}
+
+/* Mobile Overlay */
+.mobileOverlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 999;
+}
+
+/* Hide desktop language selector on mobile, show mobile version */
+.desktopLanguageSelector {
+  display: block;
+}
+
+.mobileLanguageSelector {
+  display: none;
+}
+
+/* Mobile Responsive Styles */
+@media (max-width: 768px) {
+  .header {
+    padding: 1rem 1.5rem;
+  }
+
+  .logo {
+    font-size: 1.75rem;
+  }
+
+  /* Hide desktop navigation */
+  .nav {
+    position: fixed;
+    top: 0;
+    left: -100%;
+    width: 80%;
+    max-width: 300px;
+    height: 100vh;
+    background-color: var(--app-brown, #8b4513);
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+    padding: 6rem 2rem 2rem;
+    transition: left 0.3s ease;
+    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+  }
+
+  .nav.mobileNavOpen {
+    left: 0;
+  }
+
+  .navList {
+    flex-direction: column;
+    gap: 2rem;
+    width: 100%;
+    align-items: flex-start;
+  }
+
+  .navItem {
+    font-size: 1.25rem;
+    width: 100%;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .navItem:hover {
+    transform: none;
+    background-color: rgba(255, 255, 255, 0.1);
+    padding-left: 0.5rem;
+  }
+
+  .navItem a {
+    width: 100%;
+  }
+
+  /* Show mobile menu button */
+  .mobileMenuBtn {
+    display: flex;
+  }
+
+  /* Show mobile overlay when menu is open */
+  .mobileNavOpen ~ .mobileOverlay {
+    display: block;
+  }
+
+  /* Language selector mobile positioning */
+  .desktopLanguageSelector {
+    display: none;
+  }
+
+  .mobileLanguageSelector {
+    display: block;
+    margin-top: 2rem;
+    width: 100%;
+  }
+
+  .mobileLanguageSelector .languageOptions {
+    position: relative;
+    margin-top: 0.5rem;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    background-color: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: none;
+  }
+
+  .mobileLanguageSelector .languageOptions > button {
+    color: white;
+  }
+
+  .mobileLanguageSelector .languageOptions > button:hover {
+    background: rgba(255, 255, 255, 0.2);
+  }
+}
+
+@media (max-width: 480px) {
+  .header {
+    padding: 0.875rem 1rem;
+  }
+
+  .logo {
+    font-size: 1.5rem;
+  }
+
+  .nav {
+    width: 85%;
+    padding: 5rem 1.5rem 2rem;
+  }
+
+  .navItem {
+    font-size: 1.125rem;
+  }
+
+  .mobileMenuBtn {
+    width: 22px;
+    height: 18px;
+  }
+}
+
+/* Tablet styles */
+@media (max-width: 1024px) and (min-width: 769px) {
+  .header {
+    padding: 1rem 1.5rem;
+  }
+
+  .navList {
+    gap: 3rem;
+  }
+
+  .navItem {
+    font-size: 1.1rem;
+  }
+
+  .logo {
+    font-size: 2rem;
+  }
+}
