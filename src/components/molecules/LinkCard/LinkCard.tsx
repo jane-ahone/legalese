@@ -39,11 +39,11 @@ const LinkCard = ({ type, title, content }: LinkCardProps) => {
     <section className={styles.section}>
       <Link href={destinationUrl} className="self-end">
         <ExternalLink className={styles.externalLink} />
+        <p className={styles.chapterTitle}>
+          {type} {title}
+        </p>
+        <p className={styles.chapterContent}>{content}</p>
       </Link>
-      <p className={styles.chapterTitle}>
-        {type} {title}
-      </p>
-      <p className={styles.chapterContent}>{content}</p>
     </section>
   );
 };
