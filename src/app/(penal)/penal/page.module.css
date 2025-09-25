@@ -31,7 +31,6 @@
 .headerTitle {
   text-align: center;
   color: #000;
-  font-family: "Playfair Display";
   font-size: 6rem;
   font-style: italic;
   font-weight: 800;
@@ -46,6 +45,7 @@
   text-align: justify;
   margin-top: 4rem;
   margin-bottom: 3.75rem;
+  line-break: anywhere;
 }
 
 .section {
@@ -62,7 +62,6 @@
 
 .sectionTitle {
   color: #000;
-  font-family: "Playfair Display";
   font-size: 4rem;
   font-weight: 500;
   color: #222;
@@ -70,10 +69,128 @@
 }
 
 .sectionDesc {
-  font-family: Montserrat;
+  line-break: anywhere;
   font-size: 1.25rem;
   font-weight: 400;
   text-transform: capitalize;
   line-height: 2;
   color: #444;
+}
+
+/* Desktop and below  */
+@media (max-width: 1024px) {
+  .headerTitle {
+    font-size: 4.5rem;
+    margin: 2rem 0 0.75rem 0;
+  }
+
+  .headerDesc {
+    font-size: 1.25rem;
+    margin-top: 3rem;
+    margin-bottom: 3rem;
+    line-height: 1.8;
+  }
+
+  .sectionTitle {
+    font-size: 3rem;
+  }
+
+  .sectionDesc {
+    font-size: 1.1rem;
+    line-height: 1.8;
+  }
+}
+
+/* Tablet and below */
+
+@media (max-width: 768px) {
+  .penalContainer {
+    padding: 1.5rem;
+  }
+
+  .headerTitle {
+    font-size: 3.5rem;
+    margin: 2rem 0 0.5rem 0;
+  }
+
+  .headerDesc {
+    font-size: 1.1rem;
+    margin-top: 2rem;
+    margin-bottom: 2rem;
+    line-height: 1.6;
+    text-align: left;
+  }
+
+  .section {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    text-align: center;
+    padding: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .sectionTitle {
+    font-size: 2.5rem;
+    order: 1;
+  }
+
+  .sectionDesc {
+    font-size: 1rem;
+    line-height: 1.6;
+    order: 2;
+  }
+}
+
+/* Mobile and below */
+
+@media (max-width: 480px) {
+  .penalContainer {
+    padding: 1rem 1.25rem;
+  }
+
+  .headerTitle {
+    font-size: 2.5rem;
+  }
+
+  .headerDesc {
+    font-size: 1rem;
+    margin-top: 1.5rem;
+    margin-bottom: 1.5rem;
+    line-height: 1.5;
+  }
+
+  .section {
+    padding: 0.75rem;
+    margin-bottom: 1rem;
+    gap: 1rem;
+  }
+
+  .sectionTitle {
+    font-size: 2rem;
+  }
+
+  .sectionDesc {
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+}
+
+/* Tablet landscape adjustments */
+@media (min-width: 769px) and (max-width: 1024px) and (orientation: landscape) {
+  .headerTitle {
+    font-size: 4rem;
+  }
+
+  .sectionTitle {
+    font-size: 2.75rem;
+  }
+}
+
+/* High-density screens */
+@media (min-width: 768px) and (max-resolution: 191dpi) {
+  .headerDesc,
+  .sectionDesc {
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
 }

@@ -32,10 +32,10 @@ const Header = ({ setIsOpen }: HeaderProps) => {
         </ul>
 
         <section className={styles.languageSelectorCntr}>
-          {/* Language Selector */}
           <button
             className={styles.languageSelector}
             aria-label="Select language"
+            aria-expanded="false"
           >
             <span>en</span>{" "}
             <ChevronDown
