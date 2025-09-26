@@ -5,14 +5,12 @@ import styles from "./Sidebar.module.css";
 import { Dispatch, SetStateAction, useEffect, useState } from "react";
 import clsx from "clsx";
 import Link from "next/link";
+import { ChapterDataType } from "@/types/types";
+
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+const isTouchDevice = "ontouchstart" in window;
 
 // Types
-
-interface LinkType {
-  num: number | string;
-  title: string;
-}
-
 interface OptionProps {
   data: ChapterDataType;
   type: string;
@@ -20,13 +18,6 @@ interface OptionProps {
   selectedOption: SelectedOptionType;
   setSelectedOption: Dispatch<SetStateAction<SelectedOptionType>>;
   setOnHovered?: Dispatch<SetStateAction<boolean>>;
-}
-
-export interface ChapterDataType {
-  part_num?: number;
-  chap_num?: number;
-  title: string;
-  subchapters?: LinkType[];
 }
 
 interface SidebarProps {
@@ -307,36 +298,75 @@ const Options = ({
     return url;
   };
   return (
-    <li
-      className={styles.linkItem}
-      onMouseEnter={() => {
-        setOnHovered?.(true);
-        handleSelection(type, data.part_num, data.chap_num);
-      }}
-    >
-      <Link
-        href={
-          type == "Part"
-            ? `/penal/book-${selectedOption.book}/part-${data.part_num}`
-            : constructUrl(selectedOption)
-        }
-        className="flex justify-between items-center w-full gap-4"
-      >
-        <div className={styles.linkContent}>
-          <p className={styles.linkNum}>
-            {type} {num} :
-          </p>
-          <p className={styles.linkTitle}>{data.title}</p>
-          {data.subchapters &&
-            data.subchapters.map((chapter, index) => (
-              <p key={index} className={styles.linkSubChapter}>
-                {chapter.num} : {chapter.title}
+    <>
+      {isTouchDevice ? (
+        <li
+          className={clsx(
+            styles.linkMobileItem,
+            "flex justify-between items-center w-full gap-4"
+          )}
+          onMouseEnter={() => {
+            setOnHovered?.(true);
+            handleSelection(type, data.part_num, data.chap_num);
+          }}
+        >
+          <div className={styles.linkContent}>
+            <Link
+              href={
+                type == "Part"
+                  ? `/penal/book-${selectedOption.book}/part-${data.part_num}`
+                  : constructUrl(selectedOption)
+              }
+            >
+              <p className={styles.linkMobileNum}>
+                {type} {num} :
               </p>
-            ))}
-        </div>
-        {type == "Part" && <ChevronRight className="shrink-0" />}
-      </Link>
-    </li>
+            </Link>
+            <p className={styles.linkTitle}>{data.title}</p>
+            {data.subchapters &&
+              data.subchapters.map((chapter, index) => (
+                <p key={index} className={styles.linkSubChapter}>
+                  {chapter.num} : {chapter.title}
+                </p>
+              ))}
+          </div>
+
+          {type == "Part" && <ChevronRight className="shrink-0" />}
+        </li>
+      ) : (
+        // Desktop lists
+        <li
+          className={styles.linkItem}
+          onMouseEnter={() => {
+            setOnHovered?.(true);
+            handleSelection(type, data.part_num, data.chap_num);
+          }}
+        >
+          <Link
+            href={
+              type == "Part"
+                ? `/penal/book-${selectedOption.book}/part-${data.part_num}`
+                : constructUrl(selectedOption)
+            }
+            className="flex justify-between items-center w-full gap-4"
+          >
+            <div className={styles.linkContent}>
+              <p className={styles.linkNum}>
+                {type} {num} :
+              </p>
+              <p className={styles.linkTitle}>{data.title}</p>
+              {data.subchapters &&
+                data.subchapters.map((chapter, index) => (
+                  <p key={index} className={styles.linkSubChapter}>
+                    {chapter.num} : {chapter.title}
+                  </p>
+                ))}
+            </div>
+            {type == "Part" && <ChevronRight className="shrink-0" />}
+          </Link>
+        </li>
+      )}
+    </>
   );
 };
 
@@ -429,7 +459,7 @@ const Sidebar = ({ setIsOpen, isOpen }: SidebarProps) => {
         {
           <nav
             className={clsx(styles.navSecondary, {
-              [styles.visible]: onHovered,
+              [styles.visible]: onHovered && isTouchDevice,
             })}
           >
             <ul className={styles.linkList}>
