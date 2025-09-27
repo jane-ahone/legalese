@@ -9,10 +9,7 @@ import clsx from "clsx";
 import Link from "next/link";
 import { ChapterDataType, ContentCategories } from "@/types/types";
 
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
-const isTouchDevice = "ontouchstart" in window;
-
-console.log("is touch device", isTouchDevice);
+const isTouchDevice = typeof window !== "undefined" && "ontouchstart" in window;
 
 // Types
 interface OptionProps {
@@ -477,7 +474,7 @@ const Sidebar = ({ setIsOpen, isOpen }: SidebarProps) => {
 
         {
           <nav
-            className={clsx(styles.navSecondary , {
+            className={clsx(styles.navSecondary, {
               [styles.visible]: onHovered || isChapterTabVisible,
             })}
           >

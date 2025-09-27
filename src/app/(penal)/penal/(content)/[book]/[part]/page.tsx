@@ -1,10 +1,9 @@
 "use client";
 
-import { ChapterDataType } from "@/components/organisms/layout/Sidebar/Sidebar";
 import styles from "../../[book]/page.module.css";
 import LinkCard from "@/components/molecules/LinkCard/LinkCard";
 import { usePathname, useRouter } from "next/navigation";
-import { ContentCategories } from "@/types/types";
+import { ChapterDataType, ContentCategories } from "@/types/types";
 
 interface BookPartstype {
   title: string;
