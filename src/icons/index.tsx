@@ -31,6 +31,34 @@ const ChevronRight = ({
     </svg>
   );
 };
+
+const ChevronLeft = ({
+  width = 24,
+  height = 24,
+  className,
+  onClick,
+}: IconProps) => {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width={width}
+      height={height}
+      viewBox="0 0 24 24"
+      fill="none"
+      onClick={onClick}
+      className={className}
+    >
+      <path
+        d="M15 18L9 12L15 6"
+        stroke="#757575"
+        strokeWidth="2.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+};
+
 const ExternalLink = ({ className }: IconProps) => {
   return (
     <svg
@@ -109,4 +137,4 @@ const X = ({ width = 31, height = 31 }: IconProps) => {
     </svg>
   );
 };
-export { ExternalLink, Menu, ChevronDown, ChevronRight, X };
+export { ExternalLink, Menu, ChevronDown, ChevronRight, X, ChevronLeft };
