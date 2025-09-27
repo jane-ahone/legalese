@@ -1,12 +1,20 @@
 import { ChevronDown, Menu } from "@/icons";
 import styles from "./header.module.css";
 import Link from "next/link";
+import { Dispatch, SetStateAction } from "react";
 
-const HeaderAlternate = () => {
+interface HeaderProps {
+  setIsSidebarOpen: Dispatch<SetStateAction<boolean>>;
+}
+
+const HeaderAlternate = ({ setIsSidebarOpen }: HeaderProps) => {
   return (
     <header className={styles.header}>
       <nav className={styles.navPrimary} aria-label="Main menu">
-        <button className={styles.menuButton}>
+        <button
+          className={styles.menuButton}
+          onClick={() => setIsSidebarOpen(true)}
+        >
           <Menu width={20} height={20} />
           <span className={styles.menuLabel}>Menu</span>
         </button>

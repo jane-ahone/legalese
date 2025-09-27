@@ -1,12 +1,14 @@
 "use client";
 
-import { ChevronRight } from "@/icons";
+import { ChevronRight, X } from "@/icons";
 import styles from "./sidebarmain.module.css";
 import data from "@/data/data.json";
 import { Dispatch, JSX, SetStateAction, useState } from "react";
 import { toSentenceCase } from "@/helper/toSentenceCase";
 import clsx from "clsx";
 import Link from "next/link";
+
+// Props
 
 interface OptionType {
   id: string;
@@ -16,6 +18,7 @@ interface OptionType {
   icon?: boolean;
   isOpen?: boolean;
   onToggle?: () => void;
+  onLinkClick: () => void;
 }
 
 interface IterateType {
@@ -25,6 +28,12 @@ interface IterateType {
   toggle: (id: string) => void;
   parentId: string;
   setOpenMap: Dispatch<SetStateAction<Record<string, boolean>>>;
+  onLinkClick: () => void;
+}
+
+interface SidebarMainProps {
+  isOpen?: boolean;
+  onClose: () => void;
 }
 
 // Used to iterate sidebar hierarchially - brittle
@@ -35,6 +44,7 @@ function iterate({
   toggle,
   parentId,
   setOpenMap,
+  onLinkClick,
 }: IterateType): null | JSX.Element[] {
   let iterating: any = null;
 
@@ -67,6 +77,7 @@ function iterate({
           icon={prefix !== "Chapter"}
           isOpen={isOpen}
           onToggle={() => toggle(id)}
+          onLinkClick={onLinkClick}
         />
 
         {childPrefix && isOpen && (
@@ -78,6 +89,7 @@ function iterate({
               toggle,
               setOpenMap,
               parentId: id + "/",
+              onLinkClick,
             })}
           </ul>
         )}
@@ -96,10 +108,11 @@ const Options = ({
   isOpen,
   id,
   onToggle,
+  onLinkClick,
 }: OptionType) => {
   return (
     <div className={styles.optionContent}>
-      <Link href={`/penal/${id}`}>
+      <Link href={`/penal/${id}`} onClick={onLinkClick}>
         <p className={styles.optionText}>
           <span className={styles.optionNum}>
             {prefix.toUpperCase()} {num}:
@@ -119,7 +132,7 @@ const Options = ({
   );
 };
 
-const SidebarMain = () => {
+const SidebarMain = ({ isOpen, onClose }: SidebarMainProps) => {
   const [openMap, setOpenMap] = useState<Record<string, boolean>>({});
 
   const toggle = (id: string) => {
@@ -130,7 +143,24 @@ const SidebarMain = () => {
   };
 
   return (
-    <aside className={clsx(styles.sidebar, "hidden md:block")}>
+    <aside
+      className={clsx(
+        styles.sidebar,
+        "hidden md:block", // Hidden on mobile by default
+        isOpen && styles.sidebarOpen // Show when open on mobile
+      )}
+    >
+      {/* Mobile close button */}
+      <div className={styles.mobileHeader}>
+        <h2 className={styles.sidebarTitle}>Navigation</h2>
+        <button
+          onClick={onClose}
+          className={styles.closeButton}
+          aria-label="Close sidebar"
+        >
+          <X width={24} height={24} />
+        </button>
+      </div>
       <nav>
         <ul className={styles.linkList}>
           <li className={styles.linkItem}>
@@ -160,6 +190,7 @@ const SidebarMain = () => {
                     toggle,
                     setOpenMap,
                     parentId: "book-1/",
+                    onLinkClick: onClose,
                   })}
                 </ul>
               )}
@@ -190,6 +221,7 @@ const SidebarMain = () => {
                   toggle,
                   setOpenMap,
                   parentId: "book-2/",
+                  onLinkClick: onClose,
                 })}
               </ul>
             )}
