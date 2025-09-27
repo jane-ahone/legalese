@@ -110,10 +110,6 @@
 
 /* Tablet Landscape Adjustments */
 @media (min-width: 769px) and (max-width: 1024px) and (orientation: landscape) {
-  .cardSection {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1rem;
-  }
 
   .section {
     padding: 1.5rem;
@@ -132,7 +128,6 @@
   }
 
   .cardSection {
-    grid-template-columns: repeat(4, 1fr);
     gap: 2rem;
     margin: 2.5rem 0 0 0;
   }
