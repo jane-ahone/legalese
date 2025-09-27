@@ -23,13 +23,21 @@
 .navSecondary {
   border-radius: 0 0.5rem 0.5rem 0;
   background: #edefee;
+  pointer-events: none;
   opacity: 0;
   transition: opacity 0.4s ease-out;
 }
 
+/* utility classes */
+.desktopVisible {
+}
+
 .visible {
+  pointer-events: all;
   opacity: 1;
 }
+
+/* End of utility classes */
 
 .exitIcon {
   width: 2.81531rem;
@@ -37,6 +45,15 @@
   background-color: white;
   border-radius: 50%;
   margin: 0 0 1rem 0;
+}
+
+.chevronLeftIcon {
+  background-color: white;
+  border-radius: 50%;
+  margin: 0 0 1rem 0;
+  width: 2.5rem;
+  height: 2.5rem;
+  margin: 0;
 }
 
 .header {
@@ -94,6 +111,12 @@
 .linkContent {
   display: flex;
   flex-direction: column;
+}
+
+.linkMobileContent {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
 }
 
 .linkNum {
@@ -171,7 +194,7 @@
     bottom: 0;
     z-index: 10;
     background: white;
-    display: none;
+    /* display: none; */
   }
 
   .exitIcon {
@@ -195,10 +218,6 @@
   .bookTitle {
     font-size: 0.9rem;
     padding: 0.5rem;
-  }
-
-  .linkList {
-    row-gap: 0.75rem;
   }
 
   .linkItem {
@@ -231,10 +250,6 @@
 
   .bookTitle {
     font-size: 0.8rem;
-  }
-
-  .linkList {
-    row-gap: 0.5rem;
   }
 
   .linkItem {

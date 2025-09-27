@@ -1,14 +1,18 @@
 // Potental performance boost, memoising the value of onHovered
 
+"use client";
+
 import { ChevronRight, X } from "@/icons";
 import styles from "./Sidebar.module.css";
 import { Dispatch, SetStateAction, useEffect, useState } from "react";
 import clsx from "clsx";
 import Link from "next/link";
-import { ChapterDataType } from "@/types/types";
+import { ChapterDataType, ContentCategories } from "@/types/types";
 
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
 const isTouchDevice = "ontouchstart" in window;
+
+console.log("is touch device", isTouchDevice);
 
 // Types
 interface OptionProps {
@@ -18,6 +22,7 @@ interface OptionProps {
   selectedOption: SelectedOptionType;
   setSelectedOption: Dispatch<SetStateAction<SelectedOptionType>>;
   setOnHovered?: Dispatch<SetStateAction<boolean>>;
+  setIsChapterTabVisible?: Dispatch<SetStateAction<boolean>>;
 }
 
 interface SidebarProps {
@@ -278,6 +283,7 @@ const Options = ({
   type,
   num,
   selectedOption,
+  setIsChapterTabVisible,
   setSelectedOption,
   setOnHovered,
 }: OptionProps) => {
@@ -310,7 +316,7 @@ const Options = ({
             handleSelection(type, data.part_num, data.chap_num);
           }}
         >
-          <div className={styles.linkContent}>
+          <div className={styles.linkMobileContent}>
             <Link
               href={
                 type == "Part"
@@ -331,7 +337,11 @@ const Options = ({
               ))}
           </div>
 
-          {type == "Part" && <ChevronRight className="shrink-0" />}
+          {type == ContentCategories.PARTS && (
+            <button onClick={() => setIsChapterTabVisible?.(true)}>
+              <ChevronRight className="shrink-0" />
+            </button>
+          )}
         </li>
       ) : (
         // Desktop lists
@@ -377,7 +387,13 @@ const Sidebar = ({ setIsOpen, isOpen }: SidebarProps) => {
     chapter: undefined,
   });
 
+  // For desktop hover effect
   const [onHovered, setOnHovered] = useState(false);
+
+  // For mobile effect
+  const [isChapterTabVisible, setIsChapterTabVisible] = useState(false);
+
+  console.log(isChapterTabVisible);
 
   useEffect(() => {
     if (isOpen) {
@@ -439,6 +455,7 @@ const Sidebar = ({ setIsOpen, isOpen }: SidebarProps) => {
                     selectedOption={selectedOption}
                     setSelectedOption={setSelectedOption}
                     setOnHovered={setOnHovered}
+                    setIsChapterTabVisible={setIsChapterTabVisible}
                   />
                 ))
               : book2Parts.map((link, index) => (
@@ -450,18 +467,28 @@ const Sidebar = ({ setIsOpen, isOpen }: SidebarProps) => {
                     selectedOption={selectedOption}
                     setSelectedOption={setSelectedOption}
                     setOnHovered={setOnHovered}
+                    setIsChapterTabVisible={setIsChapterTabVisible}
                   />
                 ))}
           </ul>
         </nav>
+
         {/* Chapters */}
 
         {
           <nav
-            className={clsx(styles.navSecondary, {
-              [styles.visible]: onHovered && isTouchDevice,
+            className={clsx(styles.navSecondary , {
+              [styles.visible]: onHovered || isChapterTabVisible,
             })}
           >
+            {isTouchDevice && (
+              <button
+                onClick={() => setIsChapterTabVisible(false)}
+                className={styles.chevronLeftIcon}
+              >
+                <ChevronRight width={24} height={24} />
+              </button>
+            )}
             <ul className={styles.linkList}>
               {selectedOption.book == 1
                 ? book1Chapters[selectedOption.part - 1].map((link, index) => (
@@ -472,6 +499,7 @@ const Sidebar = ({ setIsOpen, isOpen }: SidebarProps) => {
                       data={link}
                       selectedOption={selectedOption}
                       setSelectedOption={setSelectedOption}
+                      setIsChapterTabVisible={setIsChapterTabVisible}
                     />
                   ))
                 : book2Chapters[selectedOption.part - 1].map((link, index) => (
@@ -482,6 +510,7 @@ const Sidebar = ({ setIsOpen, isOpen }: SidebarProps) => {
                       data={link}
                       selectedOption={selectedOption}
                       setSelectedOption={setSelectedOption}
+                      setIsChapterTabVisible={setIsChapterTabVisible}
                     />
                   ))}
             </ul>
