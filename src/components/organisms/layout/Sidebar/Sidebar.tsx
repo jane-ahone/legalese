@@ -476,6 +476,7 @@ const Sidebar = ({ setIsOpen, isOpen }: SidebarProps) => {
           <nav
             className={clsx(styles.navSecondary, {
               [styles.visible]: onHovered || isChapterTabVisible,
+              [styles.hidden]: !isChapterTabVisible && isTouchDevice,
             })}
           >
             {isTouchDevice && (

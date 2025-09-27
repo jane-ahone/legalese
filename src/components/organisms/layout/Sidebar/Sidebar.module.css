@@ -23,20 +23,18 @@
 .navSecondary {
   border-radius: 0 0.5rem 0.5rem 0;
   background: #edefee;
-  pointer-events: none;
-  opacity: 0;
   transition: opacity 0.4s ease-out;
 }
 
 /* utility classes */
-.desktopVisible {
-}
-
 .visible {
   pointer-events: all;
   opacity: 1;
 }
-
+.hidden {
+  pointer-events: none;
+  opacity: 0;
+}
 /* End of utility classes */
 
 .exitIcon {
