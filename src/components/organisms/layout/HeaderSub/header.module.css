@@ -172,7 +172,7 @@
 }
 
 /* Tablet and below */
-@media (max-width: 768px) {
+@media (max-width: 1024px) {
   .header {
     border-radius: 0.5rem;
     flex-wrap: wrap;

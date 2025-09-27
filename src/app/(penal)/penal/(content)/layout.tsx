@@ -15,7 +15,7 @@ export default function SidebarLayout({
   return (
     <div className="px-6 pt-6">
       <HeaderAlternate />
-      <main className="md:grid grid-cols-[0.4fr_1fr] min-h-screen">
+      <main className="md:grid grid-cols-[0.4fr_1fr] md:min-h-screen">
         <SidebarMain />
         {children}
       </main>

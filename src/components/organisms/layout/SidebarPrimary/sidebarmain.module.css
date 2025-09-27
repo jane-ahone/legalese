@@ -66,6 +66,7 @@
 }
 
 .optionIcon {
+  flex-shrink: 0;
   color: #6b7280; /* gray-500 */
   transition: transform 0.2s ease-in-out;
 }
