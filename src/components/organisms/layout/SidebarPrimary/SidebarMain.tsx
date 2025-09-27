@@ -130,7 +130,7 @@ const SidebarMain = () => {
   };
 
   return (
-    <aside className={styles.sidebar}>
+    <aside className={clsx(styles.sidebar, "hidden md:block")}>
       <nav>
         <ul className={styles.linkList}>
           <li className={styles.linkItem}>

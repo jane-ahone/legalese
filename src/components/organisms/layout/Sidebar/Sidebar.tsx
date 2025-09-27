@@ -387,8 +387,6 @@ const Sidebar = ({ setIsOpen, isOpen }: SidebarProps) => {
   // For mobile effect
   const [isChapterTabVisible, setIsChapterTabVisible] = useState(false);
 
-  console.log("Is touch", isTouchDevice, "ischapter", isChapterTabVisible);
-
   useEffect(() => {
     if (isOpen) {
       // Disable scrolling
