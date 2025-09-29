@@ -10,6 +10,7 @@ import Link from "next/link";
 import { ChapterDataType, ContentCategories } from "@/types/types";
 
 const isTouchDevice = typeof window !== "undefined" && "ontouchstart" in window;
+console.log("I am a touch device", isTouchDevice);
 
 // Types
 interface OptionProps {
@@ -305,7 +306,8 @@ const Options = ({
       <li
         className={clsx(
           styles.linkMobileItem,
-          "flex justify-between items-center w-full gap-4 lg:hidden"
+          "flex justify-between items-center w-full gap-4 ",
+          !isTouchDevice && "md:hidden"
         )}
         onMouseEnter={() => {
           setOnHovered?.(true);
@@ -324,6 +326,7 @@ const Options = ({
               {type} {num} :
             </p>
           </Link>
+
           <p className={styles.linkTitle}>{data.title}</p>
           {data.subchapters &&
             data.subchapters.map((chapter, index) => (
@@ -341,7 +344,11 @@ const Options = ({
       </li>
       {/* Desktop lists */}
       <li
-        className={clsx(styles.linkItem, "hidden lg:block")}
+        className={clsx(
+          styles.linkItem,
+          "hidden",
+          !isTouchDevice && "md:block"
+        )}
         onMouseEnter={() => {
           setOnHovered?.(true);
           handleSelection(type, data.part_num, data.chap_num);
@@ -386,6 +393,7 @@ const Sidebar = ({ setIsOpen, isOpen }: SidebarProps) => {
 
   // For mobile effect
   const [isChapterTabVisible, setIsChapterTabVisible] = useState(false);
+  console.log("Chapters open sesames", isChapterTabVisible);
 
   useEffect(() => {
     if (isOpen) {
@@ -469,20 +477,16 @@ const Sidebar = ({ setIsOpen, isOpen }: SidebarProps) => {
 
         {
           <nav
-            className={clsx(
-              "lg:opacity-100 pointer-events-auto",
-              styles.navSecondary,
-              {
-                [styles.hidden]: !isChapterTabVisible && isTouchDevice,
-                [styles.visible]: onHovered || isChapterTabVisible,
-              }
-            )}
+            className={clsx(styles.navSecondary, {
+              [styles.hidden]: !isChapterTabVisible && isTouchDevice,
+              [styles.visible]: onHovered || isChapterTabVisible,
+            })}
           >
             {
               <button
                 onClick={() => setIsChapterTabVisible(false)}
                 className={clsx(
-                  "lg:hidden lg:opacity-100",
+                  !isTouchDevice && "md:hidden md:opacity-100",
                   styles.chevronLeftIcon
                 )}
               >
