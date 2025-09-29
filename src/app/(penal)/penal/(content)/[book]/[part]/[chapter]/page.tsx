@@ -41,17 +41,22 @@ const ChapterTemplate = () => {
             <div id="section1" className={styles.subsection}>
               <h3 className={styles.subsectionTitle}>Section 1: Content</h3>
               <p style={{ whiteSpace: "pre-wrap" }}>
-                {`The criminal law of the Republic shall apply:
+                {`(1) Whoever, with intent to commit a feicriy defined by Sections 77
+112 and 114, or to hinder the operations of the forces of order against those
+committing any such felony forms an armed band, or holds any office or
+command in it or joins in such band's commission of or attempt to commit
+such felony shall be punished with imprisonment for life.
 
-a) to any offence of which any ingredient has taken place within its
-territory ;
+(2) Any other member of such band shall be punished with
+imprisonment for from 10 (ten) to (twenty) years.
 
-b) to any offence against the security of the State or of counterfeiting
-the Great Seal or the current money of the State wherever committed.
+(3) For the purposes of this Section an armed band shall mean any
 
-Provided that no foreigner may be tried for an offence to which the law
-of the Republic applies solely by virtue of this Subsection unless he has been
-arrested within the territory of the Republic or has been extradited to it`}
+gathering of 5 (five) or more persons of whom any one bears any arm, open
+or concealed.
+
+(4) The provisions of Section 95 (5) of this Code shall apply to this
+Section.`}
               </p>
             </div>
 
