@@ -43,7 +43,7 @@ const versionHistory: VersionHistoryType[] = [
   {
     version: "Post-2016: implementing provisions & smaller amendments",
     changes:
-      "After 2016 there have been implementing decrees and various regulatory or sectoral measures referencing or operationalizing the reformed Penal Code (criminal procedure, enforcement, specialised offences). Numerous judicial and policy developments interpret the 2016 Code in practice.",
+      "After 2016 there have been implementing decrees and various regulatory or sectoral measures referencing or operationalizing the reformed Penal Code (criminal procedure, enforcement, specialised offences).",
     enacted: "2016-present",
     current: false,
   },
@@ -137,7 +137,7 @@ const Penal = () => {
 
         {/* Version History Section */}
         <section className="py-20 bg-gray-50">
-          <div className="container mx-auto px-6">
+          <div className="container mx-auto ">
             <h2 className="text-4xl md:text-5xl font-serif font-bold text-gray-900 mb-12">
               Version history
             </h2>
@@ -163,7 +163,7 @@ const Penal = () => {
                       className="border-b border-gray-200 transition-colors"
                     >
                       <td className="py-4 px-4">
-                        <div className="flex flex-col  items-start sm:items-center gap-2">
+                        <div className="flex flex-col  items-start gap-2">
                           <p className="inline-block bg-gray-800 text-white px-3 py-1 rounded-md text-xs md:text-sm font-mono">
                             {item.version}
                           </p>
@@ -174,7 +174,12 @@ const Penal = () => {
                           )}
                         </div>
                       </td>
-                      <td className="py-4 px-4 text-gray-700 text-sm md:text-base">
+                      <td
+                        className={clsx(
+                          "py-4 px-4 text-gray-700 text-sm md:text-base break-keep ",
+                          styles.lineBreak
+                        )}
+                      >
                         {item.changes}
                         <div className="text-xs text-gray-500 mt-1 sm:hidden">
                           {item.enacted}
@@ -187,6 +192,13 @@ const Penal = () => {
                   ))}
                 </tbody>
               </table>
+            </div>
+            <div className="mt-6 p-4 bg-gray-100 border-l-4 border-gray-400 rounded">
+              <p className="text-sm text-gray-700">
+                <span className="font-semibold">Note:</span> The version marked
+                as &quot;CURRENT&quot; represents the version of the Penal Code
+                currently reflected in this application.
+              </p>
             </div>
           </div>
         </section>
