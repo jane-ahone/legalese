@@ -45,6 +45,7 @@
   text-align: justify;
   margin-top: 4rem;
   margin-bottom: 3.75rem;
+  white-space: pre-wrap;
   line-break: anywhere;
 }
 

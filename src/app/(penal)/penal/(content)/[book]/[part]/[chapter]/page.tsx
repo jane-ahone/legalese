@@ -24,9 +24,14 @@ const ChapterTemplate = () => {
         <div className={styles.content}>
           <section id="introduction" className={styles.section}>
             <p className={styles.lead}>
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam
-              ipsum ex, bibendum nec facilisis ac, tempus non arcu. Nulla at
-              consequat nisl. Duis laoreet quis leo non mollis.
+              The criminal law of the Republic shall apply: a) to any offence of
+              which any ingredient has taken place within its territory ; b) to
+              any offence against the security of the State or of counterfeiting
+              the Great Seal or the current money of the State wherever
+              committed. Provided that no foreigner may be tried for an offence
+              to which the law of the Republic applies solely by virtue of this
+              Subsection unless he has been arrested within the territory of the
+              Republic or has been extradited to it
             </p>
           </section>
 
@@ -35,11 +40,18 @@ const ChapterTemplate = () => {
 
             <div id="section1" className={styles.subsection}>
               <h3 className={styles.subsectionTitle}>Section 1: Content</h3>
-              <p>
-                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam
-                ipsum ex. Lorem ipsum dolor sit amet, consectetur adipiscing
-                elit. Aliquam ipsum ex, bibendum nec facilisis ac, tempus non
-                arcu. Nulla at consequat nisl. Duis laoreet quis leo non mollis.
+              <p style={{ whiteSpace: "pre-wrap" }}>
+                {`The criminal law of the Republic shall apply:
+
+a) to any offence of which any ingredient has taken place within its
+territory ;
+
+b) to any offence against the security of the State or of counterfeiting
+the Great Seal or the current money of the State wherever committed.
+
+Provided that no foreigner may be tried for an offence to which the law
+of the Republic applies solely by virtue of this Subsection unless he has been
+arrested within the territory of the Republic or has been extradited to it`}
               </p>
             </div>
 
