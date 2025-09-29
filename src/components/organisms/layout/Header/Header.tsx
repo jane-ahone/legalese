@@ -8,16 +8,13 @@ import { ChevronDown } from "@/icons";
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-
-  // Check the position of the header on the page, if it has passed a certain level, set scrolled to true
+  const [dropdownOpen, setDropdownOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 50);
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
-
-  // Close mobile menu when clicking outside
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
@@ -33,7 +30,6 @@ export default function Header() {
     return () => document.removeEventListener("click", handleClickOutside);
   }, [mobileMenuOpen]);
 
-  // Prevent body scroll when mobile menu is open
   useEffect(() => {
     if (mobileMenuOpen) {
       document.body.style.overflow = "hidden";
@@ -54,16 +50,18 @@ export default function Header() {
     setMobileMenuOpen(false);
   };
 
+  const toggleDropdown = () => {
+    setDropdownOpen(!dropdownOpen);
+  };
+
   return (
     <header className={clsx(styles.header, { [styles.scrolled]: scrolled })}>
-      {/* Logo / Branding */}
       <h1 className={styles.logo}>
         <Link href="/" onClick={closeMobileMenu}>
           Legalese
         </Link>
       </h1>
 
-      {/* Mobile Menu Button */}
       <button
         className={clsx(styles.mobileMenuBtn, {
           [styles.open]: mobileMenuOpen,
@@ -77,7 +75,6 @@ export default function Header() {
         <span></span>
       </button>
 
-      {/* Navigation */}
       <nav
         className={clsx(styles.nav, { [styles.mobileNavOpen]: mobileMenuOpen })}
         aria-label="Main Navigation"
@@ -88,10 +85,80 @@ export default function Header() {
               Home
             </Link>
           </li>
-          <li className={styles.navItem}>
-            <Link href="/search-laws" onClick={closeMobileMenu}>
-              Search Laws <ChevronDown />
-            </Link>
+          <li 
+            className={clsx(styles.navItem, styles.dropdownContainer)}
+            onMouseEnter={() => setDropdownOpen(true)}
+            onMouseLeave={() => setDropdownOpen(false)}
+          >
+            <button 
+              className={styles.dropdownTrigger}
+              onClick={toggleDropdown}
+            >
+              Search Laws <ChevronDown className={clsx(styles.chevron, { [styles.rotated]: dropdownOpen })} />
+            </button>
+            
+            <div className={clsx(styles.dropdown, { [styles.dropdownOpen]: dropdownOpen })}>
+              <div className={styles.dropdownSection}>
+                <h3 className={styles.dropdownTitle}>LEGAL CODES</h3>
+                <Link href="/penal" className={styles.dropdownItem} onClick={closeMobileMenu}>
+                  <div className={styles.dropdownIcon}>⚖️</div>
+                  <div>
+                    <div className={styles.dropdownItemTitle}>Penal Code</div>
+                    <div className={styles.dropdownItemDesc}>Criminal law and offenses</div>
+                  </div>
+                </Link>
+                <Link href="/civil" className={styles.dropdownItem} onClick={closeMobileMenu}>
+                  <div className={styles.dropdownIcon}>📋</div>
+                  <div>
+                    <div className={styles.dropdownItemTitle}>Civil Code</div>
+                    <div className={styles.dropdownItemDesc}>Private law and obligations</div>
+                  </div>
+                </Link>
+                <Link href="/commercial" className={styles.dropdownItem} onClick={closeMobileMenu}>
+                  <div className={styles.dropdownIcon}>💼</div>
+                  <div>
+                    <div className={styles.dropdownItemTitle}>Commercial Code</div>
+                    <div className={styles.dropdownItemDesc}>Business and trade regulations</div>
+                  </div>
+                </Link>
+              </div>
+
+              <div className={styles.dropdownSection}>
+                <h3 className={styles.dropdownTitle}>CONSTITUTIONAL</h3>
+                <Link href="/constitution" className={styles.dropdownItem} onClick={closeMobileMenu}>
+                  <div className={styles.dropdownIcon}>🏛️</div>
+                  <div>
+                    <div className={styles.dropdownItemTitle}>Constitution</div>
+                    <div className={styles.dropdownItemDesc}>Fundamental law of the state</div>
+                  </div>
+                </Link>
+                <Link href="/administrative" className={styles.dropdownItem} onClick={closeMobileMenu}>
+                  <div className={styles.dropdownIcon}>🏢</div>
+                  <div>
+                    <div className={styles.dropdownItemTitle}>Administrative Law</div>
+                    <div className={styles.dropdownItemDesc}>Government operations</div>
+                  </div>
+                </Link>
+              </div>
+
+              <div className={styles.dropdownSection}>
+                <h3 className={styles.dropdownTitle}>RESOURCES</h3>
+                <Link href="/search" className={styles.dropdownItem} onClick={closeMobileMenu}>
+                  <div className={styles.dropdownIcon}>🔍</div>
+                  <div>
+                    <div className={styles.dropdownItemTitle}>Advanced Search</div>
+                    <div className={styles.dropdownItemDesc}>Find specific articles and sections</div>
+                  </div>
+                </Link>
+                <Link href="/glossary" className={styles.dropdownItem} onClick={closeMobileMenu}>
+                  <div className={styles.dropdownIcon}>📚</div>
+                  <div>
+                    <div className={styles.dropdownItemTitle}>Legal Glossary</div>
+                    <div className={styles.dropdownItemDesc}>Definitions and terminology</div>
+                  </div>
+                </Link>
+              </div>
+            </div>
           </li>
           <li className={styles.navItem}>
             <Link href="/about" onClick={closeMobileMenu}>
@@ -100,7 +167,6 @@ export default function Header() {
           </li>
         </ul>
 
-        {/* Language Selector in Mobile Menu */}
         <section
           className={clsx(
             styles.languageSelectorCntr,
@@ -125,7 +191,6 @@ export default function Header() {
         </section>
       </nav>
 
-      {/* Desktop Language Selector */}
       <section
         className={clsx(
           styles.languageSelectorCntr,
@@ -149,7 +214,6 @@ export default function Header() {
         </div>
       </section>
 
-      {/* Mobile Menu Overlay */}
       {mobileMenuOpen && (
         <div className={styles.mobileOverlay} onClick={closeMobileMenu}></div>
       )}
