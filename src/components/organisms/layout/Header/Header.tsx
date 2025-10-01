@@ -80,81 +80,132 @@ export default function Header() {
         aria-label="Main Navigation"
       >
         <ul className={styles.navList}>
-          <li className={styles.navItem}>
-            <Link href="/" onClick={closeMobileMenu}>
-              Home
-            </Link>
-          </li>
-          <li 
+          <li
             className={clsx(styles.navItem, styles.dropdownContainer)}
             onMouseEnter={() => setDropdownOpen(true)}
             onMouseLeave={() => setDropdownOpen(false)}
           >
-            <button 
-              className={styles.dropdownTrigger}
-              onClick={toggleDropdown}
-            >
-              Search Laws <ChevronDown className={clsx(styles.chevron, { [styles.rotated]: dropdownOpen })} />
+            <button className={styles.dropdownTrigger} onClick={toggleDropdown}>
+              Explore{" "}
+              <ChevronDown
+                className={clsx(styles.chevron, {
+                  [styles.rotated]: dropdownOpen,
+                })}
+              />
             </button>
-            
-            <div className={clsx(styles.dropdown, { [styles.dropdownOpen]: dropdownOpen })}>
+
+            <div
+              className={clsx(styles.dropdown, {
+                [styles.dropdownOpen]: dropdownOpen,
+              })}
+            >
               <div className={styles.dropdownSection}>
                 <h3 className={styles.dropdownTitle}>LEGAL CODES</h3>
-                <Link href="/penal" className={styles.dropdownItem} onClick={closeMobileMenu}>
+                <Link
+                  href="/penal"
+                  className={styles.dropdownItem}
+                  onClick={closeMobileMenu}
+                >
                   <div className={styles.dropdownIcon}>⚖️</div>
                   <div>
                     <div className={styles.dropdownItemTitle}>Penal Code</div>
-                    <div className={styles.dropdownItemDesc}>Criminal law and offenses</div>
+                    <div className={styles.dropdownItemDesc}>
+                      Criminal law and offenses
+                    </div>
                   </div>
                 </Link>
-                <Link href="/civil" className={styles.dropdownItem} onClick={closeMobileMenu}>
+                <Link
+                  href="/civil"
+                  className={styles.dropdownItem}
+                  onClick={closeMobileMenu}
+                >
                   <div className={styles.dropdownIcon}>📋</div>
                   <div>
                     <div className={styles.dropdownItemTitle}>Civil Code</div>
-                    <div className={styles.dropdownItemDesc}>Private law and obligations</div>
+                    <div className={styles.dropdownItemDesc}>
+                      Private law and obligations
+                    </div>
                   </div>
                 </Link>
-                <Link href="/commercial" className={styles.dropdownItem} onClick={closeMobileMenu}>
+                <Link
+                  href="/commercial"
+                  className={styles.dropdownItem}
+                  onClick={closeMobileMenu}
+                >
                   <div className={styles.dropdownIcon}>💼</div>
                   <div>
-                    <div className={styles.dropdownItemTitle}>Commercial Code</div>
-                    <div className={styles.dropdownItemDesc}>Business and trade regulations</div>
+                    <div className={styles.dropdownItemTitle}>
+                      Commercial Code
+                    </div>
+                    <div className={styles.dropdownItemDesc}>
+                      Business and trade regulations
+                    </div>
                   </div>
                 </Link>
               </div>
 
               <div className={styles.dropdownSection}>
                 <h3 className={styles.dropdownTitle}>CONSTITUTIONAL</h3>
-                <Link href="/constitution" className={styles.dropdownItem} onClick={closeMobileMenu}>
+                <Link
+                  href="/constitution"
+                  className={styles.dropdownItem}
+                  onClick={closeMobileMenu}
+                >
                   <div className={styles.dropdownIcon}>🏛️</div>
                   <div>
                     <div className={styles.dropdownItemTitle}>Constitution</div>
-                    <div className={styles.dropdownItemDesc}>Fundamental law of the state</div>
+                    <div className={styles.dropdownItemDesc}>
+                      Fundamental law of the state
+                    </div>
                   </div>
                 </Link>
-                <Link href="/administrative" className={styles.dropdownItem} onClick={closeMobileMenu}>
+                <Link
+                  href="/administrative"
+                  className={styles.dropdownItem}
+                  onClick={closeMobileMenu}
+                >
                   <div className={styles.dropdownIcon}>🏢</div>
                   <div>
-                    <div className={styles.dropdownItemTitle}>Administrative Law</div>
-                    <div className={styles.dropdownItemDesc}>Government operations</div>
+                    <div className={styles.dropdownItemTitle}>
+                      Administrative Law
+                    </div>
+                    <div className={styles.dropdownItemDesc}>
+                      Government operations
+                    </div>
                   </div>
                 </Link>
               </div>
 
               <div className={styles.dropdownSection}>
                 <h3 className={styles.dropdownTitle}>RESOURCES</h3>
-                <Link href="/search" className={styles.dropdownItem} onClick={closeMobileMenu}>
+                <Link
+                  href="/search"
+                  className={styles.dropdownItem}
+                  onClick={closeMobileMenu}
+                >
                   <div className={styles.dropdownIcon}>🔍</div>
                   <div>
-                    <div className={styles.dropdownItemTitle}>Advanced Search</div>
-                    <div className={styles.dropdownItemDesc}>Find specific articles and sections</div>
+                    <div className={styles.dropdownItemTitle}>
+                      Advanced Search
+                    </div>
+                    <div className={styles.dropdownItemDesc}>
+                      Find specific articles and sections
+                    </div>
                   </div>
                 </Link>
-                <Link href="/glossary" className={styles.dropdownItem} onClick={closeMobileMenu}>
+                <Link
+                  href="/glossary"
+                  className={styles.dropdownItem}
+                  onClick={closeMobileMenu}
+                >
                   <div className={styles.dropdownIcon}>📚</div>
                   <div>
-                    <div className={styles.dropdownItemTitle}>Legal Glossary</div>
-                    <div className={styles.dropdownItemDesc}>Definitions and terminology</div>
+                    <div className={styles.dropdownItemTitle}>
+                      Legal Glossary
+                    </div>
+                    <div className={styles.dropdownItemDesc}>
+                      Definitions and terminology
+                    </div>
                   </div>
                 </Link>
               </div>
@@ -197,6 +248,7 @@ export default function Header() {
           styles.desktopLanguageSelector
         )}
       >
+        
         <button
           className={styles.languageSelector}
           aria-label="Select language"

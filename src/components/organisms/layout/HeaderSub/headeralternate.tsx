@@ -29,7 +29,7 @@ const HeaderAlternate = ({ setIsSidebarOpen }: HeaderProps) => {
             <a href="#about">About</a>
           </li>
           <li className={styles.navItem}>
-            <a href="#search-laws">Search Laws</a>
+            <a href="#search-laws">Explore</a>
           </li>
         </ul>
 
