@@ -3,10 +3,11 @@
 import { ChevronRight, X } from "@/icons";
 import styles from "./sidebarmain.module.css";
 import data from "@/data/data.json";
-import { Dispatch, JSX, SetStateAction, useState } from "react";
+import { Dispatch, JSX, SetStateAction, useEffect, useState } from "react";
 import { toSentenceCase } from "@/helper/toSentenceCase";
 import clsx from "clsx";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 // Props
 
@@ -36,7 +37,7 @@ interface SidebarMainProps {
   onClose: () => void;
 }
 
-// Used to iterate sidebar hierarchially - brittle
+// Used to iterate sidebar hierarchially - brittle - check later
 function iterate({
   iteratee,
   prefix,
@@ -133,7 +134,43 @@ const Options = ({
 };
 
 const SidebarMain = ({ isOpen, onClose }: SidebarMainProps) => {
+  const pathname = usePathname();
+
   const [openMap, setOpenMap] = useState<Record<string, boolean>>({});
+  console.log(openMap);
+
+  const deconstructUrl = (url: string) => {
+    // Open current section in sidebar when navigated to
+    const splitUrl = url.split("/penal/");
+
+    const result = splitUrl[1].match(
+      /^book-\d+(?:\/part-\d+(?:\/chap-\d+)?)?$/
+    );
+
+    if (result) {
+      const path = result[0]; // e.g. "book-1/part-2/chap-3"
+      const segments = path.split("/");
+
+      // Build parent paths: ["book-1", "book-1/part-2", "book-1/part-2/chap-3"]
+      const parents: string[] = [];
+      for (let i = 0; i < segments.length; i++) {
+        parents.push(segments.slice(0, i + 1).join("/"));
+      }
+
+      // Update openMap with all parent paths set to true
+      setOpenMap((prev) => {
+        const updated = { ...prev };
+        parents.forEach((p) => {
+          updated[p] = true;
+        });
+        return updated;
+      });
+    }
+  };
+
+  useEffect(() => {
+    deconstructUrl(pathname);
+  }, []);
 
   const toggle = (id: string) => {
     setOpenMap((prev) => ({
