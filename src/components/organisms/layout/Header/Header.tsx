@@ -31,8 +31,6 @@ export default function Header() {
 
   // useEffect(() => {
   //   const handleClickOutside = (event: MouseEvent) => {
-  //     console.log("I have been called");
-  //     console.log(event.target as Element);
   //     if (
   //       mobileMenuOpen &&
   //       !(event.target as Element).closest(`.${styles.nav}`)

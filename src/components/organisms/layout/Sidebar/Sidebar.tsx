@@ -10,7 +10,6 @@ import Link from "next/link";
 import { ChapterDataType, ContentCategories } from "@/types/types";
 
 const isTouchDevice = typeof window !== "undefined" && "ontouchstart" in window;
-console.log("I am a touch device", isTouchDevice);
 
 // Types
 interface OptionProps {
@@ -393,7 +392,6 @@ const Sidebar = ({ setIsOpen, isOpen }: SidebarProps) => {
 
   // For mobile effect
   const [isChapterTabVisible, setIsChapterTabVisible] = useState(false);
-  console.log("Chapters open sesames", isChapterTabVisible);
 
   useEffect(() => {
     if (isOpen) {

@@ -271,7 +271,6 @@ const routeProcessing = (route: string) => {
   if (match) {
     const [, bookId, partId] = match;
     result = [parseInt(bookId), parseInt(partId)];
-    console.log(result); // [1, 1]
   }
   return result;
 };
@@ -281,8 +280,6 @@ const page = () => {
   const router = useRouter();
 
   const [selectedBook, selectedPart] = routeProcessing(pathname);
-
-  console.log(selectedBook, selectedPart);
 
   // Add more robust things
 
