@@ -137,14 +137,13 @@ const SidebarMain = ({ isOpen, onClose }: SidebarMainProps) => {
   const pathname = usePathname();
 
   const [openMap, setOpenMap] = useState<Record<string, boolean>>({});
-  console.log(openMap);
 
   const deconstructUrl = (url: string) => {
     // Open current section in sidebar when navigated to
     const splitUrl = url.split("/penal/");
 
     const result = splitUrl[1].match(
-      /^book-\d+(?:\/part-\d+(?:\/chap-\d+)?)?$/
+      /^book-\d+(?:\/part-\d+(?:\/chapter-\d+)?)?$/
     );
 
     if (result) {
