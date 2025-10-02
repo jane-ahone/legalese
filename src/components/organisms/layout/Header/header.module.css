@@ -380,6 +380,7 @@
   /* Hide desktop navigation */
   .nav {
     position: fixed;
+    overflow-y: scroll;
     top: 0;
     left: -100%;
     width: 80%;
