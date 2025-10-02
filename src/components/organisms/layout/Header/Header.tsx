@@ -17,8 +17,6 @@ import {
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [languageOptionMobileOpen, setLanguageOptionMobileOpen] =
-    useState(false);
   const [dropdownOpen, setDropdownOpen] = useState(false);
 
   // Monitor page position - could be performance issue
@@ -244,12 +242,12 @@ export default function Header() {
               height={16}
             />
           </button>
-          {languageOptionMobileOpen && (
+          {
             <div className={styles.languageOptions}>
               <button lang="en">English</button>
               <button lang="fr">French</button>
             </div>
-          )}
+          }
         </section>
       </nav>
 
