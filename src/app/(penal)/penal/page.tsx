@@ -176,7 +176,7 @@ const Penal = () => {
                       </td>
                       <td
                         className={clsx(
-                          "py-4 px-4 text-gray-700 text-sm md:text-base break-keep ",
+                          "py-4 px-4 text-gray-700 text-xs md:text-base break-keep ",
                           styles.lineBreak
                         )}
                       >

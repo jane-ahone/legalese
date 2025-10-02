@@ -28,9 +28,6 @@ const HeaderAlternate = ({ setIsSidebarOpen }: HeaderProps) => {
           <li className={styles.navItem}>
             <a href="#about">About</a>
           </li>
-          <li className={styles.navItem}>
-            <a href="#search-laws">Explore</a>
-          </li>
         </ul>
 
         <button className={styles.languageButton}>

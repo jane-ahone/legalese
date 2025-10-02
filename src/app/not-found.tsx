@@ -1,7 +1,8 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { Mail, ArrowRight } from "lucide-react";
+import { Mail, ArrowRight, ArrowLeft } from "lucide-react";
+import Link from "next/link";
 
 export default function ComingSoon() {
   const [email, setEmail] = useState("");
@@ -30,7 +31,9 @@ export default function ComingSoon() {
 
       {/* Subtle gradient accent */}
       <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-neutral-950 opacity-60"></div>
-
+      <Link href="/" className="absolute top-10 left-10">
+        <ArrowLeft color="white" width={36} height={36} />
+      </Link>
       <div
         className={`relative z-10 text-center max-w-3xl transition-all duration-1000 ${
           mounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
