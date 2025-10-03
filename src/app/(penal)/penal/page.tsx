@@ -29,7 +29,7 @@ const data: SectionDataType[] = [
   },
   {
     title: "Parts",
-    desc: "Each Book is subdivided into Parts. For example, in Book II (Special Provisions), the Parts group together broad categories of offences: offences against the State, against persons, against property, and against public order. These groupings help readers quickly locate the family of offences relevant to a given case.",
+    desc: "Each Book is subdivided into Parts. For example, in Book II (Special Provisions), the Parts group together broad categories of offences: offences against the State, against persons, against property, and against public order. ",
     href: "/penal/book-1/part-1",
   },
   {
@@ -176,7 +176,7 @@ const Penal = () => {
                       </td>
                       <td
                         className={clsx(
-                          "py-4 px-4 text-gray-700 text-xs md:text-base break-keep ",
+                          "py-4 px-4 text-gray-700 text-xs  md:text-base break-keep ",
                           styles.lineBreak
                         )}
                       >

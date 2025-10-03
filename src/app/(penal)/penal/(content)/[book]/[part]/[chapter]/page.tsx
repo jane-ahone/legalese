@@ -1,3 +1,4 @@
+import clsx from "clsx";
 import styles from "./ChapterTemplate.module.css";
 
 const ChapterTemplate = () => {
@@ -85,7 +86,7 @@ Section.`}
         </div>
       </article>
 
-      <aside className={styles.tocSidebar}>
+      <aside className={clsx(styles.tocSidebar, "hidden lg:block")}>
         <div className={styles.tocContainer}>
           <h3 className={styles.tocTitle}>Table of Contents</h3>
           <ul className={styles.tocList}>

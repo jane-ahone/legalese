@@ -8,6 +8,7 @@ import { toSentenceCase } from "@/helper/toSentenceCase";
 import clsx from "clsx";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { ContentCategories } from "@/types/types";
 
 // Props
 
@@ -56,17 +57,27 @@ function iterate({
   return iteratee.map((item: any, index: number) => {
     const id = `${parentId}${prefix}-${index + 1}`; // unique ID per node
     const isOpen = openMap[id] ?? false;
+    let childPrefix = "";
 
+    // Titles of node
     const keys = Object.keys(item);
+    // Values of node
     const values = Object.values(item);
+    // Finding the object key pair which is an iteratable
     iterating = values.findIndex((element: any) => Array.isArray(element));
-    const childPrefix = toSentenceCase(keys[iterating]).slice(0, -1);
+
+    console.log("K V I", keys, values, iterating);
+    // Getting its title to serve as the prefix of its link
+
+    if (iterating >= 0) {
+      childPrefix = keys[iterating].slice(0, -1);
+    }
 
     return (
       <li
         key={index}
         className={clsx(styles.optionItem, {
-          [styles.optionItemBorder]: prefix != "Chapter",
+          [styles.optionItemBorder]: prefix != ContentCategories.CHAP.toLowerCase(),
           [styles.optionItemActive]: isOpen,
         })}
       >
@@ -75,7 +86,7 @@ function iterate({
           num={index + 1}
           prefix={prefix}
           title={item.title}
-          icon={prefix !== "Chapter"}
+          icon={prefix !== ContentCategories.CHAP.toLowerCase()}
           isOpen={isOpen}
           onToggle={() => toggle(id)}
           onLinkClick={onLinkClick}
@@ -138,8 +149,8 @@ const SidebarMain = ({ isOpen, onClose }: SidebarMainProps) => {
 
   const [openMap, setOpenMap] = useState<Record<string, boolean>>({});
 
+  // Open current section in sidebar when navigated to
   const deconstructUrl = (url: string) => {
-    // Open current section in sidebar when navigated to
     const splitUrl = url.split("/penal/");
 
     const result = splitUrl[1].match(

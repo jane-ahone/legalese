@@ -289,9 +289,9 @@ const Options = ({
     part_num: number | undefined,
     chap_num: number | undefined
   ) => {
-    if (type == "Part" && part_num) {
+    if (type == ContentCategories.PARTS && part_num) {
       setSelectedOption((prev) => ({ ...prev, part: part_num }));
-    } else if (type == "Chapter" && chap_num) {
+    } else if (type == ContentCategories.CHAP && chap_num) {
       setSelectedOption((prev) => ({ ...prev, chapter: chap_num }));
     }
   };
@@ -446,7 +446,7 @@ const Sidebar = ({ setIsOpen, isOpen }: SidebarProps) => {
             {selectedOption.book == 1
               ? book1Parts.map((link, index) => (
                   <Options
-                    type="Part"
+                    type={ContentCategories.PARTS}
                     key={index}
                     num={index + 1}
                     data={link}
@@ -458,7 +458,7 @@ const Sidebar = ({ setIsOpen, isOpen }: SidebarProps) => {
                 ))
               : book2Parts.map((link, index) => (
                   <Options
-                    type="Part"
+                    type={ContentCategories.CHAP}
                     key={index}
                     num={index + 1}
                     data={link}
@@ -495,7 +495,7 @@ const Sidebar = ({ setIsOpen, isOpen }: SidebarProps) => {
               {selectedOption.book == 1
                 ? book1Chapters[selectedOption.part - 1].map((link, index) => (
                     <Options
-                      type="Chapter"
+                      type={ContentCategories.CHAP}
                       key={index}
                       num={index + 1}
                       data={link}
@@ -507,7 +507,7 @@ const Sidebar = ({ setIsOpen, isOpen }: SidebarProps) => {
                 : book2Chapters[selectedOption.part - 1].map((link, index) => (
                     <Options
                       num={index + 1}
-                      type="Chapter"
+                      type={ContentCategories.CHAP}
                       key={index}
                       data={link}
                       selectedOption={selectedOption}
