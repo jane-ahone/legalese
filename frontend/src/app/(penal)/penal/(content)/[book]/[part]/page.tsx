@@ -281,7 +281,7 @@ const page = () => {
 
   const [selectedBook, selectedPart] = routeProcessing(pathname);
 
-  // Add more robust things
+  // Add more robust validation
 
   if (selectedBook > 2 || selectedBook < 0 || selectedPart < 0) {
     router.push("/not-found");
@@ -291,7 +291,7 @@ const page = () => {
     <section className={styles.section}>
       <p className={styles.bookTitle}>
         Part {selectedPart}:{" "}
-        {bookParts[selectedBook - 1].parts[selectedPart-1].title }
+        {bookParts[selectedBook - 1].parts[selectedPart - 1].title}
       </p>
       <p className={styles.bookContent}>{bookParts[selectedBook - 1].desc}</p>
 

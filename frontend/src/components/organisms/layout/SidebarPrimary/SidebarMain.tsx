@@ -66,7 +66,6 @@ function iterate({
     // Finding the object key pair which is an iteratable
     iterating = values.findIndex((element: any) => Array.isArray(element));
 
-    console.log("K V I", keys, values, iterating);
     // Getting its title to serve as the prefix of its link
 
     if (iterating >= 0) {
@@ -77,7 +76,8 @@ function iterate({
       <li
         key={index}
         className={clsx(styles.optionItem, {
-          [styles.optionItemBorder]: prefix != ContentCategories.CHAP.toLowerCase(),
+          [styles.optionItemBorder]:
+            prefix != ContentCategories.CHAP.toLowerCase(),
           [styles.optionItemActive]: isOpen,
         })}
       >
