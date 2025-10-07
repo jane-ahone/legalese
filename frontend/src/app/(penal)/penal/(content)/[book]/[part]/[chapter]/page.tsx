@@ -1,9 +1,12 @@
 "use client";
 
+// To do - Caching, Add a Next and Previous button
+
 import clsx from "clsx";
 import styles from "./ChapterTemplate.module.css";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+import { ChaptersResponse } from "@/types/types";
 
 const ChapterTemplate = () => {
   const routeProcessing = (route: string) => {
@@ -21,7 +24,7 @@ const ChapterTemplate = () => {
 
   const [selectedBook, selectedPart, selectedChapter] =
     routeProcessing(pathname);
-  const [chapter, setChapter] = useState();
+  const [chapters, setChapter] = useState<ChaptersResponse | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -54,7 +57,7 @@ const ChapterTemplate = () => {
           throw new Error(`Response status: ${response.status}`);
         }
 
-        const result = await response.json();
+        const result: ChaptersResponse = await response.json();
         console.log(result);
         setChapter(result);
       } catch (error) {
@@ -66,7 +69,7 @@ const ChapterTemplate = () => {
         setIsLoading(false);
       }
     })();
-  }, [selectedBook, selectedPart, selectedChapter]); // Added dependencies so it refetches when route changes
+  }, [selectedBook, selectedPart, selectedChapter]); // Refetches when route changes
 
   // Sample tags data
   const tags = [
@@ -113,62 +116,115 @@ const ChapterTemplate = () => {
               {selectedChapter}
             </p>
           </nav>
-          <h1 className={styles.title}>Chapter 1: Legal Repercussions</h1>
+          <h1 className={styles.title}>
+            Chapter {selectedChapter}: {chapters?.[0].chapter_title}
+          </h1>
         </header>
 
         <div className={styles.content}>
           <section id="introduction" className={styles.section}>
-            <p className={styles.lead}>
-              The criminal law of the Republic shall apply: a) to any offence of
-              which any ingredient has taken place within its territory ; b) to
-              any offence against the security of the State or of counterfeiting
-              the Great Seal or the current money of the State wherever
-              committed. Provided that no foreigner may be tried for an offence
-              to which the law of the Republic applies solely by virtue of this
-              Subsection unless he has been arrested within the territory of the
-              Republic or has been extradited to it
-            </p>
+            <p className={styles.lead}>summary</p>
           </section>
 
+          {/* Render sub-chapter */}
           <section id="death" className={styles.section}>
-            <h2 className={styles.sectionTitle}>A: Death</h2>
+            {chapters?.map((chapter, index) => (
+              <article key={index}>
+                {chapter.sub_chapter && (
+                  <h2 className={styles.sectionTitle} key={`chapter-${index}`}>
+                    {chapter.sub_chapter} : {chapter.subchapter_title}
+                  </h2>
+                )}
 
-            <div id="section1" className={styles.subsection}>
-              <h3 className={styles.subsectionTitle}>Section 1: Content</h3>
-              <p style={{ whiteSpace: "pre-wrap" }}>
-                {`(1) Whoever, with intent to commit a feicriy defined by Sections 77
-112 and 114, or to hinder the operations of the forces of order against those
-committing any such felony forms an armed band, or holds any office or
-command in it or joins in such band's commission of or attempt to commit
-such felony shall be punished with imprisonment for life.
+                {chapter.sections.map((data, sIndex) => (
+                  <div
+                    id="section2"
+                    className={styles.subsection}
+                    key={`section-${sIndex}`}
+                  >
+                    <h3 className={styles.subsectionTitle}>
+                      Section {data.section_num}: {data.section_title}
+                    </h3>
+                    <p style={{ whiteSpace: "pre-wrap" }}>{data.description}</p>
 
-(2) Any other member of such band shall be punished with
-imprisonment for from 10 (ten) to (twenty) years.
+                    {/* render sub section if exists */}
+                    {data.sub_section && (
+                      <article className={styles.subsection}>
+                        <h3 className={styles.subsectionTitle}>
+                          Section {data.section_num} - {data.sub_section}:{" "}
+                          {data.subsection_title}
+                        </h3>
+                        <p style={{ whiteSpace: "pre-wrap" }}>
+                          {data.sub_description}
+                        </p>
+                      </article>
+                    )}
+                  </div>
+                ))}
+              </article>
+            ))}
 
-(3) For the purposes of this Section an armed band shall mean any
+            <nav aria-label="Chapter navigation" className={styles.chapterNav}>
+              <button
+                className={styles.navButton}
+                onClick={() => {
+                  /* Navigate to previous chapter */
+                }}
+                disabled={selectedChapter === 1} // Disable if on first chapter
+                aria-label="Go to previous chapter"
+              >
+                <svg
+                  className={styles.navIcon}
+                  width="20"
+                  height="20"
+                  viewBox="0 0 20 20"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M12.5 15L7.5 10L12.5 5"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+                Previous
+              </button>
 
-gathering of 5 (five) or more persons of whom any one bears any arm, open
-or concealed.
-
-(4) The provisions of Section 95 (5) of this Code shall apply to this
-Section.`}
-              </p>
-            </div>
-
-            <div id="section2" className={styles.subsection}>
-              <h3 className={styles.subsectionTitle}>Section 2: Content</h3>
-              <p>
-                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam
-                ipsum ex. Lorem ipsum dolor sit amet, consectetur adipiscing
-                elit. Aliquam ipsum ex, bibendum nec facilisis ac, tempus non
-                arcu. Nulla at consequat nisl. Duis laoreet quis leo non mollis.
-              </p>
-            </div>
+              <button
+                className={styles.navButton}
+                onClick={() => {
+                  /* Navigate to next chapter */
+                }}
+                aria-label="Go to next chapter"
+              >
+                Next
+                <svg
+                  className={styles.navIcon}
+                  width="20"
+                  height="20"
+                  viewBox="0 0 20 20"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M7.5 15L12.5 10L7.5 5"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </button>
+            </nav>
           </section>
 
           {/* Tags Section */}
           <section id="tags" className={styles.tagsSection}>
-            <h3 className={styles.tagsTitle}>Chapter Tags</h3>
+            <h3 className={styles.tagsTitle}>Tags</h3>
             <div className={styles.tagsContainer}>
               {tags.map((tag, index) => (
                 <span key={index} className={styles.tag}>
