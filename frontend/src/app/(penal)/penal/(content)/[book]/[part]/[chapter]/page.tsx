@@ -6,25 +6,27 @@ import clsx from "clsx";
 import styles from "./ChapterTemplate.module.css";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { ChaptersResponse } from "@/types/types";
+import { Chapter, ChaptersResponse, TocChapter } from "@/types/types";
+import { ChevronLeft, ChevronRight } from "lucide-react";
+
+const routeProcessing = (route: string) => {
+  const match = route.match(/book-(\d+)\/part-(\d+)\/chapter-(\d+)/);
+  let result = [-1, -1, -1];
+  if (match) {
+    const [, bookId, partId, chapId] = match;
+    result = [parseInt(bookId), parseInt(partId), parseInt(chapId)];
+  }
+  return result;
+};
 
 const ChapterTemplate = () => {
-  const routeProcessing = (route: string) => {
-    const match = route.match(/book-(\d+)\/part-(\d+)\/chapter-(\d+)/);
-    let result = [-1, -1, -1];
-    if (match) {
-      const [, bookId, partId, chapId] = match;
-      result = [parseInt(bookId), parseInt(partId), parseInt(chapId)];
-    }
-    return result;
-  };
-
   const pathname = usePathname();
   const router = useRouter();
 
   const [selectedBook, selectedPart, selectedChapter] =
     routeProcessing(pathname);
-  const [chapters, setChapter] = useState<ChaptersResponse | null>(null);
+  const [chapters, setChapter] = useState<Chapter[] | null>(null);
+  const [toc, setToc] = useState<TocChapter[] | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -59,7 +61,8 @@ const ChapterTemplate = () => {
 
         const result: ChaptersResponse = await response.json();
         console.log(result);
-        setChapter(result);
+        setChapter(result.chapter);
+        setToc(result.toc);
       } catch (error) {
         console.error(error);
         setError(
@@ -122,9 +125,9 @@ const ChapterTemplate = () => {
         </header>
 
         <div className={styles.content}>
-          <section id="introduction" className={styles.section}>
+          {/* <section id="introduction" className={styles.section}>
             <p className={styles.lead}>summary</p>
-          </section>
+          </section> */}
 
           {/* Render sub-chapter */}
           <section id="death" className={styles.section}>
@@ -173,23 +176,7 @@ const ChapterTemplate = () => {
                 disabled={selectedChapter === 1} // Disable if on first chapter
                 aria-label="Go to previous chapter"
               >
-                <svg
-                  className={styles.navIcon}
-                  width="20"
-                  height="20"
-                  viewBox="0 0 20 20"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                  aria-hidden="true"
-                >
-                  <path
-                    d="M12.5 15L7.5 10L12.5 5"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
+                <ChevronLeft className={styles.navIcon} />
                 Previous
               </button>
 
@@ -201,23 +188,7 @@ const ChapterTemplate = () => {
                 aria-label="Go to next chapter"
               >
                 Next
-                <svg
-                  className={styles.navIcon}
-                  width="20"
-                  height="20"
-                  viewBox="0 0 20 20"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                  aria-hidden="true"
-                >
-                  <path
-                    d="M7.5 15L12.5 10L7.5 5"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
+                <ChevronRight className={styles.navIcon} />
               </button>
             </nav>
           </section>
@@ -240,20 +211,28 @@ const ChapterTemplate = () => {
         <div className={styles.tocContainer}>
           <h3 className={styles.tocTitle}>Table of Contents</h3>
           <ul className={styles.tocList}>
+            {toc?.map((data, index) => (
+              <li key={index}>
+                {data.sub_chapter && (
+                  <button className={clsx(data.sub_chapter)}>
+                    {data.sub_chapter}: {data.subchapter_title}
+                  </button>
+                )}
+                <ul>
+                  {data.sections.map((section, sectionIndex) => (
+                    <li
+                      key={sectionIndex}
+                      className={clsx()}
+                      onClick={() => {}}
+                    >
+                      Section {section.section_num}: {section.section_title}
+                    </li>
+                  ))}
+                </ul>
+              </li>
+            ))}
             <li>
-              <button>Introduction</button>
-            </li>
-            <li>
-              <button>A: Death</button>
-            </li>
-            <li>
-              <button>Section 1: Content</button>
-            </li>
-            <li>
-              <button>Section 2: Content</button>
-            </li>
-            <li>
-              <button>Tags</button>
+              <button onClick={() => {}}>Tags</button>
             </li>
           </ul>
         </div>

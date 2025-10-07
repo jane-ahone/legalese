@@ -40,4 +40,19 @@ export interface Chapter {
 }
 
 // The full response type
-export type ChaptersResponse = Chapter[];
+export type ChaptersResponse = { toc: TocChapter[]; chapter: Chapter[] };
+
+// Each section in the TOC
+export interface TocSection {
+  section_num: number;
+  section_title: string;
+}
+
+// Chapter-level structure
+export interface TocChapter {
+  chap_num: number;
+  chapter_title: string;
+  sub_chapter: string | null;
+  subchapter_title: string | null;
+  sections: TocSection[];
+}
