@@ -2,7 +2,7 @@ import express, { type Request, type Response } from "express";
 
 const router = express.Router();
 
-import pool from "../db/connectDb.mjs";
+import pool from "../db/connectDb.mts";
 
 import { z } from "zod";
 
