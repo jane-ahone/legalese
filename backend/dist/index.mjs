@@ -7,6 +7,7 @@ app.use(cors());
 app.use(express.json());
 app.use("/fetch-section", SectionRouter);
 app.get("/", (req, res) => {
+  console.log("Hey ladiess");
   res.send("Hello World!");
 });
 app.listen(port, () => {
