@@ -1,0 +1,12 @@
+{
+  "watch": ["src", "config"],
+  "ext": "js,ts,json,mts,mjs",
+  "ignore": ["node_modules", "dist"],
+  "execMap": {
+    "ts": "ts-node"
+  },
+  "delay": "2500ms",
+  "env": {
+    "NODE_ENV": "development"
+  }
+}
