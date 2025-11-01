@@ -1,6 +1,6 @@
 import express from "express";
 const router = express.Router();
-import pool from "../db/connectDb.mjs";
+import pool from "../db/connectDb";
 import { z } from "zod";
 // Zod schema for request body
 const fetchSectionSchema = z.object({
