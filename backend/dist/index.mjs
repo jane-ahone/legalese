@@ -1,6 +1,6 @@
 import express from "express";
 import cors from "cors";
-import SectionRouter from "./routes/fetch-sections";
+import SectionRouter from "./routes/fetch-sections.mjs";
 const app = express();
 const port = 5000;
 app.use(cors());
