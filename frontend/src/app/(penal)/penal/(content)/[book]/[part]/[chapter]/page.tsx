@@ -42,7 +42,7 @@ const ChapterTemplate = () => {
       setIsLoading(true);
       setError(null);
 
-      const url = "http://localhost:5000/fetch-section";
+      const url = `${process.env.BACKEND_URL}/fetch-section`;
       try {
         const response = await fetch(url, {
           method: "POST",
