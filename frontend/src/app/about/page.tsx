@@ -1,4 +1,4 @@
-import Header from "@/components/organisms/layout/HeaderLanding/Header";
+import Header from "@/components/organisms/layout/Headers/HeaderLanding/Header";
 import styles from "./about.module.css";
 
 export default function About() {
@@ -13,18 +13,18 @@ export default function About() {
             <p>
               Legalese is your comprehensive legal research platform, designed
               to make law accessible to everyone. We believe that understanding
-              the law shouldn&rsquo;t require a law degree, which is why we&rsquo;ve built a
-              powerful yet intuitive tool that simplifies legal research for
-              professionals, students, and citizens alike.
+              the law shouldn&rsquo;t require a law degree, which is why
+              we&rsquo;ve built a powerful yet intuitive tool that simplifies
+              legal research for professionals, students, and citizens alike.
             </p>
 
             <p>
               Our platform provides instant access to an extensive database of
               laws, regulations, and legal precedents. With advanced search
               capabilities and user-friendly navigation, you can quickly find
-              the information you need, whether you&rsquo;re preparing for a case,
-              conducting academic research, or simply seeking to understand your
-              rights and obligations.
+              the information you need, whether you&rsquo;re preparing for a
+              case, conducting academic research, or simply seeking to
+              understand your rights and obligations.
             </p>
 
             <p>

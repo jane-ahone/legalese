@@ -1,6 +1,6 @@
 "use client";
-import SidebarMain from "@/components/organisms/layout/SidebarPrimary/SidebarMain";
-import HeaderAlternate from "@/components/organisms/layout/CategoryHeader/headeralternate";
+import SidebarMain from "@/components/organisms/layout/Sidebar/Sidebar";
+import Header from "@/components/organisms/layout/Headers/CategoryHeader/header";
 import { useState, useEffect } from "react";
 
 export default function SidebarLayout({
@@ -38,7 +38,7 @@ export default function SidebarLayout({
 
   return (
     <div className="px-6 pt-6">
-      <HeaderAlternate setIsSidebarOpen={setIsSidebarOpen} />
+      <Header IsMenuPresentOnDesktop={false} setIsOpen={setIsSidebarOpen} />
 
       {/* Mobile Overlay */}
       {isSidebarOpen && (
@@ -50,7 +50,6 @@ export default function SidebarLayout({
 
       <main className="md:grid grid-cols-[0.4fr_1fr] md:min-h-screen">
         <SidebarMain
-        
           isOpen={isSidebarOpen}
           onClose={() => setIsSidebarOpen(false)}
         />

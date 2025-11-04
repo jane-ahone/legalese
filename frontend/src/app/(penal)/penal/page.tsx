@@ -3,12 +3,11 @@
 import Card from "@/components/organisms/Card";
 import styles from "./page.module.css";
 
-import HeaderSub from "@/components/organisms/layout/CategoryHeader/page";
+import Header from "@/components/organisms/layout/Headers/CategoryHeader/header";
 import { useState } from "react";
 import Link from "next/link";
 import clsx from "clsx";
 import Sidebar from "@/components/organisms/layout/Sidebar/Sidebar";
-import SidebarMain from "@/components/organisms/layout/SidebarPrimary/SidebarMain";
 
 interface SectionDataType {
   title: string;
@@ -97,13 +96,13 @@ const Penal = () => {
 
   return (
     <main className={styles.penalContainer}>
-      <HeaderSub IsMenuPresent={true} setIsOpen={setIsOpen} />
+      <Header IsMenuPresentOnDesktop={true} setIsOpen={setIsOpen} />
 
       <div
         id="sidebar-modal"
         className={clsx(styles.penalModal, { [styles.finalPosition]: isOpen })}
       >
-        <SidebarMain
+        <Sidebar
           activateMobileNavStyling={true}
           onClose={() => setIsOpen(false)}
           isOpen={isOpen}
@@ -114,7 +113,7 @@ const Penal = () => {
         <header className={styles.header}>
           <h1 className={styles.headerTitle}>Penal Code</h1>
           <p className={styles.headerDesc}>
-            {` The Penal Code of Cameroon is the main law that explains what actions are considered crimes and what punishments apply. It is organized into sections that cover general rules and specific offences, like crimes against people, property, or public order. It helps everyone understand what the law allows or forbids, guides judges and lawyers in court, and protect the rights of citizens by making sure punishments are applied fairly and consistently.`}
+            {`The Penal Code of Cameroon is the main law that explains what actions are considered crimes and what punishments apply. It is organized into sections that cover general rules and specific offences, like crimes against people, property, or public order. It helps everyone understand what the law allows or forbids, guides judges and lawyers in court, and protect the rights of citizens by making sure punishments are applied fairly and consistently.`}
           </p>
         </header>
 
