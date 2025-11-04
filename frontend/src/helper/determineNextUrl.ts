@@ -9,17 +9,21 @@ interface ValidityReturns {
 
 const navigationMap = rawPenalNavigationMap as NavigationMap;
 
-console.log(navigationMap)
-;
-
 export function isUrlValid(currentNavData: number[]): ValidityReturns {
-  // If we can return the last partNum and last chapter Num then the url is valid
+  // If we can return the values; last partNum and last chapter Num, then the url is valid
   try {
     const lastPartNum = Number(
       Object.keys(navigationMap[currentNavData[0] - 1]).at(-1)
     );
     const lastChapterNum =
-      navigationMap[currentNavData[0] - 1][currentNavData[1] - 1];
+      navigationMap[currentNavData[0] - 1][currentNavData[1]];
+
+    if (
+      !(lastPartNum && lastChapterNum) ||
+      currentNavData[2] > lastChapterNum
+    ) {
+      throw new Error();
+    }
 
     return { status: true, data: [lastPartNum, lastChapterNum] };
   } catch {
@@ -35,8 +39,6 @@ export function nextUrl(
   let bookNum = currentNavData[0];
   let partNum = currentNavData[1];
   let chapNum = currentNavData[2];
-
-  console.log('Part Chap',lastPartNum, lastChapNum)
 
   if (chapNum < lastChapNum) {
     chapNum = chapNum + 1;
@@ -63,9 +65,7 @@ export function nextUrl(
 
   const url = `book-${bookNum}/part-${partNum}/chap-${chapNum}`;
 
-  console.log(url);
-
-  return [bookNum, partNum, chapNum];
+  return url;
 }
 
 export function previousUrl(
@@ -101,14 +101,10 @@ export function previousUrl(
 
   const url = `book-${bookNum}/part-${partNum}/chap-${chapNum}`;
 
-  console.log(url);
-
-  return [bookNum, partNum, chapNum];
+  return url;
 }
 
-export function determineNextUrl(url: string) {
-
-  console.log('Current url', url)
+export function determineNavigationUrls(url: string) {
   const splitUrl = url.split("/penal/");
 
   if (splitUrl.length >= 2) {
@@ -129,7 +125,7 @@ export function determineNextUrl(url: string) {
 
       if (isValid.status === false) {
         // Invalid url
-        console.log("Wrong params");
+        console.error("Wrong params");
         return;
       } else {
         // Valid url
@@ -143,9 +139,9 @@ export function determineNextUrl(url: string) {
           isValid.data[0],
           isValid.data[1]
         );
-    
-      }
 
+        return { previousUrlData, nextUrlData };
+      }
     }
   }
 }

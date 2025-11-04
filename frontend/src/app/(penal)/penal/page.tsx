@@ -8,7 +8,6 @@ import { useState } from "react";
 import Link from "next/link";
 import clsx from "clsx";
 import Sidebar from "@/components/organisms/layout/Sidebar/Sidebar";
-import { determineNextUrl } from "@/helper/determineNextUrl";
 
 interface SectionDataType {
   title: string;
@@ -94,7 +93,6 @@ const Section = ({ title, desc, href }: SectionDataType) => {
 
 const Penal = () => {
   const [isOpen, setIsOpen] = useState(false);
-  determineNextUrl("http://localhost:3000/penal/book-1/part-3/chapter-10");
 
   return (
     <main className={styles.penalContainer}>
