@@ -3,7 +3,7 @@
 import Card from "@/components/organisms/Card";
 import styles from "./page.module.css";
 import Sidebar from "@/components/organisms/layout/Sidebar/Sidebar";
-import HeaderSub from "@/components/organisms/layout/HeaderSub/page";
+import HeaderSub from "@/components/organisms/layout/CategoryHeader/page";
 import { useState } from "react";
 import Link from "next/link";
 import clsx from "clsx";

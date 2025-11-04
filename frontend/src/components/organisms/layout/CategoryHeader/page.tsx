@@ -24,7 +24,7 @@ const Header = ({ setIsOpen }: HeaderProps) => {
       <nav className={styles.navSecondary} aria-label="Secondary menu">
         <ul className={styles.navList}>
           <li className={styles.navItem}>
-            <a href="#about">About</a>
+            <a href="/about-us">About Us</a>
           </li>
         </ul>
 

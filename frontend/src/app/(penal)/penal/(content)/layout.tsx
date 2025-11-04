@@ -1,6 +1,6 @@
 "use client";
 import SidebarMain from "@/components/organisms/layout/SidebarPrimary/SidebarMain";
-import HeaderAlternate from "@/components/organisms/layout/HeaderSub/headeralternate";
+import HeaderAlternate from "@/components/organisms/layout/CategoryHeader/headeralternate";
 import { useState, useEffect } from "react";
 
 export default function SidebarLayout({

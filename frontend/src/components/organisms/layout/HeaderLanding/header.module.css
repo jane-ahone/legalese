@@ -1,8 +1,9 @@
 /* Header.module.css */
 .header {
   display: flex;
-  justify-content: space-between;
+  /* justify-content: space-between; */
   align-items: center;
+  gap: 3rem;
   padding: 1.25rem 2rem;
   border-bottom: 1px solid #95959527;
   position: fixed;
@@ -31,6 +32,7 @@
 .nav {
   display: flex;
   align-items: center;
+  display: none;
 }
 
 .navList {
@@ -64,9 +66,9 @@
 
 /* Language Selector */
 .languageSelectorCntr {
-  display: none;
   position: relative;
   display: inline-block;
+  display: none !important;
 }
 
 .languageSelector {

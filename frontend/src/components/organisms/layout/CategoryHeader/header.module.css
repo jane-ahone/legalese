@@ -84,6 +84,7 @@
 .languageSelectorCntr {
   position: relative;
   display: inline-block;
+  display: none;
 }
 
 .languageSelector {

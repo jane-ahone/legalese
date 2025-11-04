@@ -1,11 +1,12 @@
-import Header from "@/components/organisms/layout/Header/Header";
 import Image from "next/image";
 import styles from "./page.module.css";
 import Link from "next/link";
 import DescriptionCards from "@/components/templates/descriptionCard";
 import Card from "@/components/organisms/Card";
+import Footer from "@/components/organisms/layout/Footer/Footer";
+import Header from "@/components/organisms/layout/HeaderLanding/Header";
 
-const data = [
+const appFeatures = [
   {
     title: "Browse by Category",
     subtitle: " Organized Like the Official Code",
@@ -26,8 +27,8 @@ const data = [
 export default function Home() {
   return (
     <>
-      <Header />
-
+    <Header/>
+    <main>
       {/* Hero */}
 
       <section className={styles.hero}>
@@ -38,7 +39,7 @@ export default function Home() {
           </h2>
           <div className={styles.heroDescriptionCntr}>
             <p className={styles.heroDescription}>
-              Search through the complete penal code  quickly and easily. No more
+              Search through the complete penal code quickly and easily. No more
               flipping through thick books or hundred page PDFs
             </p>
           </div>
@@ -63,7 +64,7 @@ export default function Home() {
 
       {/* Description section */}
 
-      <DescriptionCards data={data} />
+      <DescriptionCards data={appFeatures} />
 
       {/* Quick Access section */}
 
@@ -80,6 +81,8 @@ export default function Home() {
           </div>
         </div>
       </section>
-    </>
+    </main>
+     <Footer />
+     </>
   );
 }
