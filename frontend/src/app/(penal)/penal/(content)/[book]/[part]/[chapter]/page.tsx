@@ -8,6 +8,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Chapter, ChaptersResponse, TocChapter } from "@/types/types";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import { determineNavigationUrls, isUrlValid } from "@/helper/determineNextUrl";
 
 const routeProcessing = (route: string) => {
   const match = route.match(/book-(\d+)\/part-(\d+)\/chapter-(\d+)/);
@@ -31,9 +32,16 @@ const ChapterTemplate = () => {
   const [error, setError] = useState<string | null>(null);
 
   // Add more robust validation
-  if (selectedBook > 2 || selectedBook < 0 || selectedPart < 0) {
+  const isValid = isUrlValid([selectedBook, selectedPart, selectedChapter]);
+  if (isValid.status == false) {
     router.push("/not-found");
   }
+
+  // Fetch next route
+
+  const data = determineNavigationUrls(pathname);
+
+  console.log(data);
 
   // Fetch chapter
   useEffect(() => {
