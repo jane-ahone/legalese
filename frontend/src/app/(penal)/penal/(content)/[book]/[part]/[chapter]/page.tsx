@@ -9,6 +9,7 @@ import { useEffect, useState } from "react";
 import { Chapter, ChaptersResponse, TocChapter } from "@/types/types";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { determineNavigationUrls, isUrlValid } from "@/helper/determineNextUrl";
+import Link from "next/link";
 
 const routeProcessing = (route: string) => {
   const match = route.match(/book-(\d+)\/part-(\d+)\/chapter-(\d+)/);
@@ -181,7 +182,7 @@ const ChapterTemplate = () => {
                 className={styles.navButton}
                 onClick={() => {
                   /* Navigate to previous chapter */
-                  router.push(`${data?.previousUrlData}`);
+                  router.push(`/penal/${data?.previousUrlData}`);
                 }}
                 disabled={selectedChapter === 1} // Disable if on first chapter
                 aria-label="Go to previous chapter"
@@ -190,17 +191,19 @@ const ChapterTemplate = () => {
                 Previous
               </button>
 
-              <button
-                className={styles.navButton}
-                onClick={() => {
-                  /* Navigate to next chapter */
-                  router.push(`${data?.nextUrlData}`);
-                }}
-                aria-label="Go to next chapter"
-              >
-                Next
-                <ChevronRight className={styles.navIcon} />
-              </button>
+              <Link href={`/penal/${data?.nextUrlData}`}>
+                <button
+                  className={styles.navButton}
+                  onClick={() => {
+                    /* Navigate to next chapter */
+                    router.push(`/penal/${data?.nextUrlData}`);
+                  }}
+                  aria-label="Go to next chapter"
+                >
+                  Next
+                  <ChevronRight className={styles.navIcon} />
+                </button>
+              </Link>
             </nav>
           </section>
 
