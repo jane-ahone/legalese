@@ -178,26 +178,22 @@ const ChapterTemplate = () => {
             ))}
 
             <nav aria-label="Chapter navigation" className={styles.chapterNav}>
-              <button
-                className={styles.navButton}
-                onClick={() => {
-                  /* Navigate to previous chapter */
-                  router.push(`/penal/${data?.previousUrlData}`);
-                }}
-                disabled={selectedChapter === 1} // Disable if on first chapter
-                aria-label="Go to previous chapter"
-              >
-                <ChevronLeft className={styles.navIcon} />
-                Previous
-              </button>
+              <Link href={`/penal/${data?.previousUrlData}`}>
+                <button
+                  className={styles.navButton}
+                  disabled={
+                    selectedChapter === 1 || data?.previousUrlData === null
+                  } // Disable if on first chapter
+                  aria-label="Go to previous chapter"
+                >
+                  <ChevronLeft className={styles.navIcon} />
+                  Previous
+                </button>
+              </Link>
 
               <Link href={`/penal/${data?.nextUrlData}`}>
                 <button
                   className={styles.navButton}
-                  onClick={() => {
-                    /* Navigate to next chapter */
-                    router.push(`/penal/${data?.nextUrlData}`);
-                  }}
                   aria-label="Go to next chapter"
                 >
                   Next
