@@ -58,7 +58,7 @@ export function nextUrl(
         bookNum = bookNum + 1;
       } else if (bookNum == 2) {
         // End of navigation
-        return [null, null, null];
+        return null;
       }
     }
   }
@@ -94,7 +94,7 @@ export function previousUrl(
       }
       // Already at the very beginning
       else if (bookNum === 1) {
-        return [null, null, null];
+        return null;
       }
     }
   }
