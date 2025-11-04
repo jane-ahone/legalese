@@ -181,6 +181,7 @@ const ChapterTemplate = () => {
                 className={styles.navButton}
                 onClick={() => {
                   /* Navigate to previous chapter */
+                  router.push(`${data?.previousUrlData}`);
                 }}
                 disabled={selectedChapter === 1} // Disable if on first chapter
                 aria-label="Go to previous chapter"
@@ -193,6 +194,7 @@ const ChapterTemplate = () => {
                 className={styles.navButton}
                 onClick={() => {
                   /* Navigate to next chapter */
+                  router.push(`${data?.nextUrlData}`);
                 }}
                 aria-label="Go to next chapter"
               >
