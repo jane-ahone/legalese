@@ -1,11 +1,12 @@
-import Header from "@/components/organisms/layout/Header/Header";
 import Image from "next/image";
 import styles from "./page.module.css";
 import Link from "next/link";
 import DescriptionCards from "@/components/templates/descriptionCard";
 import Card from "@/components/organisms/Card";
+import Footer from "@/components/organisms/layout/Footer/Footer";
+import Header from "@/components/organisms/layout/Headers/HeaderLanding/Header";
 
-const data = [
+const appFeatures = [
   {
     title: "Browse by Category",
     subtitle: " Organized Like the Official Code",
@@ -27,59 +28,61 @@ export default function Home() {
   return (
     <>
       <Header />
+      <main>
+        {/* Hero */}
 
-      {/* Hero */}
+        <section className={styles.hero}>
+          <div className={styles.heroBlur}>
+            <h1 className={styles.heroTitle}>Legalese</h1>
+            <h2 className={styles.heroSubtitle}>
+              Find Any Law in the Cameroonian Penal Code
+            </h2>
+            <div className={styles.heroDescriptionCntr}>
+              <p className={styles.heroDescription}>
+                Search through the complete penal code quickly and easily. No
+                more flipping through thick books or hundred page PDFs
+              </p>
+            </div>
 
-      <section className={styles.hero}>
-        <div className={styles.heroBlur}>
-          <h1 className={styles.heroTitle}>Legalese</h1>
-          <h2 className={styles.heroSubtitle}>
-            Find Any Law in the Cameroonian Penal Code
-          </h2>
-          <div className={styles.heroDescriptionCntr}>
-            <p className={styles.heroDescription}>
-              Search through the complete penal code  quickly and easily. No more
-              flipping through thick books or hundred page PDFs
+            <p className={styles.heroDisclaimer}>
+              This is not legal advice - purely a reference tool for reading
+              actual legal text
             </p>
+            <Link href="/penal">
+              <button className={styles.heroButton}>Get Started</button>
+            </Link>
           </div>
 
-          <p className={styles.heroDisclaimer}>
-            This is not legal advice - purely a reference tool for reading
-            actual legal text
-          </p>
-          <Link href="/penal">
-            <button className={styles.heroButton}>Get Started</button>
-          </Link>
-        </div>
+          <Image
+            src="/Monument.png"
+            alt="Image of the Reunification Monument"
+            width={4000}
+            height={4000}
+            className={styles.heroImg}
+          />
+        </section>
 
-        <Image
-          src="/Monument.png"
-          alt="Image of the Reunification Monument"
-          width={4000}
-          height={4000}
-          className={styles.heroImg}
-        />
-      </section>
+        {/* Description section */}
 
-      {/* Description section */}
+        <DescriptionCards data={appFeatures} />
 
-      <DescriptionCards data={data} />
+        {/* Quick Access section */}
 
-      {/* Quick Access section */}
-
-      <section className="py-20 bg-gray-100">
-        <div className="container mx-auto px-6">
-          <h2 className="text-4xl md:text-5xl font-serif font-bold text-center mb-12">
-            Quick Access to Popular Sections
-          </h2>
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-            <Card />
-            <Card />
-            <Card />
-            <Card />
+        <section className="py-20 bg-gray-100">
+          <div className="container mx-auto px-6">
+            <h2 className="text-4xl md:text-5xl font-serif font-bold text-center mb-12">
+              Quick Access to Popular Sections
+            </h2>
+            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+              <Card />
+              <Card />
+              <Card />
+              <Card />
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      </main>
+      <Footer />
     </>
   );
 }

@@ -8,10 +8,6 @@
   background: #1c1616;
 }
 
-.navPrimary {
-  display: none;
-}
-
 .navSecondary {
   display: flex;
   align-items: center;
@@ -40,6 +36,7 @@
 }
 
 .title {
+
   font-size: 2rem;
   font-weight: bold;
 }
@@ -84,6 +81,7 @@
 .languageSelectorCntr {
   position: relative;
   display: inline-block;
+  display: none;
 }
 
 .languageSelector {

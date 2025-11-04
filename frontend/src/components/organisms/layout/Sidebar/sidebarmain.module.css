@@ -1,0 +1,329 @@
+/* Desktop sidebar styles */
+.sidebar {
+  background-color: #f9f9f9;
+  border-right: 1px solid #ddd;
+  min-width: 300px;
+  height: 100vh;
+  position: sticky;
+  top: 0;
+  overflow-y: scroll;
+  padding: 1rem;
+}
+
+/* Mobile header with close button, not visible on desktop */
+.mobileHeader {
+  display: none;
+}
+
+.linkList {
+  list-style: none;
+  margin-top: 1rem;
+}
+
+.linkItem {
+  display: flex;
+  flex-direction: column;
+  padding: 0.75rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.linkContent {
+  color: #000;
+  font-family: Inter;
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.75;
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.linkText {
+  font-size: 0.95rem;
+  color: #333;
+  margin: 0;
+}
+
+.bookTitle {
+  font-weight: bold;
+  color: #222;
+}
+
+.bookNum {
+  font-weight: 600;
+  color: #021b23;
+}
+
+/* Options */
+.optionItem {
+  list-style: none;
+  padding: 1rem 1rem;
+  margin: 0rem 0.5rem 0 0.5rem;
+  transition: background 0.2s ease;
+}
+
+.optionItemBorder {
+  border-left: 2px solid #bdbdbd9a;
+  transition: border 0.2s ease;
+}
+
+.optionItemActive {
+  border-color: #8a8a8a;
+}
+
+.optionItem:hover {
+  background: #f9fafb;
+}
+
+.optionContent {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.optionIcon {
+  flex-shrink: 0;
+  color: #6b7280;
+  transition: transform 0.2s ease-in-out;
+  cursor: pointer;
+}
+
+.rotate {
+  rotate: 90deg;
+}
+
+.optionText {
+  font-size: 0.875rem;
+  color: #1f2937;
+}
+
+.optionNum {
+  font-weight: 600;
+  color: #021b23;
+}
+
+.optionTitle {
+  font-weight: 500;
+}
+
+/* Force mobile styles when .forceMobile class is present */
+.forceMobile .sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 320px;
+  max-width: 85vw;
+  height: 100vh;
+  z-index: 50;
+  background-color: #ffffff;
+  border-right: 1px solid #ddd;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1),
+    0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  transform: translateX(-100%);
+  transition: transform 0.3s ease-in-out;
+  overflow-y: scroll;
+  padding: 0;
+  padding-top: 0;
+  will-change: transform;
+  -webkit-overflow-scrolling: touch;
+}
+
+.forceMobile .sidebarOpen {
+  display: block !important;
+  transform: translateX(0);
+}
+
+.forceMobile .mobileHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid #e5e7eb;
+  background-color: #f9fafb;
+}
+
+.forceMobile .sidebarTitle {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: #1f2937;
+  margin: 0;
+}
+
+.forceMobile .closeButton {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #6b7280;
+  padding: 0.5rem;
+  border-radius: 0.375rem;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.forceMobile .closeButton:hover {
+  background-color: #e5e7eb;
+  color: #374151;
+}
+
+.forceMobile .linkList {
+  padding: 1rem 1.5rem;
+}
+
+.forceMobile .linkItem {
+  padding: 1rem 0.75rem;
+}
+
+.forceMobile .linkContent {
+  font-size: 1rem;
+  padding: 0.5rem 0;
+}
+
+.forceMobile .linkText {
+  font-size: 0.9rem;
+}
+
+.forceMobile .optionItem {
+  padding: 0.75rem 1rem;
+  margin: 0 0.25rem;
+}
+
+.forceMobile .optionText {
+  font-size: 0.8rem;
+}
+
+.forceMobile .sidebar::-webkit-scrollbar {
+  width: 4px;
+}
+
+.forceMobile .sidebar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.forceMobile .sidebar::-webkit-scrollbar-thumb {
+  background-color: #d1d5db;
+  border-radius: 2px;
+}
+
+.forceMobile .sidebar::-webkit-scrollbar-thumb:hover {
+  background-color: #9ca3af;
+}
+
+/* Mobile and below styles */
+@media (max-width: 767px) {
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 320px;
+    max-width: 85vw;
+    height: 100vh;
+    z-index: 50;
+    background-color: #ffffff;
+    border-right: 1px solid #ddd;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1),
+      0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    transform: translateX(-100%);
+    transition: transform 0.3s ease-in-out;
+    overflow-y: scroll;
+    padding: 0;
+    will-change: transform;
+  }
+
+  .sidebarOpen {
+    display: block !important;
+    transform: translateX(0);
+  }
+
+  .mobileHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid #e5e7eb;
+    background-color: #f9fafb;
+  }
+
+  .sidebarTitle {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: #1f2937;
+    margin: 0;
+  }
+
+  .closeButton {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #6b7280;
+    padding: 0.5rem;
+    border-radius: 0.375rem;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .closeButton:hover {
+    background-color: #e5e7eb;
+    color: #374151;
+  }
+
+  /* Adjust sidebar content padding on mobile */
+  .sidebar {
+    padding-top: 0;
+  }
+
+  .linkList {
+    padding: 1rem 1.5rem;
+  }
+
+  /* Mobile-specific adjustments for better touch interaction */
+
+  .linkItem {
+    padding: 1rem 0.75rem;
+  }
+
+  .linkContent {
+    font-size: 1rem;
+    padding: 0.5rem 0;
+  }
+
+  .linkText {
+    font-size: 0.9rem;
+  }
+
+  .optionItem {
+    padding: 0.75rem 1rem;
+    margin: 0 0.25rem;
+  }
+
+  .optionText {
+    font-size: 0.8rem;
+  }
+
+  /* Ensure proper scrolling on mobile */
+  .sidebar {
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Scrollbar styling */
+  .sidebar::-webkit-scrollbar {
+    width: 4px;
+  }
+
+  .sidebar::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .sidebar::-webkit-scrollbar-thumb {
+    background-color: #d1d5db;
+    border-radius: 2px;
+  }
+
+  .sidebar::-webkit-scrollbar-thumb:hover {
+    background-color: #9ca3af;
+  }
+}

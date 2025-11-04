@@ -40,10 +40,4 @@ h6 {
 svg {
   display: inline-block;
 }
-/* Large desktop adjustments */
-@media (min-width: 1440px) {
-  .penalContainer {
-    /* max-width: 1200px; */
-    /* margin: 0 auto; */
-  }
-}
+
