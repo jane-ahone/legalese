@@ -2,11 +2,13 @@
 
 import Card from "@/components/organisms/Card";
 import styles from "./page.module.css";
-import Sidebar from "@/components/organisms/layout/Sidebar/Sidebar";
+
 import HeaderSub from "@/components/organisms/layout/CategoryHeader/page";
 import { useState } from "react";
 import Link from "next/link";
 import clsx from "clsx";
+import Sidebar from "@/components/organisms/layout/Sidebar/Sidebar";
+import SidebarMain from "@/components/organisms/layout/SidebarPrimary/SidebarMain";
 
 interface SectionDataType {
   title: string;
@@ -95,13 +97,17 @@ const Penal = () => {
 
   return (
     <main className={styles.penalContainer}>
-      <HeaderSub setIsOpen={setIsOpen} />
+      <HeaderSub IsMenuPresent={true} setIsOpen={setIsOpen} />
 
       <div
         id="sidebar-modal"
         className={clsx(styles.penalModal, { [styles.finalPosition]: isOpen })}
       >
-        <Sidebar setIsOpen={setIsOpen} isOpen={isOpen} />
+        <SidebarMain
+          activateMobileNavStyling={true}
+          onClose={() => setIsOpen(false)}
+          isOpen={isOpen}
+        />
       </div>
 
       <section className={styles.penal}>

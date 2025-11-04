@@ -5,17 +5,20 @@ import Link from "next/link";
 
 interface HeaderProps {
   setIsOpen: Dispatch<SetStateAction<boolean>>;
+  IsMenuPresent?: boolean;
 }
 
-const Header = ({ setIsOpen }: HeaderProps) => {
+const Header = ({ setIsOpen, IsMenuPresent = false }: HeaderProps) => {
   return (
     <header className={styles.header}>
-      <nav className={styles.navPrimary} aria-label="Main menu">
-        <button onClick={() => setIsOpen(true)} className={styles.menuButton}>
-          <Menu width={20} height={20} />
-          <span className={styles.menuLabel}>Menu</span>
-        </button>
-      </nav>
+      {IsMenuPresent && (
+        <nav className={styles.navPrimary} aria-label="Main menu">
+          <button onClick={() => setIsOpen(true)} className={styles.menuButton}>
+            <Menu width={20} height={20} />
+            <span className={styles.menuLabel}>Menu</span>
+          </button>
+        </nav>
+      )}
 
       <h1 className={styles.title}>
         <Link href="/">Legalese</Link>

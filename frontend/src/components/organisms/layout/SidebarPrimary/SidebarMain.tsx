@@ -36,6 +36,7 @@ interface IterateType {
 interface SidebarMainProps {
   isOpen?: boolean;
   onClose: () => void;
+  activateMobileNavStyling?: boolean;
 }
 
 // Used to iterate sidebar hierarchially - brittle - check later
@@ -144,7 +145,11 @@ const Options = ({
   );
 };
 
-const SidebarMain = ({ isOpen, onClose }: SidebarMainProps) => {
+const SidebarMain = ({
+  isOpen,
+  onClose,
+  activateMobileNavStyling = false,
+}: SidebarMainProps) => {
   const pathname = usePathname();
 
   const [openMap, setOpenMap] = useState<Record<string, boolean>>({});
@@ -153,28 +158,30 @@ const SidebarMain = ({ isOpen, onClose }: SidebarMainProps) => {
   const deconstructUrl = (url: string) => {
     const splitUrl = url.split("/penal/");
 
-    const result = splitUrl[1].match(
-      /^book-\d+(?:\/part-\d+(?:\/chapter-\d+)?)?$/
-    );
+    if (splitUrl.length >= 2) {
+      const result = splitUrl[1].match(
+        /^book-\d+(?:\/part-\d+(?:\/chapter-\d+)?)?$/
+      );
 
-    if (result) {
-      const path = result[0]; // e.g. "book-1/part-2/chap-3"
-      const segments = path.split("/");
+      if (result) {
+        const path = result[0]; // e.g. "book-1/part-2/chap-3"
+        const segments = path.split("/");
 
-      // Build parent paths: ["book-1", "book-1/part-2", "book-1/part-2/chap-3"]
-      const parents: string[] = [];
-      for (let i = 0; i < segments.length; i++) {
-        parents.push(segments.slice(0, i + 1).join("/"));
-      }
+        // Build parent paths: ["book-1", "book-1/part-2", "book-1/part-2/chap-3"]
+        const parents: string[] = [];
+        for (let i = 0; i < segments.length; i++) {
+          parents.push(segments.slice(0, i + 1).join("/"));
+        }
 
-      // Update openMap with all parent paths set to true
-      setOpenMap((prev) => {
-        const updated = { ...prev };
-        parents.forEach((p) => {
-          updated[p] = true;
+        // Update openMap with all parent paths set to true
+        setOpenMap((prev) => {
+          const updated = { ...prev };
+          parents.forEach((p) => {
+            updated[p] = true;
+          });
+          return updated;
         });
-        return updated;
-      });
+      }
     }
   };
 
@@ -190,92 +197,97 @@ const SidebarMain = ({ isOpen, onClose }: SidebarMainProps) => {
   };
 
   return (
-    <aside
-      className={clsx(
-        styles.sidebar,
-        "hidden md:block", // Hidden on mobile by default
-        isOpen && styles.sidebarOpen // Show when open on mobile
-      )}
-    >
-      {/* Mobile close button */}
-      <div className={styles.mobileHeader}>
-        <h2 className={styles.sidebarTitle}>Navigation</h2>
-        <button
-          onClick={onClose}
-          className={styles.closeButton}
-          aria-label="Close sidebar"
-        >
-          <X width={24} height={24} />
-        </button>
-      </div>
-      <nav>
-        <ul className={styles.linkList}>
-          <li className={styles.linkItem}>
-            <div className={styles.linkContent}>
-              <ChevronRight
-                width={16}
-                height={16}
-                onClick={() => toggle("book-1")}
-                className={`shrink-0 ${openMap["book-1"] ? styles.rotate : ""}`}
-              />
-              <Link href="/penal/book-1">
-                <p className={styles.linkText}>
-                  <span className={styles.bookNum}>Book 1:</span>{" "}
-                  <span className={styles.bookTitle}>
-                    Criminal Law - Application of Criminal Law
-                  </span>
-                </p>
-              </Link>
-            </div>
-            <ul>
-              {openMap["book-1"] && (
+    <div className={clsx({ [styles.forceMobile]: activateMobileNavStyling })}>
+      <aside
+        className={clsx(
+          styles.sidebar,
+          "hidden md:block", // Hidden on mobile by default
+          isOpen && styles.sidebarOpen // Show when open on mobile
+        )}
+      >
+        {/* Mobile close button */}
+        <div className={clsx(styles.mobileHeader)}>
+          <h2 className={styles.sidebarTitle}>Navigation</h2>
+          <button
+            onClick={onClose}
+            className={styles.closeButton}
+            aria-label="Close sidebar"
+          >
+            <X width={24} height={24} />
+          </button>
+        </div>
+        <nav>
+          <ul className={styles.linkList}>
+            <li className={styles.linkItem}>
+              <div className={styles.linkContent}>
+                <ChevronRight
+                  width={16}
+                  height={16}
+                  onClick={() => toggle("book-1")}
+                  className={`shrink-0 ${
+                    openMap["book-1"] ? styles.rotate : ""
+                  }`}
+                />
+                <Link href="/penal/book-1">
+                  <p className={styles.linkText}>
+                    <span className={styles.bookNum}>Book 1:</span>{" "}
+                    <span className={styles.bookTitle}>
+                      Criminal Law - Application of Criminal Law
+                    </span>
+                  </p>
+                </Link>
+              </div>
+              <ul>
+                {openMap["book-1"] && (
+                  <ul>
+                    {iterate({
+                      iteratee: data[0].parts,
+                      prefix: "part",
+                      openMap,
+                      toggle,
+                      setOpenMap,
+                      parentId: "book-1/",
+                      onLinkClick: onClose,
+                    })}
+                  </ul>
+                )}
+              </ul>
+            </li>
+            <li className={styles.linkItem}>
+              <div className={styles.linkContent}>
+                <ChevronRight
+                  width={16}
+                  height={16}
+                  className={`shrink-0 ${
+                    openMap["book-2"] ? styles.rotate : ""
+                  }`}
+                  onClick={() => toggle("book-2")}
+                />
+                <Link href="/penal/book-2">
+                  <p className={styles.linkText}>
+                    <span className={styles.bookNum}>Book 2:</span>{" "}
+                    <span className={styles.bookTitle}>Particular Crimes</span>
+                  </p>
+                </Link>
+              </div>
+              {openMap["book-2"] && (
                 <ul>
                   {iterate({
-                    iteratee: data[0].parts,
+                    iteratee: data[1].parts,
                     prefix: "part",
                     openMap,
                     toggle,
                     setOpenMap,
-                    parentId: "book-1/",
+                    parentId: "book-2/",
                     onLinkClick: onClose,
                   })}
                 </ul>
               )}
-            </ul>
-          </li>
-
-          <li className={styles.linkItem}>
-            <div className={styles.linkContent}>
-              <ChevronRight
-                width={16}
-                height={16}
-                className={`shrink-0 ${openMap["book-2"] ? styles.rotate : ""}`}
-                onClick={() => toggle("book-2")}
-              />
-              <Link href="/penal/book-2">
-                <p className={styles.linkText}>
-                  <span className={styles.bookNum}>Book 2:</span>{" "}
-                  <span className={styles.bookTitle}>Particular Crimes</span>
-                </p>
-              </Link>
-            </div>
-            {openMap["book-2"] && (
-              <ul>
-                {iterate({
-                  iteratee: data[1].parts,
-                  prefix: "part",
-                  openMap,
-                  toggle,
-                  setOpenMap,
-                  parentId: "book-2/",
-                  onLinkClick: onClose,
-                })}
-              </ul>
-            )}
-          </li>
-        </ul>
-      </nav>
-    </aside>
+            </li>
+          </ul>
+        </nav>
+      </aside>
+    </div>
   );
 };
 

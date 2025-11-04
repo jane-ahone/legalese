@@ -1,0 +1,62 @@
+/* About.module.css */
+.container {
+  min-height: 100vh;
+  padding-top: 2rem;
+  background-color: #1a1a1a;
+  color: #ffffff;
+}
+
+.main {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 7rem 3rem;
+}
+
+.title {
+  font-size: 4rem;
+  font-weight: 300;
+  font-style: italic;
+  margin-bottom: 3rem;
+  letter-spacing: -1px;
+}
+
+.content {
+  line-height: 1.8;
+  font-size: 1rem;
+  color: #cccccc;
+}
+
+.content p {
+  margin-bottom: 2rem;
+  text-align: justify;
+}
+
+.content p:last-child {
+  margin-bottom: 0;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .header {
+    flex-direction: column;
+    gap: 1.5rem;
+    padding: 1.5rem;
+  }
+
+  .nav {
+    gap: 1.5rem;
+    font-size: 0.9rem;
+  }
+
+  .main {
+    padding: 3rem 1.5rem;
+  }
+
+  .title {
+    font-size: 2.5rem;
+  }
+
+  .content {
+    font-size: 0.95rem;
+  }
+}
