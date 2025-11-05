@@ -13,6 +13,7 @@ import Link from "next/link";
 
 const routeProcessing = (route: string) => {
   const match = route.match(/book-(\d+)\/part-(\d+)\/chapter-(\d+)/);
+  console.log("Match", match);
   let result = [-1, -1, -1];
   if (match) {
     const [, bookId, partId, chapId] = match;
@@ -23,6 +24,8 @@ const routeProcessing = (route: string) => {
 
 const ChapterTemplate = () => {
   const pathname = usePathname();
+
+  console.log("pathname:", pathname);
   const router = useRouter();
 
   const [selectedBook, selectedPart, selectedChapter] =
@@ -32,10 +35,14 @@ const ChapterTemplate = () => {
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
+  console.log(selectedBook, selectedPart, selectedChapter);
+
   // Add more robust validation
   const isValid = isUrlValid([selectedBook, selectedPart, selectedChapter]);
+  console.log(isValid);
   if (isValid.status == false) {
-    router.push("/not-found");
+    // router.push("/not-found");
+    console.log("error");
   }
 
   // Fetch next route

@@ -63,7 +63,7 @@ export function nextUrl(
     }
   }
 
-  const url = `book-${bookNum}/part-${partNum}/chap-${chapNum}`;
+  const url = `book-${bookNum}/part-${partNum}/chapter-${chapNum}`;
 
   return url;
 }
@@ -99,7 +99,7 @@ export function previousUrl(
     }
   }
 
-  const url = `book-${bookNum}/part-${partNum}/chap-${chapNum}`;
+  const url = `book-${bookNum}/part-${partNum}/chapter-${chapNum}`;
 
   return url;
 }
