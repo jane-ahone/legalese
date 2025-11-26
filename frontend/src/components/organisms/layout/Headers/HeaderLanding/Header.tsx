@@ -27,35 +27,17 @@ export default function Header() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // Closes sidebar when clicking ouside of it
-
   // useEffect(() => {
-  //   const handleClickOutside = (event: MouseEvent) => {
-  //     if (
-  //       mobileMenuOpen &&
-  //       !(event.target as Element).closest(`.${styles.nav}`)
-  //     ) {
-  //       setMobileMenuOpen(false);
-  //     }
+  //   if (mobileMenuOpen) {
+  //     document.body.style.overflow = "hidden";
+  //   } else {
+  //     document.body.style.overflow = "unset";
+  //   }
+
+  //   return () => {
+  //     document.body.style.overflow = "unset";
   //   };
-
-  //   document.addEventListener("click", handleClickOutside);
-  //   return () => document.removeEventListener("click", handleClickOutside);
   // }, [mobileMenuOpen]);
-
-  // Prevent scrolling of the main page when sidebar is open
-
-  useEffect(() => {
-    if (mobileMenuOpen) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "unset";
-    }
-
-    return () => {
-      document.body.style.overflow = "unset";
-    };
-  }, [mobileMenuOpen]);
 
   // Functions
 

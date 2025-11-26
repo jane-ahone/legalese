@@ -1,6 +1,6 @@
 "use client";
 
-// To do - Caching, Add a Next and Previous button
+// To do - Caching,
 
 import clsx from "clsx";
 import styles from "./ChapterTemplate.module.css";
@@ -10,10 +10,10 @@ import { Chapter, ChaptersResponse, TocChapter } from "@/types/types";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { determineNavigationUrls, isUrlValid } from "@/helper/determineNextUrl";
 import Link from "next/link";
+import React from "react";
 
 const routeProcessing = (route: string) => {
   const match = route.match(/book-(\d+)\/part-(\d+)\/chapter-(\d+)/);
-  console.log("Match", match);
   let result = [-1, -1, -1];
   if (match) {
     const [, bookId, partId, chapId] = match;
@@ -25,7 +25,6 @@ const routeProcessing = (route: string) => {
 const ChapterTemplate = () => {
   const pathname = usePathname();
 
-  console.log("pathname:", pathname);
   const router = useRouter();
 
   const [selectedBook, selectedPart, selectedChapter] =
@@ -35,21 +34,15 @@ const ChapterTemplate = () => {
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
-  console.log(selectedBook, selectedPart, selectedChapter);
-
   // Add more robust validation
   const isValid = isUrlValid([selectedBook, selectedPart, selectedChapter]);
-  console.log(isValid);
+
   if (isValid.status == false) {
-    // router.push("/not-found");
-    console.log("error");
+    router.push("/not-found");
   }
 
   // Fetch next route
-
   const data = determineNavigationUrls(pathname);
-
-  console.log(data);
 
   // Fetch chapter
   useEffect(() => {
@@ -146,10 +139,10 @@ const ChapterTemplate = () => {
             <p className={styles.lead}>summary</p>
           </section> */}
 
-          {/* Render sub-chapter */}
+          {/* Render sections */}
           <section id="death" className={styles.section}>
             {chapters?.map((chapter, index) => (
-              <article key={index}>
+              <React.Fragment key={index}>
                 {chapter.sub_chapter && (
                   <h2 className={styles.sectionTitle} key={`chapter-${index}`}>
                     {chapter.sub_chapter} : {chapter.subchapter_title}
@@ -157,8 +150,8 @@ const ChapterTemplate = () => {
                 )}
 
                 {chapter.sections.map((data, sIndex) => (
-                  <div
-                    id="section2"
+                  <article
+                    id={`section-${data.section_num}`}
                     className={styles.subsection}
                     key={`section-${sIndex}`}
                   >
@@ -179,11 +172,12 @@ const ChapterTemplate = () => {
                         </p>
                       </article>
                     )}
-                  </div>
+                  </article>
                 ))}
-              </article>
+              </React.Fragment>
             ))}
 
+            {/* Navigation button */}
             <nav aria-label="Chapter navigation" className={styles.chapterNav}>
               <Link href={`/penal/${data?.previousUrlData}`}>
                 <button
@@ -224,35 +218,37 @@ const ChapterTemplate = () => {
         </div>
       </article>
 
+      {/* Table of Contents */}
+
       <aside className={clsx(styles.tocSidebar, "hidden lg:block")}>
-        <div className={styles.tocContainer}>
-          <h3 className={styles.tocTitle}>Table of Contents</h3>
-          <ul className={styles.tocList}>
-            {toc?.map((data, index) => (
-              <li key={index}>
-                {data.sub_chapter && (
-                  <button className={clsx(data.sub_chapter)}>
-                    {data.sub_chapter}: {data.subchapter_title}
-                  </button>
-                )}
-                <ul>
-                  {data.sections.map((section, sectionIndex) => (
-                    <li
-                      key={sectionIndex}
-                      className={clsx()}
-                      onClick={() => {}}
-                    >
+        <h3 className={styles.tocTitle}>Table of Contents</h3>
+        <ul className={styles.tocList}>
+          {toc?.map((data, index) => (
+            <li key={index}>
+              {data.sub_chapter && (
+                <button className={clsx(data.sub_chapter)}>
+                  {data.sub_chapter}: {data.subchapter_title}
+                </button>
+              )}
+              <ul>
+                {data.sections.map((section, sectionIndex) => (
+                  <Link
+                    className={"scroll-smooth"}
+                    key={sectionIndex}
+                    href={`#section-${section.section_num}`}
+                  >
+                    <li className={clsx()} onClick={() => {}}>
                       Section {section.section_num}: {section.section_title}
                     </li>
-                  ))}
-                </ul>
-              </li>
-            ))}
-            <li>
-              <button onClick={() => {}}>Tags</button>
+                  </Link>
+                ))}
+              </ul>
             </li>
-          </ul>
-        </div>
+          ))}
+          <Link href="#tags">
+            <li>Tags</li>
+          </Link>
+        </ul>
       </aside>
     </div>
   );

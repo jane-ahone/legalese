@@ -17,6 +17,10 @@
   --font-mono: var(--font-geist-mono);
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   /* max-width: 1440px; */
   margin: 0 auto;
@@ -40,4 +44,3 @@ h6 {
 svg {
   display: inline-block;
 }
-

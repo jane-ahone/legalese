@@ -79,10 +79,10 @@
   margin-left: 2rem;
   max-height: calc(100vh - 4rem);
   overflow-y: auto;
+  background-color: #f8f9fa;
 }
 
 .tocContainer {
-  background-color: #f8f9fa; 
 }
 
 .tocTitle {
@@ -471,7 +471,7 @@
   content: "→";
   position: absolute;
   left: 0rem;
-  
+
   opacity: 0;
   transition: opacity 0.15s ease;
   color: #3b82f6;
@@ -528,4 +528,3 @@
     display: none;
   }
 }
-
