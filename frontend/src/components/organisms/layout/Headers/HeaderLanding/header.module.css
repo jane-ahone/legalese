@@ -151,7 +151,7 @@
 /* Mobile Menu Button (Hamburger) */
 
 .mobileMenuBtn {
-  display: none;
+  display: none !important;
   flex-direction: column;
   justify-content: space-between;
   width: 24px;

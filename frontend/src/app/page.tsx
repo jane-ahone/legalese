@@ -3,7 +3,6 @@ import styles from "./page.module.css";
 import Link from "next/link";
 import DescriptionCards from "@/components/templates/descriptionCard";
 import Card from "@/components/organisms/Card";
-import Footer from "@/components/organisms/layout/Footer/Footer";
 import Header from "@/components/organisms/layout/Headers/HeaderLanding/Header";
 
 const appFeatures = [
@@ -82,7 +81,7 @@ export default function Home() {
           </div>
         </section>
       </main>
-      <Footer />
+   
     </>
   );
 }

@@ -4,6 +4,7 @@ import clsx from "clsx";
 import { useState, useEffect } from "react";
 import styles from "./header.module.css";
 import { ChevronDown } from "@/icons";
+import SearchPage from "@/app/search/[query]/page";
 import {
   Scale,
   FileText,
@@ -18,6 +19,23 @@ export default function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [dropdownOpen, setDropdownOpen] = useState(false);
+
+  const [isSearchBarOpen, setIsSearchBarOpen] = useState(false);
+
+  useEffect(() => {
+    const body = document.querySelector("body");
+    if (body) {
+      if (isSearchBarOpen) {
+        body.style.overflowY = "hidden";
+      } else {
+        body.style.overflowY = "none";
+      }
+    }
+  }, [isSearchBarOpen]);
+
+  const toggleSearchBar = () => {
+    setIsSearchBarOpen(true);
+  };
 
   // Monitor page position - could be performance issue
 
@@ -54,6 +72,42 @@ export default function Header() {
       <h1 className={styles.logo}>
         <Link href="/">Legalese</Link>
       </h1>
+
+      <nav className={styles.navSecondary} aria-label="Secondary menu">
+        <ul className={styles.searchCntr}>
+          <Search
+            style={{ marginRight: "0.5rem", marginBottom: "0.25rem" }}
+            width={24}
+          />
+          <p
+            className="text-xs cursor-pointer font-semibold hover:text-neutral-200"
+            onClick={toggleSearchBar}
+          >
+            SEARCH
+          </p>
+        </ul>
+
+        {isSearchBarOpen && <SearchPage />}
+
+        <section className={styles.languageSelectorCntr}>
+          <button
+            className={styles.languageSelector}
+            aria-label="Select language"
+            aria-expanded="false"
+          >
+            <span>en</span>{" "}
+            <ChevronDown
+              className={styles.languageSelectorIcon}
+              width={16}
+              height={16}
+            />
+          </button>
+          <div className={styles.languageOptions}>
+            <button lang="en">en</button>
+            <button lang="fr">fr</button>
+          </div>
+        </section>
+      </nav>
 
       {/* Mobile menu button */}
 

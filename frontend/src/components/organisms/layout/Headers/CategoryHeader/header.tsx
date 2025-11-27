@@ -44,12 +44,7 @@ const Header = ({ setIsOpen, IsMenuPresentOnDesktop = false }: HeaderProps) => {
             <Menu width={20} height={20} />
             <span className={styles.menuLabel}>Menu</span>
           </button>
-        </div>
-        <ul>
-          <li className={styles.navItem}>
-            <a href="/about-us">About Us</a>
-          </li>
-        </ul>
+        </div> 
       </nav>
 
       <h1 className={styles.title}>
