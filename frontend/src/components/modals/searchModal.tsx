@@ -2,14 +2,26 @@
 
 import { useState, useMemo } from "react";
 import styles from "./searchmodal.module.css";
-import { Search, Scale, Book, FileText, Brain, Clock, Coins, Tag, Users, Wallet, Lock, Activity } from "lucide-react";
+import {
+  Search,
+  Scale,
+  Book,
+  FileText,
+  Brain,
+  Clock,
+  Coins,
+  Tag,
+  Users,
+  Wallet,
+  Lock,
+  Activity,
+} from "lucide-react";
 
 const LegalDocumentSearch = () => {
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedChapter, setSelectedChapter] = useState("all");
   const [selectedSeverity, setSelectedSeverity] = useState("all");
   const [selectedType, setSelectedType] = useState("all");
-
   const [selectedCategory, setSelectedCategory] = useState("all");
   const [selectedHasFine, setSelectedHasFine] = useState("all");
   const [fineMin, setFineMin] = useState("");
@@ -157,286 +169,292 @@ const LegalDocumentSearch = () => {
   ];
 
   const categories: string[] = [
-  "Violence",
-  "Property Offence",
-  "Public Order",
-  "Financial Crimes",
-  "Civil Rights",
-  "Procedural Rules",
-  "Miscellaneous",
-];
+    "Violence",
+    "Property Offence",
+    "Public Order",
+    "Financial Crimes",
+    "Civil Rights",
+    "Procedural Rules",
+    "Miscellaneous",
+  ];
 
- const entities: string[] = [
-  "Person",
-  "Public Officer",
-  "Corporation",
-  "Minor",
-  "Government Agency",
-  "Foreign National",
-];
+  const entities: string[] = [
+    "Person",
+    "Public Officer",
+    "Corporation",
+    "Minor",
+    "Government Agency",
+    "Foreign National",
+  ];
 
- const actions: string[] = [
-  "Assault",
-  "Forgery",
-  "Theft",
-  "Fraud",
-  "Obstruction",
-  "Harassment",
-  "Negligence",
-  "Misappropriation",
-];
+  const actions: string[] = [
+    "Assault",
+    "Forgery",
+    "Theft",
+    "Fraud",
+    "Obstruction",
+    "Harassment",
+    "Negligence",
+    "Misappropriation",
+  ];
 
- const intentLevels: string[] = [
-  "Intentional",
-  "Reckless",
-  "Negligent",
-  "Strict Liability",
-];
+  const intentLevels: string[] = [
+    "Intentional",
+    "Reckless",
+    "Negligent",
+    "Strict Liability",
+  ];
 
   return (
     <div className={styles.modalContainer}>
       <div className={styles.container}>
         {/* Header */}
         <header className={styles.header}>
-          <div className={styles.headerInner}>
-            <div className={styles.headerContent}>
-              <div className={styles.searchWrapper}>
-                <div className={styles.searchContainer}>
-                  <Search className={styles.searchIcon} />
-                  <input
-                    type="text"
-                    value={searchQuery}
-                    onChange={(e) => setSearchQuery(e.target.value)}
-                    placeholder="Search laws, articles, or regulations..."
-                    className={styles.searchInput}
-                  />
-                </div>
-              </div>
-            </div>
+          <div className={styles.searchContainer}>
+            <Search className={styles.searchIcon} />
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Search laws, articles, or regulations..."
+              className={styles.searchInput}
+            />
           </div>
         </header>
 
-       <div className={styles.main}>
-  <p>Filter by document position</p>
+        <div className={styles.main}>
+          <p>Filter by :</p>
 
-  {/* Advanced Filters */}
-  <div className={styles.advancedFilters}>
+          {/* Advanced Filters */}
+          <div className={styles.advancedFilters}>
+            {/* Book Filter */}
+            <div className={styles.filterGroup}>
+              <label className={styles.filterLabel}>
+                <Book className={styles.filterLabelIcon} />
+                Book
+              </label>
+              <select
+                value={selectedChapter}
+                onChange={(e) => setSelectedChapter(e.target.value)}
+                className={styles.filterSelect}
+              >
+                <option value="all">All Chapters</option>
+                {chapters.map((chapter) => (
+                  <option key={chapter} value={chapter}>
+                    {chapter}
+                  </option>
+                ))}
+              </select>
+            </div>
 
-    {/* Book Filter */}
-    <div className={styles.filterGroup}>
-      <label className={styles.filterLabel}>
-        <Book className={styles.filterLabelIcon} />
-        Book
-      </label>
-      <select
-        value={selectedChapter}
-        onChange={(e) => setSelectedChapter(e.target.value)}
-        className={styles.filterSelect}
-      >
-        <option value="all">All Chapters</option>
-        {chapters.map((chapter) => (
-          <option key={chapter} value={chapter}>{chapter}</option>
-        ))}
-      </select>
-    </div>
+            {/* Part Filter */}
+            <div className={styles.filterGroup}>
+              <label className={styles.filterLabel}>
+                <Scale className={styles.filterLabelIcon} />
+                Part
+              </label>
+              <select
+                value={selectedSeverity}
+                onChange={(e) => setSelectedSeverity(e.target.value)}
+                className={styles.filterSelect}
+              >
+                <option value="all">All Severities</option>
+                {severities.map((severity) => (
+                  <option key={severity} value={severity}>
+                    {severity}
+                  </option>
+                ))}
+              </select>
+            </div>
 
-    {/* Part Filter */}
-    <div className={styles.filterGroup}>
-      <label className={styles.filterLabel}>
-        <Scale className={styles.filterLabelIcon} />
-        Part
-      </label>
-      <select
-        value={selectedSeverity}
-        onChange={(e) => setSelectedSeverity(e.target.value)}
-        className={styles.filterSelect}
-      >
-        <option value="all">All Severities</option>
-        {severities.map((severity) => (
-          <option key={severity} value={severity}>{severity}</option>
-        ))}
-      </select>
-    </div>
+            {/* Chapter Filter */}
+            <div className={styles.filterGroup}>
+              <label className={styles.filterLabel}>
+                <FileText className={styles.filterLabelIcon} />
+                Chapter
+              </label>
+              <select
+                value={selectedType}
+                onChange={(e) => setSelectedType(e.target.value)}
+                className={styles.filterSelect}
+              >
+                <option value="all">All Types</option>
+                {types.map((type) => (
+                  <option key={type} value={type}>
+                    {type}
+                  </option>
+                ))}
+              </select>
+            </div>
 
-    {/* Chapter Filter */}
-    <div className={styles.filterGroup}>
-      <label className={styles.filterLabel}>
-        <FileText className={styles.filterLabelIcon} />
-        Chapter
-      </label>
-      <select
-        value={selectedType}
-        onChange={(e) => setSelectedType(e.target.value)}
-        className={styles.filterSelect}
-      >
-        <option value="all">All Types</option>
-        {types.map((type) => (
-          <option key={type} value={type}>{type}</option>
-        ))}
-      </select>
-    </div>
+            {/* ---------------------- */}
+            {/* ADDITIONAL FILTERS  */}
+            {/* ---------------------- */}
 
-    {/* ---------------------- */}
-    {/* ADDITIONAL FILTERS  */}
-    {/* ---------------------- */}
+            {/* Offence Category / Tags */}
+            <div className={styles.filterGroup}>
+              <label className={styles.filterLabel}>
+                <Tag className={styles.filterLabelIcon} />
+                Offence Category
+              </label>
+              <select
+                value={selectedCategory}
+                onChange={(e) => setSelectedCategory(e.target.value)}
+                className={styles.filterSelect}
+              >
+                <option value="all">All Categories</option>
+                {categories.map((cat) => (
+                  <option key={cat} value={cat}>
+                    {cat}
+                  </option>
+                ))}
+              </select>
+            </div>
 
-    {/* Offence Category / Tags */}
-    <div className={styles.filterGroup}>
-      <label className={styles.filterLabel}>
-        <Tag className={styles.filterLabelIcon} />
-        Offence Category
-      </label>
-      <select
-        value={selectedCategory}
-        onChange={(e) => setSelectedCategory(e.target.value)}
-        className={styles.filterSelect}
-      >
-        <option value="all">All Categories</option>
-        {categories.map((cat) => (
-          <option key={cat} value={cat}>{cat}</option>
-        ))}
-      </select>
-    </div>
+            {/* Has Fine */}
+            <div className={styles.filterGroup}>
+              <label className={styles.filterLabel}>
+                <Coins className={styles.filterLabelIcon} />
+                Has Fine
+              </label>
+              <select
+                value={selectedHasFine}
+                onChange={(e) => setSelectedHasFine(e.target.value)}
+                className={styles.filterSelect}
+              >
+                <option value="all">Any</option>
+                <option value="yes">Yes</option>
+                <option value="no">No</option>
+              </select>
+            </div>
 
-    {/* Has Fine */}
-    <div className={styles.filterGroup}>
-      <label className={styles.filterLabel}>
-        <Coins className={styles.filterLabelIcon} />
-        Has Fine
-      </label>
-      <select
-        value={selectedHasFine}
-        onChange={(e) => setSelectedHasFine(e.target.value)}
-        className={styles.filterSelect}
-      >
-        <option value="all">Any</option>
-        <option value="yes">Yes</option>
-        <option value="no">No</option>
-      </select>
-    </div>
+            {/* Fine Amount Range */}
+            <div className={styles.filterGroup}>
+              <label className={styles.filterLabel}>
+                <Wallet className={styles.filterLabelIcon} />
+                Fine Range
+              </label>
+              <div className={styles.rangeInputs}>
+                <input
+                  type="number"
+                  placeholder="Min"
+                  value={fineMin}
+                  onChange={(e) => setFineMin(e.target.value)}
+                  className={styles.filterInput}
+                />
+                <input
+                  type="number"
+                  placeholder="Max"
+                  value={fineMax}
+                  onChange={(e) => setFineMax(e.target.value)}
+                  className={styles.filterInput}
+                />
+              </div>
+            </div>
 
-    {/* Fine Amount Range */}
-    <div className={styles.filterGroup}>
-      <label className={styles.filterLabel}>
-        <Wallet className={styles.filterLabelIcon} />
-        Fine Range
-      </label>
-      <div className={styles.rangeInputs}>
-        <input
-          type="number"
-          placeholder="Min"
-          value={fineMin}
-          onChange={(e) => setFineMin(e.target.value)}
-          className={styles.filterInput}
-        />
-        <input
-          type="number"
-          placeholder="Max"
-          value={fineMax}
-          onChange={(e) => setFineMax(e.target.value)}
-          className={styles.filterInput}
-        />
-      </div>
-    </div>
+            {/* Has Imprisonment */}
+            <div className={styles.filterGroup}>
+              <label className={styles.filterLabel}>
+                <Lock className={styles.filterLabelIcon} />
+                Has Imprisonment
+              </label>
+              <select
+                value={selectedHasPrison}
+                onChange={(e) => setSelectedHasPrison(e.target.value)}
+                className={styles.filterSelect}
+              >
+                <option value="all">Any</option>
+                <option value="yes">Yes</option>
+                <option value="no">No</option>
+              </select>
+            </div>
 
-    {/* Has Imprisonment */}
-    <div className={styles.filterGroup}>
-      <label className={styles.filterLabel}>
-        <Lock className={styles.filterLabelIcon} />
-        Has Imprisonment
-      </label>
-      <select
-        value={selectedHasPrison}
-        onChange={(e) => setSelectedHasPrison(e.target.value)}
-        className={styles.filterSelect}
-      >
-        <option value="all">Any</option>
-        <option value="yes">Yes</option>
-        <option value="no">No</option>
-      </select>
-    </div>
+            {/* Imprisonment Duration */}
+            <div className={styles.filterGroup}>
+              <label className={styles.filterLabel}>
+                <Clock className={styles.filterLabelIcon} />
+                Imprisonment (Months)
+              </label>
+              <div className={styles.rangeInputs}>
+                <input
+                  type="number"
+                  placeholder="Min"
+                  value={prisonMin}
+                  onChange={(e) => setPrisonMin(e.target.value)}
+                  className={styles.filterInput}
+                />
+                <input
+                  type="number"
+                  placeholder="Max"
+                  value={prisonMax}
+                  onChange={(e) => setPrisonMax(e.target.value)}
+                  className={styles.filterInput}
+                />
+              </div>
+            </div>
 
-    {/* Imprisonment Duration */}
-    <div className={styles.filterGroup}>
-      <label className={styles.filterLabel}>
-        <Clock className={styles.filterLabelIcon} />
-        Imprisonment (Months)
-      </label>
-      <div className={styles.rangeInputs}>
-        <input
-          type="number"
-          placeholder="Min"
-          value={prisonMin}
-          onChange={(e) => setPrisonMin(e.target.value)}
-          className={styles.filterInput}
-        />
-        <input
-          type="number"
-          placeholder="Max"
-          value={prisonMax}
-          onChange={(e) => setPrisonMax(e.target.value)}
-          className={styles.filterInput}
-        />
-      </div>
-    </div>
+            {/* Entities Involved */}
+            <div className={styles.filterGroup}>
+              <label className={styles.filterLabel}>
+                <Users className={styles.filterLabelIcon} />
+                Entity Involved
+              </label>
+              <select
+                value={selectedEntity}
+                onChange={(e) => setSelectedEntity(e.target.value)}
+                className={styles.filterSelect}
+              >
+                <option value="all">All Entities</option>
+                {entities.map((entity) => (
+                  <option key={entity} value={entity}>
+                    {entity}
+                  </option>
+                ))}
+              </select>
+            </div>
 
-    {/* Entities Involved */}
-    <div className={styles.filterGroup}>
-      <label className={styles.filterLabel}>
-        <Users className={styles.filterLabelIcon} />
-        Entity Involved
-      </label>
-      <select
-        value={selectedEntity}
-        onChange={(e) => setSelectedEntity(e.target.value)}
-        className={styles.filterSelect}
-      >
-        <option value="all">All Entities</option>
-        {entities.map((entity) => (
-          <option key={entity} value={entity}>{entity}</option>
-        ))}
-      </select>
-    </div>
+            {/* Action / Verb Type */}
+            <div className={styles.filterGroup}>
+              <label className={styles.filterLabel}>
+                <Activity className={styles.filterLabelIcon} />
+                Action Type
+              </label>
+              <select
+                value={selectedAction}
+                onChange={(e) => setSelectedAction(e.target.value)}
+                className={styles.filterSelect}
+              >
+                <option value="all">All Actions</option>
+                {actions.map((action) => (
+                  <option key={action} value={action}>
+                    {action}
+                  </option>
+                ))}
+              </select>
+            </div>
 
-    {/* Action / Verb Type */}
-    <div className={styles.filterGroup}>
-      <label className={styles.filterLabel}>
-        <Activity className={styles.filterLabelIcon} />
-        Action Type
-      </label>
-      <select
-        value={selectedAction}
-        onChange={(e) => setSelectedAction(e.target.value)}
-        className={styles.filterSelect}
-      >
-        <option value="all">All Actions</option>
-        {actions.map((action) => (
-          <option key={action} value={action}>{action}</option>
-        ))}
-      </select>
-    </div>
-
-    {/* Mens Rea (Intent Level) */}
-    <div className={styles.filterGroup}>
-      <label className={styles.filterLabel}>
-        <Brain className={styles.filterLabelIcon} />
-        Intent (Mens Rea)
-      </label>
-      <select
-        value={selectedIntent}
-        onChange={(e) => setSelectedIntent(e.target.value)}
-        className={styles.filterSelect}
-      >
-        <option value="all">All Levels</option>
-        {intentLevels.map((lvl) => (
-          <option key={lvl} value={lvl}>{lvl}</option>
-        ))}
-      </select>
-    </div>
-
-  </div>
-</div>
-
+            {/* Mens Rea (Intent Level) */}
+            <div className={styles.filterGroup}>
+              <label className={styles.filterLabel}>
+                <Brain className={styles.filterLabelIcon} />
+                Intent (Mens Rea)
+              </label>
+              <select
+                value={selectedIntent}
+                onChange={(e) => setSelectedIntent(e.target.value)}
+                className={styles.filterSelect}
+              >
+                <option value="all">All Levels</option>
+                {intentLevels.map((lvl) => (
+                  <option key={lvl} value={lvl}>
+                    {lvl}
+                  </option>
+                ))}
+              </select>
+            </div>
+          </div>
+        </div>
+        <p>Tip: Press Enter or search icon to search</p>
       </div>
     </div>
   );
