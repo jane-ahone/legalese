@@ -65,7 +65,7 @@ const Header = ({ setIsOpen, IsMenuPresentOnDesktop = false }: HeaderProps) => {
           </p>
         </ul>
 
-        {isSearchBarOpen && <SearchModal />}
+        {isSearchBarOpen && <SearchModal setIsSearchBarOpen={setIsSearchBarOpen} />}
 
         <section className={styles.languageSelectorCntr}>
           <button

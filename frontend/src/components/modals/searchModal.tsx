@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { useState, useMemo, Dispatch, SetStateAction } from "react";
 import styles from "./searchmodal.module.css";
 import {
   Search,
@@ -17,7 +17,11 @@ import {
   Activity,
 } from "lucide-react";
 
-const LegalDocumentSearch = () => {
+interface Props {
+  setIsSearchBarOpen: Dispatch<SetStateAction<boolean>>;
+}
+
+const SearchModal = ({ setIsSearchBarOpen }: Props) => {
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedChapter, setSelectedChapter] = useState("all");
   const [selectedSeverity, setSelectedSeverity] = useState("all");
@@ -206,8 +210,13 @@ const LegalDocumentSearch = () => {
   ];
 
   return (
-    <div className={styles.modalContainer}>
-      <div className={styles.container}>
+    <div
+      className={styles.modalContainer}
+      onClick={() => {
+        setIsSearchBarOpen(false);
+      }}
+    >
+      <div className={styles.container} onClick={(e) => e.stopPropagation()}>
         {/* Header */}
         <header className={styles.header}>
           <div className={styles.searchContainer}>
@@ -287,10 +296,6 @@ const LegalDocumentSearch = () => {
               </select>
             </div>
 
-            {/* ---------------------- */}
-            {/* ADDITIONAL FILTERS  */}
-            {/* ---------------------- */}
-
             {/* Offence Category / Tags */}
             <div className={styles.filterGroup}>
               <label className={styles.filterLabel}>
@@ -338,6 +343,7 @@ const LegalDocumentSearch = () => {
                 <input
                   type="number"
                   placeholder="Min"
+                  min={0}
                   value={fineMin}
                   onChange={(e) => setFineMin(e.target.value)}
                   className={styles.filterInput}
@@ -379,6 +385,7 @@ const LegalDocumentSearch = () => {
                 <input
                   type="number"
                   placeholder="Min"
+                  min={0}
                   value={prisonMin}
                   onChange={(e) => setPrisonMin(e.target.value)}
                   className={styles.filterInput}
@@ -460,4 +467,4 @@ const LegalDocumentSearch = () => {
   );
 };
 
-export default LegalDocumentSearch;
+export default SearchModal;
