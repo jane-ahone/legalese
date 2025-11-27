@@ -15,6 +15,7 @@ import {
   Wallet,
   Lock,
   Activity,
+  X,
 } from "lucide-react";
 
 interface Props {
@@ -229,6 +230,12 @@ const SearchModal = ({ setIsSearchBarOpen }: Props) => {
               className={styles.searchInput}
             />
           </div>
+          <X size={30}
+          className="lg:hidden cursor-pointer exit-icon"
+            onClick={() => {
+              setIsSearchBarOpen(false);
+            }}
+          />
         </header>
 
         <div className={styles.main}>

@@ -1,8 +1,8 @@
 /* Header.module.css */
 .header {
   display: flex;
-  /* justify-content: space-between; */
   align-items: center;
+  justify-content: space-between;
   gap: 3rem;
   padding: 1.25rem 2rem;
   border-bottom: 1px solid #95959527;
@@ -26,6 +26,51 @@
   font-style: normal;
   font-weight: 800;
   z-index: 1001;
+}
+
+/* Search bar */
+
+.searchCntr {
+  display: flex;
+  align-items: center;
+  padding-bottom: 0.25rem;
+  width: 500px;
+  margin-bottom: 0.25rem;
+  border-bottom: 1px solid rgb(223, 221, 221);
+  cursor: pointer;
+}
+
+.searchCntr p {
+  font-size: 0.875rem;
+  color: #b3afaf;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  transition: color 0.2s ease;
+  user-select: none;
+  font-style: italic;
+}
+
+.searchCntr p::before {
+  content: "Try: ";
+  font-weight: 500;
+  margin-right: 0.25rem;
+  opacity: 0.7;
+}
+
+.searchCntr:hover p {
+  color: #edece7;
+}
+
+.searchCntr svg {
+  color: #b5b3b3;
+  flex-shrink: 0;
+  margin-right: 0.5rem;
+  transition: color 0.2s ease;
+}
+
+.searchCntr:hover svg {
+  color: #edece7;
 }
 
 /* Navigation */
@@ -64,255 +109,24 @@
   gap: 0.25rem;
 }
 
-/* Language Selector */
-.languageSelectorCntr {
-  position: relative;
-  display: inline-block;
-  display: none !important;
-}
-
-.languageSelector {
-  font-size: 0.95rem;
-  cursor: pointer;
-  transition: all 0.2s ease-in-out;
-  background: transparent;
-  border: none;
-  color: inherit;
-  display: flex;
-  align-items: center;
-  gap: 0.25rem;
-}
-
-.languageSelector:hover {
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-}
-
-.languageSelector:active {
-  transform: translateY(0);
-}
-
-.languageSelectorIcon {
-  transition: transform 0.2s ease;
-}
-
-.languageSelectorCntr:hover .languageSelectorIcon {
-  transform: rotate(180deg);
-}
-
-.languageOptions {
-  position: absolute;
-  top: 100%;
-  left: 0;
-  margin-top: 0.5rem;
-  z-index: 200;
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-  padding: 0.75rem;
-  background-color: white;
-  color: black;
-  border: 1px solid #e2e8f0;
-  border-radius: 0.5rem;
-  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1),
-    0 4px 6px -2px rgba(0, 0, 0, 0.05);
-  min-width: 60px;
-  opacity: 0;
-  transform: translateY(-10px);
-  visibility: hidden;
-  transition: all 0.2s ease-in-out;
-}
-
-.languageSelectorCntr:hover .languageOptions {
-  opacity: 1;
-  transform: translateY(0);
-  visibility: visible;
-}
-
-.languageOptions > button {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.5rem;
-  background: transparent;
-  border: none;
-  border-radius: 0.25rem;
-  cursor: pointer;
-  font-size: 0.9rem;
-  color: #374151;
-  transition: all 0.15s ease-in-out;
-  text-align: left;
-}
-
-.languageOptions > button:hover {
-  background: #01060f;
-  color: white;
-}
-
-/* Mobile Menu Button (Hamburger) */
-
-.mobileMenuBtn {
-  display: none !important;
-  flex-direction: column;
-  justify-content: space-between;
-  width: 24px;
-  height: 20px;
-  cursor: pointer;
-  z-index: 1001;
-  transition: all 0.3s ease;
-}
-
-.mobileMenuBtn span {
-  height: 2px;
-  background-color: currentColor;
-  border-radius: 1px;
-  transition: all 0.3s ease;
-  transform-origin: center;
-}
-
-.mobileMenuBtn.open span:nth-child(1) {
-  transform: translateY(9px) rotate(45deg);
-}
-
-.mobileMenuBtn.open span:nth-child(2) {
-  opacity: 0;
-}
-
-.mobileMenuBtn.open span:nth-child(3) {
-  transform: translateY(-9px) rotate(-45deg);
-}
-
-/* Mobile Overlay */
-.mobileOverlay {
-  pointer-events: none;
-  display: none;
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
-  background-color: rgba(0, 0, 0, 0.5);
-  z-index: 999;
-}
-
-/* Utility class - Hide desktop language selector on mobile, show mobile version */
-.desktopLanguageSelector {
-  display: block;
-}
-
-.mobileLanguageSelector {
-  display: none;
-}
-
-/* Dropdown Styles */
-.dropdownContainer {
-  position: relative;
-}
-
-.dropdownTrigger {
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  gap: 0.25rem;
-}
-
-.chevron {
-  transition: transform 0.2s ease;
-}
-
-.chevron.rotated {
-  transform: rotate(180deg);
-}
-
-.dropdown {
-  position: absolute;
-  top: calc(100% + 2rem);
-  left: 50%;
-  transform: translateX(-50%);
-  background: white;
-  border-radius: 12px;
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
-  padding: 1.5rem;
-  min-width: 75vw;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 2rem;
-  opacity: 0;
-  visibility: hidden;
-  transform: translateX(-50%) translateY(-10px);
-  transition: all 0.3s ease;
-  z-index: 100;
-}
-
-.dropdown.dropdownOpen {
-  opacity: 1;
-  visibility: visible;
-  transform: translateX(-50%) translateY(0);
-}
-
-.dropdownSection {
-  display: grid;
-  justify-items: center;
-  grid-auto-rows: 20px 1fr;
-  gap: 0.25rem;
-}
-
-.dropdownTitle {
-  font-size: 0.75rem;
-  font-weight: 600;
-  color: #9ca3af;
-  letter-spacing: 0.05em;
-}
-
-.dropdownItem {
-  display: flex;
-  align-items: flex-start;
-  height: 90px;
-  gap: 0.75rem;
-  padding: 0.75rem 0;
-  border-radius: 8px;
-  text-decoration: none;
-  color: #1f2937;
-  transition: background-color 0.2s ease;
-}
-
-.dropdownItem:hover {
-  background-color: #f3f4f6;
-}
-
-.dropdownIcon {
-  margin-right: 0.75rem;
-  flex-shrink: 0;
-}
-
-.dropdownItemTitle {
-  font-weight: 600;
-  font-size: 0.95rem;
-  margin-bottom: 0.25rem;
-  color: #111827;
-}
-
-.dropdownItemDesc {
-  font-size: 0.85rem;
-  color: #6b7280;
-  line-height: 1.4;
-}
-
 /* Mobile Responsive Styles */
 
 /* Desktop to Tablet styles */
-@media (max-width: 1024px) and (min-width: 769px) {
+@media (max-width: 1024px) {
+  .searchCntr {
+    border: none;
+    width: min-content;
+    padding: 0;
+  }
+  .searchCntr svg {
+    margin: 0;
+  }
   .header {
     padding: 1rem 1.5rem;
   }
+}
 
-  .navList {
-    gap: 3rem;
-  }
-
-  .navItem {
-    font-size: 1.1rem;
-  }
-
+@media (max-width: 1024px) and (min-width: 769px) {
   .logo {
     font-size: 2rem;
   }
@@ -320,149 +134,8 @@
 
 /* Tablet and below  */
 @media (max-width: 768px) {
-  .languageSelector {
-    width: 100%;
-    justify-content: space-between;
-  }
-  .dropdown {
-    position: static;
-    transform: none;
-    min-width: auto;
-    width: 100%;
-    grid-template-columns: 1fr;
-    gap: 1rem;
-    padding: 1rem;
-    margin-top: 0.5rem;
-    box-shadow: none;
-    background-color: rgba(255, 255, 255, 0.05);
-  }
-  .dropdownTrigger {
-    font-size: 1rem;
-    padding: 1rem;
-    display: flex;
-    width: 100%;
-    justify-content: space-between;
-  }
-  .dropdownTriggerActiveState {
-    background-color: rgba(255, 255, 255, 0.1);
-  }
-
-  .dropdown.dropdownOpen {
-    transform: none;
-  }
-
-  .dropdownItem {
-    color: white;
-  }
-
-  .dropdownItemTitle {
-    color: white;
-  }
-
-  .dropdownItemDesc {
-    color: rgba(255, 255, 255, 0.7);
-  }
-
-  .dropdownItem:hover {
-    background-color: rgba(255, 255, 255, 0.1);
-  }
-
-  .dropdownTitle {
-    color: rgba(255, 255, 255, 0.6);
-  }
-
-  .header {
-    padding: 1rem 1.5rem;
-  }
-
   .logo {
     font-size: 1.75rem;
-  }
-
-  /* Hide desktop navigation */
-  .nav {
-    position: fixed;
-    overflow-y: scroll;
-    top: 0;
-    left: -100%;
-    width: 80%;
-    max-width: 300px;
-    height: 100vh;
-    background-color: var(--app-brown, #8b4513);
-    flex-direction: column;
-    gap: 0.5rem;
-    padding: 6rem 2rem 2rem;
-    transition: left 0.3s ease;
-    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
-  }
-
-  .nav.mobileNavOpen {
-    left: 0;
-  }
-
-  .navList {
-    display: flex;
-    flex-direction: column;
-    width: 100%;
-    justify-content: space-between;
-  }
-  .navItem {
-    flex-direction: column;
-  }
-
-  .navItem,
-  .languageSelector {
-    font-size: 1rem;
-    width: 100%;
-    padding: 0.75rem 0;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-  }
-
-  .navItem:hover,
-  .languageSelector:hover {
-    transform: none;
-
-    padding-left: 0.5rem;
-  }
-
-  .navItem > a {
-    width: 100%;
-  }
-
-  /* Show mobile menu button */
-  .mobileMenuBtn {
-    display: flex;
-  }
-
-  /* Show mobile overlay when menu is open */
-  .mobileNavOpen ~ .mobileOverlay {
-    display: block;
-  }
-
-  /* Language selector mobile positioning */
-  .desktopLanguageSelector {
-    display: none;
-  }
-
-  .mobileLanguageSelector {
-    display: none;
-    width: 100%;
-    transition: all 0.5s ease-in;
-  }
-
-  .mobileLanguageSelector .languageOptions {
-    top: 3rem;
-    width: 100%;
-    opacity: 1;
-    visibility: visible;
-    transform: none;
-    background-color: rgba(255, 255, 255, 0.1);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    box-shadow: none;
-  }
-
-  .mobileLanguageSelector .languageOptions > button {
-    color: white;
   }
 }
 
@@ -473,19 +146,5 @@
 
   .logo {
     font-size: 1.5rem;
-  }
-
-  .nav {
-    width: 85%;
-    padding: 5rem 1.5rem 2rem;
-  }
-
-  .navItem {
-    font-size: 1.125rem;
-  }
-
-  .mobileMenuBtn {
-    width: 22px;
-    height: 18px;
   }
 }

@@ -48,7 +48,7 @@ export default function SidebarLayout({
         />
       )}
 
-      <main className="md:grid grid-cols-[0.4fr_1fr] md:min-h-screen mx-6">
+      <main className="md:grid grid-cols-[0.4fr_1fr] md:min-h-screen mx-2">
         <SidebarMain
           isOpen={isSidebarOpen}
           onClose={() => setIsSidebarOpen(false)}
