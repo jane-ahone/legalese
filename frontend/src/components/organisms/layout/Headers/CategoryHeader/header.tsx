@@ -4,7 +4,7 @@ import { Dispatch, SetStateAction, useEffect, useState } from "react";
 import Link from "next/link";
 import clsx from "clsx";
 import { Search } from "lucide-react";
-import SearchPage from "@/app/search/[query]/page";
+import SearchModal from "@/components/modals/searchModal";
 
 interface HeaderProps {
   setIsOpen: Dispatch<SetStateAction<boolean>>;
@@ -44,7 +44,7 @@ const Header = ({ setIsOpen, IsMenuPresentOnDesktop = false }: HeaderProps) => {
             <Menu width={20} height={20} />
             <span className={styles.menuLabel}>Menu</span>
           </button>
-        </div> 
+        </div>
       </nav>
 
       <h1 className={styles.title}>
@@ -65,7 +65,7 @@ const Header = ({ setIsOpen, IsMenuPresentOnDesktop = false }: HeaderProps) => {
           </p>
         </ul>
 
-        {isSearchBarOpen && <SearchPage />}
+        {isSearchBarOpen && <SearchModal />}
 
         <section className={styles.languageSelectorCntr}>
           <button
