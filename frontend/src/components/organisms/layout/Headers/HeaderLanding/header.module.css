@@ -103,7 +103,6 @@
 
 .navItem > a {
   color: inherit;
-  text-decoration: none;
   display: flex;
   align-items: center;
   gap: 0.25rem;

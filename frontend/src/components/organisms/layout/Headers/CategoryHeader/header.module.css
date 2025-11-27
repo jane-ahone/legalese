@@ -20,12 +20,14 @@
   align-items: center;
   padding-bottom: 0.25rem;
   width: 150px;
-  border-bottom: 1px solid white;
+  margin-bottom: 0.25rem;
+  border-bottom: 1px solid rgb(223, 221, 221);
+  cursor: pointer;
 }
 
 .searchCntr p {
   font-size: 0.875rem;
-  color: #8a8a8a;
+  color: #b3afaf;
   font-weight: 400;
   letter-spacing: 0.01em;
   cursor: pointer;
@@ -42,6 +44,17 @@
 }
 
 .searchCntr:hover p {
+  color: #edece7;
+}
+
+.searchCntr svg {
+  color: #b5b3b3;
+  flex-shrink: 0;
+  margin-right: 0.5rem;
+  transition: color 0.2s ease;
+}
+
+.searchCntr:hover svg {
   color: #edece7;
 }
 
@@ -73,7 +86,6 @@
 
 .title a {
   color: white;
-  text-decoration: none;
 }
 
 .title a:hover {
@@ -98,7 +110,6 @@
 
 .navItem a {
   color: white;
-  text-decoration: none;
   padding: 0.5rem;
   border-radius: 0.25rem;
   transition: background-color 0.2s ease;
@@ -108,26 +119,23 @@
   background-color: rgba(255, 255, 255, 0.1);
 }
 
-/* Mobile to Desktop */
+/* Responsive styles */
 
-@media (min-width: 480px) and (max-width: 1024px) {
-  .navSecondary {
-    order: 2;
-    width: 100%;
-    justify-content: flex-end;
-    margin-top: 1rem;
-    padding-top: 1rem;
-    border-top: 1px solid rgba(255, 255, 255, 0.2);
-  }
-}
-
-/* Tablet and below */
+/* Desktop and below */
 @media (max-width: 1024px) {
   .header {
     border-radius: 0.5rem;
-    flex-wrap: wrap;
     row-gap: 0.5rem;
     padding: 1.25rem;
+  }
+
+  .searchCntr {
+    border: none;
+    width: min-content;
+    padding: 0;
+  }
+  .searchCntr svg {
+    margin: 0;
   }
 
   .title {
@@ -160,6 +168,14 @@
     display: flex;
     align-items: center;
     gap: 1.5rem;
+  }
+}
+
+/* Mobile to Desktop */
+
+@media (min-width: 480px) and (max-width: 1024px) {
+  .navSecondary {
+    order: 2;
   }
 }
 
@@ -208,14 +224,5 @@
 
   .navItem a {
     font-size: 0.95rem;
-  }
-}
-
-/* Touch device improvements */
-@media (hover: none) and (pointer: coarse) {
-  .menuButton:active,
-  .navItem a:active,
-  .languageSelector:active {
-    transform: scale(0.95);
   }
 }

@@ -1,4 +1,4 @@
-import { Menu, } from "@/icons";
+import { Menu } from "@/icons";
 import styles from "./header.module.css";
 import { Dispatch, SetStateAction, useEffect, useState } from "react";
 import Link from "next/link";
@@ -9,10 +9,14 @@ import SearchModal from "@/components/modals/searchModal";
 interface HeaderProps {
   setIsOpen: Dispatch<SetStateAction<boolean>>;
   IsMenuPresentOnDesktop?: boolean;
-  className: string
+  className?: string;
 }
 
-const Header = ({ setIsOpen, IsMenuPresentOnDesktop = false, className = " " }: HeaderProps) => {
+const Header = ({
+  setIsOpen,
+  IsMenuPresentOnDesktop = false,
+  className = " ",
+}: HeaderProps) => {
   const [isSearchBarOpen, setIsSearchBarOpen] = useState(false);
 
   useEffect(() => {
@@ -52,23 +56,38 @@ const Header = ({ setIsOpen, IsMenuPresentOnDesktop = false, className = " " }: 
         <Link href="/">Legalese</Link>
       </h1>
 
-      <nav className={styles.navSecondary} aria-label="Secondary menu">
+      <nav
+        className={clsx("!hidden lg:!block", styles.navSecondary)}
+        aria-label="Secondary menu"
+      >
         <ul className={styles.searchCntr}>
-          <Search
-            style={{ marginRight: "0.5rem", marginBottom: "0.25rem" }}
-            width={24}
-          />
+          <Search width={16} />
           <p
             className="text-xs cursor-pointer font-semibold hover:text-neutral-200"
             onClick={toggleSearchBar}
           >
-            SEARCH
+            Section 151
           </p>
         </ul>
 
-        {isSearchBarOpen && <SearchModal setIsSearchBarOpen={setIsSearchBarOpen} />}
+        {isSearchBarOpen && (
+          <SearchModal setIsSearchBarOpen={setIsSearchBarOpen} />
+        )}
+      </nav>
 
-    
+      {/* Mobile menu */}
+
+      <nav
+        className={clsx("lg:!hidden", styles.navSecondary)}
+        aria-label="Secondary menu"
+      >
+        <ul className={styles.searchCntr}>
+          <Search width={16} onClick={toggleSearchBar} />
+        </ul>
+
+        {isSearchBarOpen && (
+          <SearchModal setIsSearchBarOpen={setIsSearchBarOpen} />
+        )}
       </nav>
     </header>
   );

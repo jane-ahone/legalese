@@ -211,12 +211,11 @@
 
 /* Responsive Design */
 @media (max-width: 1024px) {
-
-  .exit-icon:hover{
+  .exit-icon:hover {
     background-color: #8a8a8a;
   }
 
-  .header{
+  .header {
     display: flex;
     align-items: center;
     gap: 1.5rem;

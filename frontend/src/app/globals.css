@@ -28,6 +28,10 @@ body {
   color: var(--foreground);
 }
 
+a{
+  text-decoration: none;
+}
+
 p,
 td {
   font-family: Montserrat, sans-serif;

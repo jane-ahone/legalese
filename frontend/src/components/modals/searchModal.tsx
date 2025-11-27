@@ -231,7 +231,7 @@ const SearchModal = ({ setIsSearchBarOpen }: Props) => {
             />
           </div>
           <X size={30}
-          className="lg:hidden cursor-pointer exit-icon"
+          className="lg:!hidden cursor-pointer exit-icon"
             onClick={() => {
               setIsSearchBarOpen(false);
             }}
