@@ -9,9 +9,10 @@ import SearchModal from "@/components/modals/searchModal";
 interface HeaderProps {
   setIsOpen: Dispatch<SetStateAction<boolean>>;
   IsMenuPresentOnDesktop?: boolean;
+  className: string
 }
 
-const Header = ({ setIsOpen, IsMenuPresentOnDesktop = false }: HeaderProps) => {
+const Header = ({ setIsOpen, IsMenuPresentOnDesktop = false, className = " " }: HeaderProps) => {
   const [isSearchBarOpen, setIsSearchBarOpen] = useState(false);
 
   useEffect(() => {
@@ -30,7 +31,7 @@ const Header = ({ setIsOpen, IsMenuPresentOnDesktop = false }: HeaderProps) => {
   };
 
   return (
-    <header className={styles.header}>
+    <header className={clsx(styles.header, className)}>
       <nav className="flex items-center">
         <div
           className={clsx(
