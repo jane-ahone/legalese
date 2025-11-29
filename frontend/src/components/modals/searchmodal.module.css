@@ -28,8 +28,7 @@
 /* Header */
 .header {
   background: linear-gradient(to bottom, #1c1616, #1c1616);
-  padding: 2rem 2.5rem 1.5rem;
-  border-bottom: 1px solid #ffffff1a;
+  padding: 2rem 2.5rem 0;
   flex-shrink: 0;
 }
 
@@ -58,7 +57,7 @@
   width: 20px;
   height: 20px;
   color: #8a8a8a;
-  pointer-events: none;
+  cursor: pointer;
 }
 
 .searchInput {
@@ -88,7 +87,9 @@
 /* Main Content */
 .main {
   background: #1c1616;
-  padding: 1.75rem 2.5rem;
+  margin-top: 0.5rem;
+  padding: 0.75rem 2.5rem;
+  border-top: 1px solid #ffffff1a;
   overflow-y: auto;
   flex: 1;
 }
@@ -110,13 +111,101 @@
   background: #ffffff29;
 }
 
-.main > p:first-of-type {
+.filterDescription {
   font-size: 0.6875rem;
   font-weight: 600;
   color: #8a8a8a;
   margin-bottom: 1.25rem;
   text-transform: uppercase;
   letter-spacing: 0.1em;
+}
+
+.filterHeader {
+  padding: 1rem 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.resetFilters {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  background-color: transparent;
+  color: #888;
+  border: 1px solid #3a3a3a;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13px;
+  box-shadow: 0px 0px 0px transparent;
+  transition: box-shadow 200ms cubic-bezier(0.39, 0.575, 0.565, 1);
+}
+
+.resetFilters:hover {
+  box-shadow: 0px 0px 2px #8a8a8a;
+}
+
+/* Form controls */
+
+.formControlCntr {
+  padding: 1rem 2.5rem;
+  gap: 1rem;
+  display: flex;
+  align-items: center;
+}
+
+.formControlCntr > *,
+.filterControlCntr > * {
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+}
+
+.toggleFilterVisibility,
+.dismissFilter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  flex-grow: 0.5;
+  background-color: white;
+  color: #332d2d;
+  cursor: pointer;
+}
+
+.toggleFilterVisibility:hover,
+.dismissFilter:hover {
+  background-color: #8a8a8a;
+}
+
+.searchButton,
+.applyButton {
+  font-size: 0.85rem;
+  font-weight: 600;
+  flex-grow: 2;
+  background-color: #302929;
+  color: white;
+  cursor: pointer;
+}
+.searchButton:hover,
+.applyButton:hover {
+  background-color: #2a2424;
+}
+
+/* Filter controls */
+
+.filterControlCntr {
+  gap: 1rem;
+  display: flex;
+  align-items: center;
+}
+
+.dismissFilter {
+  flex-grow: 1;
+}
+
+.applyButton {
+  flex-grow: 1;
 }
 
 /* Advanced Filters */
@@ -223,6 +312,26 @@
   .modalContainer {
     padding: 0;
   }
+
+  .formControlCntr,
+  .filterControlCntr {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .formControlCntr > *,
+  .filterControlCntr > * {
+    width: 100%;
+  }
+
+  .toggleFilterVisibility {
+    order: 1;
+  }
+
+  .searchButton {
+    order: 0;
+  }
+
   .container {
     width: 100%;
     max-width: 800px;
@@ -270,6 +379,7 @@
     left: 1rem;
     width: 16px;
     height: 16px;
+    cursor: pointer;
   }
 
   .container > p:last-of-type {
