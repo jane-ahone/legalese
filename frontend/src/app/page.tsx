@@ -53,7 +53,7 @@ export default function Home() {
           </div>
 
           <Image
-            src="/Monument.png"
+            src="/Monument.webp"
             alt="Image of the Reunification Monument"
             width={4000}
             height={4000}
