@@ -1,6 +1,6 @@
 import { Menu } from "@/icons";
 import styles from "./header.module.css";
-import { Dispatch, SetStateAction, useEffect, useState } from "react";
+import { Dispatch, SetStateAction,  useState } from "react";
 import Link from "next/link";
 import clsx from "clsx";
 import { Search } from "lucide-react";
