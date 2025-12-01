@@ -10,16 +10,18 @@ export default function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [isSearchBarOpen, setIsSearchBarOpen] = useState(false);
 
-  useEffect(() => {
-    const body = document.querySelector("body");
-    if (body) {
-      if (isSearchBarOpen) {
-        body.style.overflowY = "hidden";
-      } else {
-        body.style.overflowY = "none";
-      }
-    }
-  }, [isSearchBarOpen]);
+  console.log(isSearchBarOpen);
+
+  // useEffect(() => {
+  //   const body = document.querySelector("body");
+  //   if (body) {
+  //     if (isSearchBarOpen) {
+  //       body.style.overflowY = "hidden";
+  //     } else {
+  //       body.style.overflowY = "none";
+  //     }
+  //   }
+  // }, [isSearchBarOpen]);
 
   // Monitor page position - could be performance issue
 

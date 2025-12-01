@@ -19,16 +19,16 @@ const Header = ({
 }: HeaderProps) => {
   const [isSearchBarOpen, setIsSearchBarOpen] = useState(false);
 
-  useEffect(() => {
-    const body = document.querySelector("body");
-    if (body) {
-      if (isSearchBarOpen) {
-        body.style.overflowY = "hidden";
-      } else {
-        body.style.overflowY = "none";
-      }
-    }
-  }, [isSearchBarOpen]);
+  // useEffect(() => {
+  //   const body = document.querySelector("body");
+  //   if (body) {
+  //     if (isSearchBarOpen) {
+  //       body.style.overflowY = "hidden";
+  //     } else {
+  //       body.style.overflowY = "none";
+  //     }
+  //   }
+  // }, [isSearchBarOpen]);
 
   const toggleSearchBar = () => {
     setIsSearchBarOpen(true);

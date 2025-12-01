@@ -22,19 +22,19 @@ export default function SidebarLayout({
     return () => window.removeEventListener("resize", handleResize);
   }, []);
 
-  // Prevent body scroll when sidebar is open on mobile
-  useEffect(() => {
-    if (isSidebarOpen) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "unset";
-    }
+  // // Prevent body scroll when sidebar is open on mobile
+  // useEffect(() => {
+  //   if (isSidebarOpen) {
+  //     document.body.style.overflow = "hidden";
+  //   } else {
+  //     document.body.style.overflow = "unset";
+  //   }
 
-    // Cleanup on unmount
-    return () => {
-      document.body.style.overflow = "unset";
-    };
-  }, [isSidebarOpen]);
+  //   // Cleanup on unmount
+  //   return () => {
+  //     document.body.style.overflow = "unset";
+  //   };
+  // }, [isSidebarOpen]);
 
   return (
     <div className="px-6 pt-6">
