@@ -61,7 +61,7 @@ const Header = ({
         aria-label="Secondary menu"
       >
         <ul className={styles.searchCntr}>
-          <Search width={16} />
+          <Search width={16} onClick={toggleSearchBar} />
           <p
             className="text-xs cursor-pointer font-semibold hover:text-neutral-200"
             onClick={toggleSearchBar}
