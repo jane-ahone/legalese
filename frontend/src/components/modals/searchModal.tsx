@@ -3,17 +3,11 @@
 /*
 
 Consider changing to dialog
+Add Form validation
 
 */
 
-import {
-  useState,
-  useMemo,
-  Dispatch,
-  SetStateAction,
-  ChangeEvent,
-  useEffect,
-} from "react";
+import { useState, Dispatch, SetStateAction, ChangeEvent } from "react";
 import styles from "./searchmodal.module.css";
 import {
   Search,
@@ -33,92 +27,15 @@ import {
   RotateCcw,
 } from "lucide-react";
 import clsx from "clsx";
+import { useRouter } from "next/navigation";
+import { actions, books, categories, entities, initialFilterState, intentLevels, severities, types } from "@/data/constants";
 
+// Types
 interface Props {
   setIsSearchBarOpen: Dispatch<SetStateAction<boolean>>;
 }
 
-interface FilterTypes {
-  book: string;
-  chapter: string;
-  part: string;
-  offense: string;
-  has_fine: string;
-  minimum_fine: number;
-  maximum_fine: number;
-  has_prison: string;
-  minimum_prison: number;
-  maximum_prison: number;
-  entity: string;
-  action_type: string;
-  intent: string;
-}
-
-const initialFilterState: FilterTypes = {
-  book: "",
-  chapter: "",
-  part: "",
-  offense: "",
-  has_fine: "",
-  minimum_fine: 0,
-  maximum_fine: 0,
-  has_prison: "",
-  minimum_prison: 0,
-  maximum_prison: 0,
-  entity: "",
-  action_type: "",
-  intent: "",
-};
-
-const books = [
-  "Book 1 : Criminal Law - Application of Criminal Law",
-  "Book 2 : Particular Crimes",
-];
-
-const severities = [
-  "Capital Offense",
-  "Felony",
-  "Misdemeanor",
-  "Constitutional",
-];
-const types = ["Statute", "Constitutional Article", "Regulation", "Amendment"];
-
-const categories: string[] = [
-  "Violence",
-  "Property Offence",
-  "Public Order",
-  "Financial Crimes",
-  "Civil Rights",
-  "Procedural Rules",
-  "Miscellaneous",
-];
-
-const entities: string[] = [
-  "Person",
-  "Public Officer",
-  "Corporation",
-  "Minor",
-  "Government Agency",
-  "Foreign National",
-];
-
-const actions: string[] = [
-  "Assault",
-  "Forgery",
-  "Theft",
-  "Fraud",
-  "Obstruction",
-  "Harassment",
-  "Negligence",
-  "Misappropriation",
-];
-
-const intentLevels: string[] = [
-  "Intentional",
-  "Reckless",
-  "Negligent",
-  "Strict Liability",
-];
+// Function
 
 // Compares if 2 objects are equal
 
@@ -127,17 +44,20 @@ const isShallowEqual = (a: Record<any, any>, b: Record<any, any>) =>
   Object.keys(a).every((key) => a[key] === b[key]);
 
 const SearchModal = ({ setIsSearchBarOpen }: Props) => {
+  const router = useRouter();
+
   const [searchQuery, setSearchQuery] = useState("");
   const [isFiltersVisible, setIsFiltersVisible] = useState(false);
   const [filters, setFilters] = useState(initialFilterState);
   const [appliedFilters, setAppliedFilters] = useState({});
+
+  // Function
 
   const onFilterValueChange = (
     e: ChangeEvent<HTMLInputElement | HTMLSelectElement>
   ) => {
     const targetValue = e.currentTarget.value;
     const targetKey = e.currentTarget.getAttribute("name")!;
-
     setFilters((prev) => ({ ...prev, [targetKey]: targetValue }));
   };
 
@@ -158,18 +78,29 @@ const SearchModal = ({ setIsSearchBarOpen }: Props) => {
 
     const results = isShallowEqual(nonNullFilters, appliedFilters);
 
-    // Only update when filter values have changed
     if (!results) {
+      // Only update when filter values have changed
       setAppliedFilters(nonNullFilters);
     }
+
+    setIsFiltersVisible(false);
   };
 
   const onFormSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
-    const formData = new FormData(e.currentTarget);
+    const baseRoute = `/search?q=`;
+    const query = searchQuery.toLowerCase().replaceAll(" ", "+");
+    let searchParams = "";
 
-    console.log(formData);
+    if (appliedFilters) {
+      searchParams =
+        "&" + new URLSearchParams(appliedFilters).toString().toLowerCase();
+    }
+
+    const fullRoute = baseRoute + query + searchParams;
+
+    router.push(fullRoute);
   };
 
   return (
@@ -195,7 +126,7 @@ const SearchModal = ({ setIsSearchBarOpen }: Props) => {
               name="search-query"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search laws, articles, or regulations..."
+              placeholder="Search articles, chapters, or keywords..."
               className={styles.searchInput}
             />
           </div>
@@ -212,6 +143,7 @@ const SearchModal = ({ setIsSearchBarOpen }: Props) => {
 
         <div role="menu" className={styles.formControlCntr}>
           <button
+            type="button"
             className={clsx(styles.toggleFilterVisibility, {
               "!bg-amber-900 !text-white": isFiltersVisible,
             })}
@@ -221,13 +153,15 @@ const SearchModal = ({ setIsSearchBarOpen }: Props) => {
             Filters
             {/* Count for applied filters */}
             <span
-              className={styles.filterCount}
-              style={{
-                backgroundColor: isFiltersVisible ? "#fff" : "#6f240c",
-                color: isFiltersVisible ? "#6f240c" : "#fff",
-              }}
+              className={clsx(styles.filterCount, {
+                "bg-white text-[#6f240c]": isFiltersVisible,
+              })}
             >
-              0
+              {
+                Object.entries(filters).filter(
+                  (value) => value[1] !== "" && value[1] !== 0
+                ).length
+              }
             </span>
           </button>
           <button role="submit" className={styles.searchButton}>
@@ -242,7 +176,11 @@ const SearchModal = ({ setIsSearchBarOpen }: Props) => {
             <div className={styles.main}>
               <header className={styles.filterHeader}>
                 <p className={styles.filterDescription}>Filter by :</p>
-                <button onClick={resetForm} className={styles.resetFilters}>
+                <button
+                  type="button"
+                  onClick={resetForm}
+                  className={styles.resetFilters}
+                >
                   <RotateCcw size={14} />
                   Reset All
                 </button>
@@ -259,12 +197,12 @@ const SearchModal = ({ setIsSearchBarOpen }: Props) => {
                   </label>
                   <select
                     value={filters.book}
-                    id="filter-boook"
+                    id="filter-book"
                     name="book"
                     onChange={onFilterValueChange}
                     className={styles.filterSelect}
                   >
-                    <option value=""></option>
+                    <option value="">All</option>
                     {books.map((book, index) => (
                       <option key={index} value={index + 1}>
                         {book}
@@ -286,7 +224,7 @@ const SearchModal = ({ setIsSearchBarOpen }: Props) => {
                     onChange={onFilterValueChange}
                     className={styles.filterSelect}
                   >
-                    <option value=""></option>
+                    <option value="">All</option>
 
                     {severities.map((severity) => (
                       <option key={severity} value={severity}>
@@ -312,7 +250,7 @@ const SearchModal = ({ setIsSearchBarOpen }: Props) => {
                     onChange={onFilterValueChange}
                     className={styles.filterSelect}
                   >
-                    <option value=""></option>
+                    <option value="">All</option>
 
                     {types.map((type) => (
                       <option key={type} value={type}>
@@ -332,13 +270,13 @@ const SearchModal = ({ setIsSearchBarOpen }: Props) => {
                     Offence Category
                   </label>
                   <select
-                    name="offense-category"
+                    name="offense"
                     id="filter-offense"
                     value={filters.offense}
                     onChange={onFilterValueChange}
                     className={styles.filterSelect}
                   >
-                    <option value=""></option>
+                    <option value="">All</option>
                     {categories.map((cat) => (
                       <option key={cat} value={cat}>
                         {cat}
@@ -357,13 +295,13 @@ const SearchModal = ({ setIsSearchBarOpen }: Props) => {
                     Has Fine
                   </label>
                   <select
-                    name="has-fine"
+                    name="has_fine"
                     id="filter-has-fine"
                     value={filters.has_fine}
                     onChange={onFilterValueChange}
                     className={styles.filterSelect}
                   >
-                    <option value=""></option>
+                    <option value="">All</option>
                     <option value="yes">Yes</option>
                     <option value="no">No</option>
                   </select>
@@ -376,11 +314,11 @@ const SearchModal = ({ setIsSearchBarOpen }: Props) => {
                     htmlFor="filter-fine-range"
                   >
                     <Wallet className={styles.filterLabelIcon} />
-                    Fine Range
+                    Fine Range (CFAF)
                   </label>
                   <div className={styles.rangeInputs}>
                     <input
-                      name="min-fine-range"
+                      name="minimum_fine"
                       type="number"
                       placeholder="Min"
                       min={0}
@@ -390,10 +328,10 @@ const SearchModal = ({ setIsSearchBarOpen }: Props) => {
                       className={styles.filterInput}
                     />
                     <input
-                      name="max-fine-range"
+                      name="maximum_fine"
                       type="number"
                       placeholder="Max"
-                      id="filter-action"
+                      id="filter-max-fine"
                       value={filters.maximum_fine}
                       onChange={onFilterValueChange}
                       className={styles.filterInput}
@@ -405,19 +343,19 @@ const SearchModal = ({ setIsSearchBarOpen }: Props) => {
                 <div className={styles.filterGroup}>
                   <label
                     className={styles.filterLabel}
-                    htmlFor="filter-hasimprisonment"
+                    htmlFor="filter-has-imprisonment"
                   >
                     <Lock className={styles.filterLabelIcon} />
                     Has Imprisonment
                   </label>
                   <select
-                    name="has-imprisonment"
-                    id="filter-hasimprisonment"
-                    value={filters.has_prison}
+                    name="has_imprisonment"
+                    id="filter-has-imprisonment"
+                    value={filters.has_imprisonment}
                     onChange={onFilterValueChange}
                     className={styles.filterSelect}
                   >
-                    <option value=""></option>
+                    <option value="">All</option>
                     <option value="yes">Yes</option>
                     <option value="no">No</option>
                   </select>
@@ -427,28 +365,28 @@ const SearchModal = ({ setIsSearchBarOpen }: Props) => {
                 <div className={styles.filterGroup}>
                   <label
                     className={styles.filterLabel}
-                    htmlFor="filter-imprisonment"
+                    htmlFor="filter-min-imprisonment"
                   >
                     <Clock className={styles.filterLabelIcon} />
                     Imprisonment (Months)
                   </label>
                   <div className={styles.rangeInputs}>
                     <input
-                      name="min-imprisonment"
+                      name="min_imprisonment"
                       type="number"
                       placeholder="Min"
                       min={0}
-                      id="filter-imprisonment"
-                      value={filters.minimum_prison}
+                      id="filter-min-imprisonment"
+                      value={filters.min_imprisonment}
                       onChange={onFilterValueChange}
                       className={styles.filterInput}
                     />
                     <input
-                      name="max-imprisonment"
+                      name="max_imprisonment"
                       type="number"
                       placeholder="Max"
-                      id="filter-action"
-                      value={filters.maximum_prison}
+                      id="filter-max-action"
+                      value={filters.max_imprisonment}
                       onChange={onFilterValueChange}
                       className={styles.filterInput}
                     />
@@ -462,13 +400,13 @@ const SearchModal = ({ setIsSearchBarOpen }: Props) => {
                     Entity Involved
                   </label>
                   <select
-                    name="entity-involved"
+                    name="entity_involved"
                     id="filter-entity"
-                    value={filters.entity}
+                    value={filters.entity_involved}
                     onChange={onFilterValueChange}
                     className={styles.filterSelect}
                   >
-                    <option value=""></option>
+                    <option value="">All</option>
                     {entities.map((entity) => (
                       <option key={entity} value={entity}>
                         {entity}
@@ -484,13 +422,13 @@ const SearchModal = ({ setIsSearchBarOpen }: Props) => {
                     Action Type
                   </label>
                   <select
-                    name="action-type"
+                    name="action_type"
                     id="filter-action"
                     value={filters.action_type}
                     onChange={onFilterValueChange}
                     className={styles.filterSelect}
                   >
-                    <option value=""></option>
+                    <option value="">All</option>
                     {actions.map((action) => (
                       <option key={action} value={action}>
                         {action}
@@ -512,7 +450,7 @@ const SearchModal = ({ setIsSearchBarOpen }: Props) => {
                     onChange={onFilterValueChange}
                     className={styles.filterSelect}
                   >
-                    <option value=""></option>
+                    <option value="">All</option>
                     {intentLevels.map((lvl) => (
                       <option key={lvl} value={lvl}>
                         {lvl}
@@ -524,6 +462,7 @@ const SearchModal = ({ setIsSearchBarOpen }: Props) => {
 
               <menu role="menu" className={styles.filterControlCntr}>
                 <button
+                  role="button"
                   className={styles.dismissFilter}
                   onClick={dismissFilters}
                 >

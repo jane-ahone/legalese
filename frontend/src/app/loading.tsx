@@ -3,12 +3,16 @@ export default function LoadingPage() {
     <div className="min-h-screen bg-[#1a1a1a] flex items-center justify-center">
       <div className="text-center">
         {/* Logo */}
-        <h1 className="text-5xl font-light italic tracking-tight text-white mb-12">
+        <h1 className="text-8xl font-light italic tracking-tight text-white mb-8">
           Legalese
         </h1>
+        {/* Loading text */}
+        <p className="text-gray-400 text-xl tracking-wide mb-12">
+          Loading legal resources...
+        </p>
 
         {/* Loading animation */}
-        <div className="flex items-center justify-center space-x-2 mb-8">
+        <div className="flex items-center justify-center space-x-2  mb-8">
           <div className="w-3 h-3 bg-white rounded-full animate-pulse"></div>
           <div
             className="w-3 h-3 bg-white rounded-full animate-pulse"
@@ -19,11 +23,6 @@ export default function LoadingPage() {
             style={{ animationDelay: "0.4s" }}
           ></div>
         </div>
-
-        {/* Loading text */}
-        <p className="text-gray-400 text-sm tracking-wide">
-          Loading legal resources...
-        </p>
       </div>
 
       <style>{`

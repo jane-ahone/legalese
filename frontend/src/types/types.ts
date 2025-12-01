@@ -56,3 +56,19 @@ export interface TocChapter {
   subchapter_title: string | null;
   sections: TocSection[];
 }
+
+export interface FilterTypes {
+  book: string;
+  chapter: string;
+  part: string;
+  offense: string;
+  has_fine: string;
+  minimum_fine: number;
+  maximum_fine: number;
+  has_imprisonment: string;
+  min_imprisonment: number;
+  max_imprisonment: number;
+  entity_involved: string;
+  action_type: string;
+  intent: string;
+}

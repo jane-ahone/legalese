@@ -203,6 +203,8 @@
 }
 
 .filterCount {
+  background-color: #6f240c;
+  color:white ;
   padding: 6px 6px;
   border-radius: 100%;
   font-size: 11px;
