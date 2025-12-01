@@ -16,6 +16,8 @@ export const initialFilterState: FilterTypes = {
   intent: "",
 };
 
+export const legislation = ["Penal Code", "Constitution"];
+
 export const books = [
   "Book 1 : Criminal Law - Application of Criminal Law",
   "Book 2 : Particular Crimes",

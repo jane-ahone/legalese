@@ -1,7 +1,7 @@
 "use client";
 
-import React, { useState } from "react";
-import { Search, X, ChevronDown } from "lucide-react";
+import React, { useMemo, useState } from "react";
+import { Search, X } from "lucide-react";
 import styles from "./SearchPage.module.css";
 import clsx from "clsx";
 import {
@@ -11,7 +11,7 @@ import {
   entities,
   actions,
   intentLevels,
-  categories,
+  legislation,
 } from "@/data/constants";
 import Header from "@/components/organisms/layout/Headers/CategoryHeader/header";
 
@@ -97,11 +97,28 @@ const mockResults = [
 ];
 
 export default function LegalSearchPage() {
+  const [test, setTest] = useState(false);
   const [filters, setFilters] = useState(initialFilterState);
   const [searchQuery, setSearchQuery] = useState("assault");
   const [activeCategory, setActiveCategory] = useState("All");
 
-  const handleFilterChange = (key, value) => {
+  console.log(test);
+
+  // Pagination logic
+  const itemsPerPage = 9;
+  const [currentPage, setCurrentPage] = useState(1);
+  const totalPages = Math.ceil(mockResults.length / itemsPerPage);
+
+  const currentItems = useMemo(() => {
+    const start = (currentPage - 1) * itemsPerPage;
+    return mockResults.slice(start, start + itemsPerPage);
+  }, [currentPage]);
+
+  const goToPage = (page: number) => {
+    if (page >= 1 && page <= totalPages) setCurrentPage(page);
+  };
+
+  const handleFilterChange = (key: string, value: string | number) => {
     setFilters((prev) => ({ ...prev, [key]: value }));
   };
 
@@ -114,8 +131,8 @@ export default function LegalSearchPage() {
   ).length;
 
   return (
-    <>
-      <Header setIsOpen={setFilters} />
+    <div style={{ padding: "2rem" }}>
+      <Header setIsOpen={setTest} className={styles.modifyHeader} />
       <div className={styles.container}>
         {/* Sidebar with Filters */}
         <aside className={styles.sidebar}>
@@ -362,7 +379,7 @@ export default function LegalSearchPage() {
           {/* Category Pills */}
           <div className={styles.categoryBar}>
             <div className={styles.categoryPills}>
-              {categories.map((category) => (
+              {legislation.map((category) => (
                 <button
                   key={category}
                   className={clsx(styles.categoryPill, {
@@ -370,7 +387,7 @@ export default function LegalSearchPage() {
                   })}
                   onClick={() => setActiveCategory(category)}
                 >
-                  {category}
+                  {category} (0)
                 </button>
               ))}
             </div>
@@ -378,10 +395,8 @@ export default function LegalSearchPage() {
 
           {/* Results Section */}
           <div className={styles.resultsSection}>
-            <div className={styles.resultsHeader}>Search</div>
-
             <div className={styles.resultsGrid}>
-              {mockResults.map((result) => (
+              {currentItems.map((result) => (
                 <article key={result.id} className={styles.resultCard}>
                   <div className={styles.resultHeader}>
                     <div className={styles.resultBadge}>
@@ -413,15 +428,94 @@ export default function LegalSearchPage() {
                   </div>
 
                   <div className={styles.resultActions}>
-                    <button className={styles.actionButton}>Details</button>
                     <button className={styles.actionButtonPrimary}>View</button>
                   </div>
                 </article>
               ))}
             </div>
+
+            {/* Pagination - Make sticky footer */}
+            {totalPages > 1 && (
+              <div className="flex justify-center items-center gap-2 mt-8">
+                {/* First and Prev */}
+                <button
+                  onClick={() => goToPage(1)}
+                  disabled={currentPage === 1}
+                  className="px-2 py-1 rounded hover:bg-gray-200 disabled:opacity-40"
+                >
+                  «
+                </button>
+                <button
+                  onClick={() => goToPage(currentPage - 1)}
+                  disabled={currentPage === 1}
+                  className="px-2 py-1 rounded hover:bg-gray-200 disabled:opacity-40"
+                >
+                  ‹
+                </button>
+
+                {/* Page numbers */}
+                {Array.from({ length: totalPages }, (_, i) => i + 1)
+                  .filter(
+                    (page) =>
+                      page === 1 ||
+                      page === totalPages ||
+                      (page >= currentPage - 1 && page <= currentPage + 1)
+                  )
+                  .map((page, i, arr) => (
+                    <React.Fragment key={page}>
+                      {i > 0 && arr[i - 1] !== page - 1 && (
+                        <span className="px-1">…</span>
+                      )}
+                      <button
+                        onClick={() => goToPage(page)}
+                        className={`w-8 h-8 rounded-full ${
+                          currentPage === page
+                            ? "bg-[#4a2c5e] text-white"
+                            : "hover:bg-gray-200"
+                        }`}
+                      >
+                        {page}
+                      </button>
+                    </React.Fragment>
+                  ))}
+
+                {/* Next and Last */}
+                <button
+                  onClick={() => goToPage(currentPage + 1)}
+                  disabled={currentPage === totalPages}
+                  className="px-2 py-1 rounded hover:bg-gray-200 disabled:opacity-40"
+                >
+                  ›
+                </button>
+                <button
+                  onClick={() => goToPage(totalPages)}
+                  disabled={currentPage === totalPages}
+                  className="px-2 py-1 rounded hover:bg-gray-200 disabled:opacity-40"
+                >
+                  »
+                </button>
+
+                {/* Page dropdown */}
+                <div className="ml-4 flex items-center text-gray-600">
+                  Page
+                  <select
+                    value={currentPage}
+                    onChange={(e) => goToPage(Number(e.target.value))}
+                    className="mx-2 border rounded px-2 py-1"
+                  >
+                    {Array.from({ length: totalPages }, (_, i) => (
+                      <option key={i + 1} value={i + 1}>
+                        {i + 1}
+                      </option>
+                    ))}
+                  </select>
+                  of {totalPages}
+                </div>
+              </div>
+            )}
           </div>
         </main>
       </div>
-    </>
+    </div>
   );
 }
