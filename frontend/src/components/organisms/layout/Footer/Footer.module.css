@@ -51,6 +51,7 @@
   font-size: 17.0625rem;
   font-weight: 900;
   font-variant: all-small-caps;
+  pointer-events: none;
   margin: 0;
 }
 

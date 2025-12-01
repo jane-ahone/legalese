@@ -23,6 +23,11 @@ export const books = [
   "Book 2 : Particular Crimes",
 ];
 
+export const parts = [
+  "Part 1 : Criminal Law - Application of Criminal Law",
+  "Part 2 : Particular Crimes",
+];
+
 export const severities = [
   "Capital Offense",
   "Felony",

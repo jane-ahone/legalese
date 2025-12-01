@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
-import { Search, X } from "lucide-react";
+import { ChevronDown, Newspaper, Search, SidebarClose, X } from "lucide-react";
 import styles from "./SearchPage.module.css";
 import clsx from "clsx";
 import {
@@ -12,6 +12,7 @@ import {
   actions,
   intentLevels,
   legislation,
+  parts,
 } from "@/data/constants";
 import Header from "@/components/organisms/layout/Headers/CategoryHeader/header";
 
@@ -98,9 +99,28 @@ const mockResults = [
 
 export default function LegalSearchPage() {
   const [test, setTest] = useState(false);
+  const [isSidebarVisible, setIsSidebarVisible] = useState(true);
   const [filters, setFilters] = useState(initialFilterState);
   const [searchQuery, setSearchQuery] = useState("assault");
   const [activeCategory, setActiveCategory] = useState("All");
+  const [openSections, setOpenSections] = useState<Record<string, boolean>>({
+    book: true,
+    chapter: false,
+    part: false,
+    offense: false,
+    entity: false,
+    action: false,
+    intent: false,
+    fine: false,
+    prison: false,
+  });
+
+  const toggleSection = (section: string) => {
+    setOpenSections((prev) => ({
+      ...prev,
+      [section]: !prev[section],
+    }));
+  };
 
   console.log(test);
 
@@ -135,215 +155,613 @@ export default function LegalSearchPage() {
       <Header setIsOpen={setTest} className={styles.modifyHeader} />
       <div className={styles.container}>
         {/* Sidebar with Filters */}
-        <aside className={styles.sidebar}>
-          {/* Profile Section */}
-          <div className={styles.profileSection}>
-            <button className={styles.resetButton} onClick={resetFilters}>
-              Reset Filters{" "}
-              {activeFiltersCount > 0 && `(${activeFiltersCount})`}
-            </button>
-          </div>
 
-          {/* Filters */}
-          <div className={styles.filtersContainer}>
-            {/* Book */}
-            <div className={styles.filterGroup}>
-              <label className={styles.filterLabel}>Book</label>
-              <select
-                className={styles.filterSelect}
-                value={filters.book}
-                onChange={(e) => handleFilterChange("book", e.target.value)}
-              >
-                <option value="">All Books</option>
-                {books.map((book) => (
-                  <option key={book} value={book}>
-                    {book}
-                  </option>
-                ))}
-              </select>
-            </div>
+        {isSidebarVisible && (
+          <aside className={styles.sidebar}>
+            {/* Filters */}
+            <div className={styles.filtersContainer}>
+              {/* Book Filter */}
+              <div className={styles.filterGroup}>
+                <div
+                  className={styles.filterHeader}
+                  onClick={() => toggleSection("book")}
+                >
+                  <div>
+                    <span className={styles.filterLabel}>Book</span>
+                    {filters.book && (
+                      <span className={styles.filterCount}>(1)</span>
+                    )}
+                  </div>
+                  <ChevronDown
+                    size={16}
+                    className={`${styles.filterChevron} ${
+                      openSections.book ? styles.filterChevronOpen : ""
+                    }`}
+                  />
+                </div>
+                <div
+                  className={`${styles.filterContent} ${
+                    openSections.book ? styles.filterContentOpen : ""
+                  }`}
+                >
+                  <div className={styles.filterOptions}>
+                    {books.map((book) => (
+                      <div
+                        key={book}
+                        className={styles.filterOption}
+                        onClick={() =>
+                          handleFilterChange(
+                            "book",
+                            filters.book === book ? "" : book
+                          )
+                        }
+                      >
+                        <div
+                          className={`${styles.filterCheckbox} ${
+                            filters.book === book
+                              ? styles.filterCheckboxChecked
+                              : ""
+                          }`}
+                        >
+                          {filters.book === book && (
+                            <span className={styles.filterCheckmark}>✓</span>
+                          )}
+                        </div>
+                        <span className={styles.filterOptionLabel}>{book}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
 
-            {/* Chapter */}
-            <div className={styles.filterGroup}>
-              <label className={styles.filterLabel}>Chapter</label>
-              <input
-                className={styles.filterInput}
-                type="text"
-                value={filters.chapter}
-                onChange={(e) => handleFilterChange("chapter", e.target.value)}
-                placeholder="e.g., Chapter 5"
-              />
-            </div>
+              {/* Part Filter */}
+              <div className={styles.filterGroup}>
+                <div
+                  className={styles.filterHeader}
+                  onClick={() => toggleSection("book")}
+                >
+                  <div>
+                    <span className={styles.filterLabel}>Part</span>
+                    {filters.part && (
+                      <span className={styles.filterCount}>(1)</span>
+                    )}
+                  </div>
+                  <ChevronDown
+                    size={16}
+                    className={`${styles.filterChevron} ${
+                      openSections.book ? styles.filterChevronOpen : ""
+                    }`}
+                  />
+                </div>
+                <div
+                  className={`${styles.filterContent} ${
+                    openSections.book ? styles.filterContentOpen : ""
+                  }`}
+                >
+                  <div className={styles.filterOptions}>
+                    {parts.map((part) => (
+                      <div
+                        key={part}
+                        className={styles.filterOption}
+                        onClick={() =>
+                          handleFilterChange(
+                            "part",
+                            filters.part === part ? "" : part
+                          )
+                        }
+                      >
+                        <div
+                          className={`${styles.filterCheckbox} ${
+                            filters.part === part
+                              ? styles.filterCheckboxChecked
+                              : ""
+                          }`}
+                        >
+                          {filters.part === part && (
+                            <span className={styles.filterCheckmark}>✓</span>
+                          )}
+                        </div>
+                        <span className={styles.filterOptionLabel}>{part}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
 
-            {/* Part */}
-            <div className={styles.filterGroup}>
-              <label className={styles.filterLabel}>Part</label>
-              <input
-                className={styles.filterInput}
-                type="text"
-                value={filters.part}
-                onChange={(e) => handleFilterChange("part", e.target.value)}
-                placeholder="e.g., Part 2"
-              />
-            </div>
+              {/* Chapter Filter (Text Input) */}
+              <div className={styles.filterGroup}>
+                <div
+                  className={styles.filterHeader}
+                  onClick={() => toggleSection("chapter")}
+                >
+                  <div>
+                    <span className={styles.filterLabel}>Chapter</span>
+                    {filters.chapter && (
+                      <span className={styles.filterCount}>(1)</span>
+                    )}
+                  </div>
+                  <ChevronDown
+                    size={16}
+                    className={`${styles.filterChevron} ${
+                      openSections.chapter ? styles.filterChevronOpen : ""
+                    }`}
+                  />
+                </div>
+                <div
+                  className={`${styles.filterContent} ${
+                    openSections.chapter ? styles.filterContentOpen : ""
+                  }`}
+                >
+                  <div className={styles.filterOptions}>
+                    <input
+                      className={styles.filterInput}
+                      type="text"
+                      value={filters.chapter}
+                      onChange={(e) =>
+                        handleFilterChange("chapter", e.target.value)
+                      }
+                      placeholder="e.g., Chapter 5"
+                    />
+                  </div>
+                </div>
+              </div>
 
-            {/* Offense Severity */}
-            <div className={styles.filterGroup}>
-              <label className={styles.filterLabel}>Offense Severity</label>
-              <select
-                className={styles.filterSelect}
-                value={filters.offense}
-                onChange={(e) => handleFilterChange("offense", e.target.value)}
-              >
-                <option value="">All Severities</option>
-                {severities.map((sev) => (
-                  <option key={sev} value={sev}>
-                    {sev}
-                  </option>
-                ))}
-              </select>
-            </div>
+              {/* Offense Severity */}
+              <div className={styles.filterGroup}>
+                <div
+                  className={styles.filterHeader}
+                  onClick={() => toggleSection("offense")}
+                >
+                  <div>
+                    <span className={styles.filterLabel}>Offense Severity</span>
+                    {filters.offense && (
+                      <span className={styles.filterCount}>(1)</span>
+                    )}
+                  </div>
+                  <ChevronDown
+                    size={16}
+                    className={`${styles.filterChevron} ${
+                      openSections.offense ? styles.filterChevronOpen : ""
+                    }`}
+                  />
+                </div>
+                <div
+                  className={`${styles.filterContent} ${
+                    openSections.offense ? styles.filterContentOpen : ""
+                  }`}
+                >
+                  <div className={styles.filterOptions}>
+                    {severities.map((severity) => (
+                      <div
+                        key={severity}
+                        className={styles.filterOption}
+                        onClick={() =>
+                          handleFilterChange(
+                            "offense",
+                            filters.offense === severity ? "" : severity
+                          )
+                        }
+                      >
+                        <div
+                          className={`${styles.filterCheckbox} ${
+                            filters.offense === severity
+                              ? styles.filterCheckboxChecked
+                              : ""
+                          }`}
+                        >
+                          {filters.offense === severity && (
+                            <span className={styles.filterCheckmark}>✓</span>
+                          )}
+                        </div>
+                        <span className={styles.filterOptionLabel}>
+                          {severity}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
 
-            {/* Entity */}
-            <div className={styles.filterGroup}>
-              <label className={styles.filterLabel}>Entity</label>
-              <select
-                className={styles.filterSelect}
-                value={filters.entity_involved}
-                onChange={(e) => handleFilterChange("entity", e.target.value)}
-              >
-                <option value="">All Entities</option>
-                {entities.map((entity) => (
-                  <option key={entity} value={entity}>
-                    {entity}
-                  </option>
-                ))}
-              </select>
-            </div>
+              {/* Has Fine */}
+              <div className={styles.filterGroup}>
+                <div
+                  className={styles.filterHeader}
+                  onClick={() => toggleSection("offense")}
+                >
+                  <div>
+                    <span className={styles.filterLabel}>Offense Severity</span>
+                    {filters.offense && (
+                      <span className={styles.filterCount}>(1)</span>
+                    )}
+                  </div>
+                  <ChevronDown
+                    size={16}
+                    className={`${styles.filterChevron} ${
+                      openSections.offense ? styles.filterChevronOpen : ""
+                    }`}
+                  />
+                </div>
+                <div
+                  className={`${styles.filterContent} ${
+                    openSections.offense ? styles.filterContentOpen : ""
+                  }`}
+                >
+                  <div className={styles.filterOptions}>
+                    {severities.map((severity) => (
+                      <div
+                        key={severity}
+                        className={styles.filterOption}
+                        onClick={() =>
+                          handleFilterChange(
+                            "offense",
+                            filters.offense === severity ? "" : severity
+                          )
+                        }
+                      >
+                        <div
+                          className={`${styles.filterCheckbox} ${
+                            filters.offense === severity
+                              ? styles.filterCheckboxChecked
+                              : ""
+                          }`}
+                        >
+                          {filters.offense === severity && (
+                            <span className={styles.filterCheckmark}>✓</span>
+                          )}
+                        </div>
+                        <span className={styles.filterOptionLabel}>
+                          {severity}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
 
-            {/* Action Type */}
-            <div className={styles.filterGroup}>
-              <label className={styles.filterLabel}>Action Type</label>
-              <select
-                className={styles.filterSelect}
-                value={filters.action_type}
-                onChange={(e) =>
-                  handleFilterChange("action_type", e.target.value)
-                }
-              >
-                <option value="">All Actions</option>
-                {actions.map((action) => (
-                  <option key={action} value={action}>
-                    {action}
-                  </option>
-                ))}
-              </select>
-            </div>
+              {/* Fine Range */}
+              <div className={styles.filterGroup}>
+                <div
+                  className={styles.filterHeader}
+                  onClick={() => toggleSection("fine")}
+                >
+                  <div>
+                    <span className={styles.filterLabel}>Fine Range</span>
+                  </div>
+                  <ChevronDown
+                    size={16}
+                    className={`${styles.filterChevron} ${
+                      openSections.fine ? styles.filterChevronOpen : ""
+                    }`}
+                  />
+                </div>
+                <div
+                  className={`${styles.filterContent} ${
+                    openSections.fine ? styles.filterContentOpen : ""
+                  }`}
+                >
+                  <div className={styles.filterOptions}>
+                    <span className={styles.rangeLabel}>Minimum - Maximum</span>
+                    <div className={styles.rangeInputs}>
+                      <input
+                        className={styles.filterInput}
+                        type="number"
+                        value={filters.minimum_fine || ""}
+                        onChange={(e) =>
+                          handleFilterChange(
+                            "minimum_fine",
+                            parseInt(e.target.value) || 0
+                          )
+                        }
+                        placeholder="Min"
+                      />
+                      <input
+                        className={styles.filterInput}
+                        type="number"
+                        value={filters.maximum_fine || ""}
+                        onChange={(e) =>
+                          handleFilterChange(
+                            "maximum_fine",
+                            parseInt(e.target.value) || 0
+                          )
+                        }
+                        placeholder="Max"
+                      />
+                    </div>
+                  </div>
+                </div>
+              </div>
 
-            {/* Intent */}
-            <div className={styles.filterGroup}>
-              <label className={styles.filterLabel}>Intent Level</label>
-              <select
-                className={styles.filterSelect}
-                value={filters.intent}
-                onChange={(e) => handleFilterChange("intent", e.target.value)}
-              >
-                <option value="">All Intent Levels</option>
-                {intentLevels.map((intent) => (
-                  <option key={intent} value={intent}>
-                    {intent}
-                  </option>
-                ))}
-              </select>
-            </div>
+              {/* Has Imprisonment */}
+              <div className={styles.filterGroup}>
+                <div
+                  className={styles.filterHeader}
+                  onClick={() => toggleSection("offense")}
+                >
+                  <div>
+                    <span className={styles.filterLabel}>Offense Severity</span>
+                    {filters.offense && (
+                      <span className={styles.filterCount}>(1)</span>
+                    )}
+                  </div>
+                  <ChevronDown
+                    size={16}
+                    className={`${styles.filterChevron} ${
+                      openSections.offense ? styles.filterChevronOpen : ""
+                    }`}
+                  />
+                </div>
+                <div
+                  className={`${styles.filterContent} ${
+                    openSections.offense ? styles.filterContentOpen : ""
+                  }`}
+                >
+                  <div className={styles.filterOptions}>
+                    {severities.map((severity) => (
+                      <div
+                        key={severity}
+                        className={styles.filterOption}
+                        onClick={() =>
+                          handleFilterChange(
+                            "offense",
+                            filters.offense === severity ? "" : severity
+                          )
+                        }
+                      >
+                        <div
+                          className={`${styles.filterCheckbox} ${
+                            filters.offense === severity
+                              ? styles.filterCheckboxChecked
+                              : ""
+                          }`}
+                        >
+                          {filters.offense === severity && (
+                            <span className={styles.filterCheckmark}>✓</span>
+                          )}
+                        </div>
+                        <span className={styles.filterOptionLabel}>
+                          {severity}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
 
-            {/* Fine Section */}
-            <div className={styles.filterGroup}>
-              <label className={styles.filterLabel}>Fine Range</label>
-              <select
-                className={styles.filterSelect}
-                value={filters.has_fine}
-                onChange={(e) => handleFilterChange("has_fine", e.target.value)}
-                style={{ marginBottom: "8px" }}
-              >
-                <option value="">Any</option>
-                <option value="yes">Has Fine</option>
-                <option value="no">No Fine</option>
-              </select>
+              {/* Imprisonment Range */}
+              <div className={styles.filterGroup}>
+                <div
+                  className={styles.filterHeader}
+                  onClick={() => toggleSection("fine")}
+                >
+                  <div>
+                    <span className={styles.filterLabel}>Fine Range</span>
+                  </div>
+                  <ChevronDown
+                    size={16}
+                    className={`${styles.filterChevron} ${
+                      openSections.fine ? styles.filterChevronOpen : ""
+                    }`}
+                  />
+                </div>
+                <div
+                  className={`${styles.filterContent} ${
+                    openSections.fine ? styles.filterContentOpen : ""
+                  }`}
+                >
+                  <div className={styles.filterOptions}>
+                    <span className={styles.rangeLabel}>Minimum - Maximum</span>
+                    <div className={styles.rangeInputs}>
+                      <input
+                        className={styles.filterInput}
+                        type="number"
+                        value={filters.minimum_fine || ""}
+                        onChange={(e) =>
+                          handleFilterChange(
+                            "minimum_fine",
+                            parseInt(e.target.value) || 0
+                          )
+                        }
+                        placeholder="Min"
+                      />
+                      <input
+                        className={styles.filterInput}
+                        type="number"
+                        value={filters.maximum_fine || ""}
+                        onChange={(e) =>
+                          handleFilterChange(
+                            "maximum_fine",
+                            parseInt(e.target.value) || 0
+                          )
+                        }
+                        placeholder="Max"
+                      />
+                    </div>
+                  </div>
+                </div>
+              </div>
 
-              <div className={styles.rangeInputs}>
-                <input
-                  className={styles.filterInput}
-                  type="number"
-                  value={filters.minimum_fine || ""}
-                  onChange={(e) =>
-                    handleFilterChange(
-                      "minimum_fine",
-                      parseInt(e.target.value) || 0
-                    )
-                  }
-                  placeholder="Min"
-                />
-                <input
-                  className={styles.filterInput}
-                  type="number"
-                  value={filters.maximum_fine || ""}
-                  onChange={(e) =>
-                    handleFilterChange(
-                      "maximum_fine",
-                      parseInt(e.target.value) || 0
-                    )
-                  }
-                  placeholder="Max"
-                />
+              {/* Entity Involved*/}
+              <div className={styles.filterGroup}>
+                <div
+                  className={styles.filterHeader}
+                  onClick={() => toggleSection("offense")}
+                >
+                  <div>
+                    <span className={styles.filterLabel}>Offense Severity</span>
+                    {filters.offense && (
+                      <span className={styles.filterCount}>(1)</span>
+                    )}
+                  </div>
+                  <ChevronDown
+                    size={16}
+                    className={`${styles.filterChevron} ${
+                      openSections.offense ? styles.filterChevronOpen : ""
+                    }`}
+                  />
+                </div>
+                <div
+                  className={`${styles.filterContent} ${
+                    openSections.offense ? styles.filterContentOpen : ""
+                  }`}
+                >
+                  <div className={styles.filterOptions}>
+                    {severities.map((severity) => (
+                      <div
+                        key={severity}
+                        className={styles.filterOption}
+                        onClick={() =>
+                          handleFilterChange(
+                            "offense",
+                            filters.offense === severity ? "" : severity
+                          )
+                        }
+                      >
+                        <div
+                          className={`${styles.filterCheckbox} ${
+                            filters.offense === severity
+                              ? styles.filterCheckboxChecked
+                              : ""
+                          }`}
+                        >
+                          {filters.offense === severity && (
+                            <span className={styles.filterCheckmark}>✓</span>
+                          )}
+                        </div>
+                        <span className={styles.filterOptionLabel}>
+                          {severity}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              {/* Action Type */}
+              <div className={styles.filterGroup}>
+                <div
+                  className={styles.filterHeader}
+                  onClick={() => toggleSection("offense")}
+                >
+                  <div>
+                    <span className={styles.filterLabel}>Offense Severity</span>
+                    {filters.offense && (
+                      <span className={styles.filterCount}>(1)</span>
+                    )}
+                  </div>
+                  <ChevronDown
+                    size={16}
+                    className={`${styles.filterChevron} ${
+                      openSections.offense ? styles.filterChevronOpen : ""
+                    }`}
+                  />
+                </div>
+                <div
+                  className={`${styles.filterContent} ${
+                    openSections.offense ? styles.filterContentOpen : ""
+                  }`}
+                >
+                  <div className={styles.filterOptions}>
+                    {severities.map((severity) => (
+                      <div
+                        key={severity}
+                        className={styles.filterOption}
+                        onClick={() =>
+                          handleFilterChange(
+                            "offense",
+                            filters.offense === severity ? "" : severity
+                          )
+                        }
+                      >
+                        <div
+                          className={`${styles.filterCheckbox} ${
+                            filters.offense === severity
+                              ? styles.filterCheckboxChecked
+                              : ""
+                          }`}
+                        >
+                          {filters.offense === severity && (
+                            <span className={styles.filterCheckmark}>✓</span>
+                          )}
+                        </div>
+                        <span className={styles.filterOptionLabel}>
+                          {severity}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              {/* Intent */}
+              <div className={styles.filterGroup}>
+                <div
+                  className={styles.filterHeader}
+                  onClick={() => toggleSection("offense")}
+                >
+                  <div>
+                    <span className={styles.filterLabel}>Offense Severity</span>
+                    {filters.offense && (
+                      <span className={styles.filterCount}>(1)</span>
+                    )}
+                  </div>
+                  <ChevronDown
+                    size={16}
+                    className={`${styles.filterChevron} ${
+                      openSections.offense ? styles.filterChevronOpen : ""
+                    }`}
+                  />
+                </div>
+                <div
+                  className={`${styles.filterContent} ${
+                    openSections.offense ? styles.filterContentOpen : ""
+                  }`}
+                >
+                  <div className={styles.filterOptions}>
+                    {severities.map((severity) => (
+                      <div
+                        key={severity}
+                        className={styles.filterOption}
+                        onClick={() =>
+                          handleFilterChange(
+                            "offense",
+                            filters.offense === severity ? "" : severity
+                          )
+                        }
+                      >
+                        <div
+                          className={`${styles.filterCheckbox} ${
+                            filters.offense === severity
+                              ? styles.filterCheckboxChecked
+                              : ""
+                          }`}
+                        >
+                          {filters.offense === severity && (
+                            <span className={styles.filterCheckmark}>✓</span>
+                          )}
+                        </div>
+                        <span className={styles.filterOptionLabel}>
+                          {severity}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
               </div>
             </div>
 
-            {/* Prison Section */}
-            <div className={styles.filterGroup}>
-              <label className={styles.filterLabel}>Prison Time (years)</label>
-              <select
-                className={styles.filterSelect}
-                value={filters.has_imprisonment}
-                onChange={(e) =>
-                  handleFilterChange("has_prison", e.target.value)
-                }
-                style={{ marginBottom: "8px" }}
-              >
-                <option value="">Any</option>
-                <option value="yes">Has Prison Time</option>
-                <option value="no">No Prison Time</option>
-              </select>
-
-              <div className={styles.rangeInputs}>
-                <input
-                  className={styles.filterInput}
-                  type="number"
-                  value={filters.min_imprisonment || ""}
-                  onChange={(e) =>
-                    handleFilterChange(
-                      "minimum_prison",
-                      parseInt(e.target.value) || 0
-                    )
-                  }
-                  placeholder="Min"
-                />
-                <input
-                  className={styles.filterInput}
-                  type="number"
-                  value={filters.max_imprisonment || ""}
-                  onChange={(e) =>
-                    handleFilterChange(
-                      "maximum_prison",
-                      parseInt(e.target.value) || 0
-                    )
-                  }
-                  placeholder="Max"
-                />
-              </div>
+            {/* Filter Controls */}
+            <div className={styles.profileSection}>
+              <button className={styles.resetButton} onClick={resetFilters}>
+                Reset Filters{" "}
+                {activeFiltersCount > 0 && `(${activeFiltersCount})`}
+              </button>
+              <button className={styles.resetButton} onClick={resetFilters}>
+                Apply Filters{" "}
+                {activeFiltersCount > 0 && `(${activeFiltersCount})`}
+              </button>
             </div>
-          </div>
-        </aside>
+          </aside>
+        )}
 
         {/* Main Content */}
         <main className={styles.mainContent}>
@@ -351,6 +769,11 @@ export default function LegalSearchPage() {
           <header className={styles.header}>
             <div className={styles.headerTop}>
               <h1 className={styles.headerTitle}>
+                <SidebarClose
+                  size={20}
+                  className="cursor-pointer"
+                  onClick={() => setIsSidebarVisible((prev) => !prev)}
+                />
                 Search Results for &quot;Assault&quot;
               </h1>
               <p className={styles.headerSubtitle}>Found 36 results</p>
