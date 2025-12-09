@@ -1,0 +1,26 @@
+import pool from "../db/connectLocalDB.mjs";
+import OpenAI from "openai";
+
+export async function vectorSearch(q: string) {
+  const openai = new OpenAI();
+
+  //   Generate embedding for query
+  const embedding = await openai.embeddings.create({
+    model: "text-embedding-3-small",
+    input: q,
+  });
+
+  const query_embeddings = JSON.stringify(embedding.data[0].embedding);
+
+  const db_query = `
+  SELECT section_id, chap_id, section_num, title, description, 
+         1 - (embeddings <=> $1::vector) as similarity 
+  FROM tbl_p_sections 
+  WHERE embeddings IS NOT NULL 
+    AND (1 - (embeddings <=> $1::vector)) > 0.4
+  ORDER BY embeddings <=> $1::vector;
+`;
+
+  const result = await pool.query(db_query, [query_embeddings]);
+  return result.rows;
+}

@@ -6,7 +6,7 @@ import { z } from "zod";
 const fetchSectionSchema = z.object({
     bookId: z.number().int().positive(),
     partNum: z.number().int().positive(),
-    chapterNum: z.number().int().positive(),
+    chapterNum: z.number().int().positive().nullable(),
 });
 router.post("/", async (req, res) => {
     const parseResult = fetchSectionSchema.safeParse(req.body);
