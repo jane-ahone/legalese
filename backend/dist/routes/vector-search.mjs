@@ -13,8 +13,9 @@ export async function vectorSearch(q) {
          1 - (embeddings <=> $1::vector) as similarity 
   FROM tbl_p_sections 
   WHERE embeddings IS NOT NULL 
-    AND (1 - (embeddings <=> $1::vector)) > 0.4
-  ORDER BY embeddings <=> $1::vector;
+    AND (1 - (embeddings <=> $1::vector)) > 0.3
+  ORDER BY embeddings <=> $1::vector
+  LIMIT 30;
 `;
     const result = await pool.query(db_query, [query_embeddings]);
     return result.rows;

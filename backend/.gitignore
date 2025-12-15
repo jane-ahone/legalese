@@ -1,3 +1,4 @@
 node_modules
 ./db/connectDb.mjs
 .env
+drizzle

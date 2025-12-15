@@ -20,6 +20,7 @@ export async function fullTextSearch(searchInfo, req, res) {
                 baseFilterQuery = baseFilterQuery.concat("AND ", string);
             }
         }
+        const preparedQuery = q.replaceAll(" ", "|");
         const db_query = `SELECT 
 	  tbl_p_parts.book_id, tbl_p_parts.part_num,  tbl_p_parts.title, tbl_p_chapters.chap_num,
     tbl_p_sections.section_num,
@@ -36,11 +37,11 @@ export async function fullTextSearch(searchInfo, req, res) {
         ON tbl_p_parts.part_id = tbl_p_chapters.part_id
     INNER JOIN tbl_p_books 
         ON tbl_p_books.book_id = tbl_p_parts.book_id
-    CROSS JOIN plainto_tsquery('english', $1) AS query
+    CROSS JOIN to_tsquery('english', $1) AS query
     WHERE tbl_p_sections.search_vector @@ query ${baseFilterQuery}
     ORDER BY rank DESC
     LIMIT 40;`;
-        const result = await pool.query(db_query, [q]);
+        const result = await pool.query(db_query, [preparedQuery]);
         return result.rows;
     }
     catch (err) {
@@ -48,3 +49,9 @@ export async function fullTextSearch(searchInfo, req, res) {
         res.status(500).json({ error: "Database error" });
     }
 }
+/*
+
+Strategy 2: Ranked OR with Completeness Boosting
+Concept:
+Use OR to find everything, but rank results with ALL terms much higher.
+*/
