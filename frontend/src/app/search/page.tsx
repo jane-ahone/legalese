@@ -1,5 +1,7 @@
 "use client";
 
+// Have to do no results page
+
 import React, { useMemo, useState } from "react";
 import { ChevronDown, Newspaper, Search, SidebarClose, X } from "lucide-react";
 import styles from "./SearchPage.module.css";
