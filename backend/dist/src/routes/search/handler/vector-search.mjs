@@ -1,4 +1,4 @@
-import pool from "../db/connectLocalDB.mjs";
+import pool from "../../../db/connection/connectLocalDB.mjs";
 import OpenAI from "openai";
 export async function vectorSearch(q) {
     const openai = new OpenAI();

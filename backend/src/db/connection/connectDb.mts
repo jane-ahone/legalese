@@ -1,7 +1,6 @@
-import "dotenv/config";
 import { neon } from "@neondatabase/serverless";
 
-const DATABASE_URL = process.env.DATABASE_URL;
+const DATABASE_URL = process.env.DATABASE_URL_PROD;
 
 if (!DATABASE_URL) {
   throw new Error("No Url String");

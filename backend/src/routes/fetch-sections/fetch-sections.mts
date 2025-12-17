@@ -1,25 +1,31 @@
-import express from "express";
-const router = express.Router();
-import sqlNeon from "../db/connectDb.mjs";
+import express, { type Request, type Response } from "express";
+import sqlNeon from "../../db/connection/connectDb.mjs";
 import { z } from "zod";
+
+const router = express.Router();
+
 // Zod schema for request body
 const fetchSectionSchema = z.object({
-    bookId: z.number().int().positive(),
-    partNum: z.number().int().positive(),
-    chapterNum: z.number().int().positive().nullable(),
+  bookId: z.number().int().positive(),
+  partNum: z.number().int().positive(),
+  chapterNum: z.number().int().positive().nullable(),
 });
-router.post("/", async (req, res) => {
-    const parseResult = fetchSectionSchema.safeParse(req.body);
-    if (!parseResult.success) {
-        return res.status(400).json({
-            message: "Invalid request parameters",
-            errors: parseResult.error,
-        });
-    }
-    const { bookId, partNum, chapterNum } = parseResult.data;
-    try {
-        // Fetch full chapter with sections
-        const chapterQuery = `
+
+router.post("/", async (req: Request, res: Response) => {
+  const parseResult = fetchSectionSchema.safeParse(req.body);
+
+  if (!parseResult.success) {
+    return res.status(400).json({
+      message: "Invalid request parameters",
+      errors: parseResult.error,
+    });
+  }
+
+  const { bookId, partNum, chapterNum } = parseResult.data;
+
+  try {
+    // Fetch full chapter with sections
+    const chapterQuery = `
       SELECT 
         c.chap_num,
         c.title AS chapter_title,
@@ -44,8 +50,9 @@ router.post("/", async (req, res) => {
       GROUP BY c.chap_num, c.title, c.sub_chapter, c.sub_title
       ORDER BY c.chap_num, c.sub_chapter;
     `;
-        // Fetch TOC (without descriptions)
-        const tocQuery = `
+
+    // Fetch TOC (without descriptions)
+    const tocQuery = `
       SELECT
       c.chap_num,
       c.title AS chapter_title,
@@ -67,9 +74,11 @@ router.post("/", async (req, res) => {
     AND c.chap_num = $3
   GROUP BY c.chap_num, c.title, c.sub_chapter, c.sub_title
   ORDER BY c.chap_num, c.sub_chapter;`;
-        const values = [bookId, partNum, chapterNum];
-        const tocValues = [bookId, partNum, chapterNum];
-        const chapterResult = await sqlNeon `
+
+    const values = [bookId, partNum, chapterNum];
+    const tocValues = [bookId, partNum, chapterNum];
+
+    const chapterResult = await sqlNeon`
   SELECT 
     c.chap_num,
     c.title AS chapter_title,
@@ -94,7 +103,8 @@ router.post("/", async (req, res) => {
   GROUP BY c.chap_num, c.title, c.sub_chapter, c.sub_title
   ORDER BY c.chap_num, c.sub_chapter;
 `;
-        const tocResult = await sqlNeon `
+
+    const tocResult = await sqlNeon`
   SELECT
     c.chap_num,
     c.title AS chapter_title,
@@ -117,13 +127,15 @@ router.post("/", async (req, res) => {
   GROUP BY c.chap_num, c.title, c.sub_chapter, c.sub_title
   ORDER BY c.chap_num, c.sub_chapter;
 `;
-        const chapterData = chapterResult || [];
-        const tocData = tocResult || [];
-        res.status(200).json({ toc: tocData, chapter: chapterData });
-    }
-    catch (error) {
-        console.error(error);
-        res.status(500).json({ message: "Internal Server Error" });
-    }
+
+    const chapterData = chapterResult || [];
+    const tocData = tocResult || [];
+
+    res.status(200).json({ toc: tocData, chapter: chapterData });
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ message: "Internal Server Error" });
+  }
 });
+
 export default router;

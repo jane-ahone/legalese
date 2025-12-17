@@ -1,9 +1,7 @@
 import express, { type Request, type Response } from "express";
 // Update data to Sentence case
-import pool from "../db/connectLocalDB.mjs";
-import { RequestParams } from "./search.mjs";
-
-type Filters = Omit<RequestParams, "q">;
+import pool from "../../../db/connection/connectLocalDB.mjs";
+import { Filters, RequestParams } from "../../../../types/types";
 
 interface SearchInfo {
   q: string;
@@ -56,7 +54,7 @@ export async function fullTextSearch(
     tbl_p_sections.sub_section,
     tbl_p_sections.sub_title,
     tbl_p_sections.sub_description,
-    ts_rank_cd(tbl_p_sections.search_vector, query) AS rank
+    ts_rank_cd(tbl_p_sections.search_vector, query, 1 | 4) AS rank
     FROM tbl_p_sections
     INNER JOIN tbl_p_chapters 
         ON tbl_p_chapters.chap_id = tbl_p_sections.chap_id

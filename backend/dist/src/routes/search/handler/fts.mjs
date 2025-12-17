@@ -1,5 +1,5 @@
 // Update data to Sentence case
-import pool from "../db/connectLocalDB.mjs";
+import pool from "../../../db/connection/connectLocalDB.mjs";
 const filterColumnMapping = {
     has_fine: "has_fine",
     minimum_fine: "min_fine",
@@ -8,6 +8,12 @@ const filterColumnMapping = {
     min_imprisonment: "min_imprisonment",
     max_imprisonment: "max_imprisonment",
 };
+/*
+
+Strategy 2: Ranked OR with Completeness Boosting
+Concept:
+Use OR to find everything, but rank results with ALL terms much higher.
+*/
 export async function fullTextSearch(searchInfo, req, res) {
     const { q, filters } = searchInfo;
     try {
@@ -29,7 +35,7 @@ export async function fullTextSearch(searchInfo, req, res) {
     tbl_p_sections.sub_section,
     tbl_p_sections.sub_title,
     tbl_p_sections.sub_description,
-    ts_rank(tbl_p_sections.search_vector, query) AS rank
+    ts_rank_cd(tbl_p_sections.search_vector, query, 1 | 4) AS rank
     FROM tbl_p_sections
     INNER JOIN tbl_p_chapters 
         ON tbl_p_chapters.chap_id = tbl_p_sections.chap_id
@@ -49,9 +55,3 @@ export async function fullTextSearch(searchInfo, req, res) {
         res.status(500).json({ error: "Database error" });
     }
 }
-/*
-
-Strategy 2: Ranked OR with Completeness Boosting
-Concept:
-Use OR to find everything, but rank results with ALL terms much higher.
-*/

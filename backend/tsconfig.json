@@ -1,7 +1,7 @@
 {
   "compilerOptions": {
-    "allowJs": true,
-    "checkJs": true,
+    "baseUrl": ".",
+    "allowJs": false,
     "target": "ES2022",
     "module": "ESNext",
     "moduleResolution": "node",
@@ -11,5 +11,12 @@
     "strict": true,
     "forceConsistentCasingInFileNames": true,
     "outDir": "dist"
+  },
+  "include": ["src/**/*", "types"],
+  "exclude": ["node_modules", "db/schema.ts", "dist"],
+  "baseUrl": "./src",
+  "paths": {
+    "@db/*": ["db/*"],
+    "@routes/*": ["routes/*"]
   }
 }

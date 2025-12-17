@@ -1,4 +1,3 @@
-import { sql, SQL } from "drizzle-orm";
 import {
   integer,
   pgTable,
@@ -16,53 +15,6 @@ export const tsvector = customType<{ data: string }>({
   dataType() {
     return `tsvector`;
   },
-});
-
-const fts_query: string = `setweight(to_tsvector('simple', coalesce('Section ' || section_num::text, '')), 'A') ||
-        setweight(to_tsvector('english', coalesce(title, '')), 'A') ||
-        setweight(to_tsvector('english', coalesce(array_to_string(sub_title, ' '), '')), 'A') ||
-        setweight(to_tsvector('english', coalesce(description, '')), 'B') ||
-        setweight(to_tsvector('english', coalesce(array_to_string(sub_description, ' '), '')), 'B') ||
-        setweight(to_tsvector('english', coalesce(array_to_string(sub_tags, ' '), '')), 'C') ||
-        setweight(to_tsvector('english', coalesce(array_to_string(tags, ' '), '')), 'C');`;
-
-export const booksTable = pgTable("tbl_p_books", {
-  bookId: integer("book_id")
-    .primaryKey()
-    .notNull()
-    .generatedByDefaultAsIdentity(),
-  title: varchar("title", { length: 255 }).notNull(),
-  lang: varchar("lang", { length: 2 }).default("en"),
-  description: text("description"),
-});
-
-export const partsTable = pgTable("tbl_p_parts", {
-  partId: integer("part_id")
-    .primaryKey()
-    .notNull()
-    .generatedByDefaultAsIdentity(),
-  bookId: integer("book_id")
-    .notNull()
-    .references(() => booksTable.bookId),
-  partNum: integer("part_num").notNull(),
-  title: varchar("title", { length: 255 }).notNull(),
-  lang: varchar("lang", { length: 2 }).default("en"),
-  description: text("description"),
-});
-export const chaptersTable = pgTable("tbl_p_chapters", {
-  chapId: integer("chap_id")
-    .primaryKey()
-    .notNull()
-    .generatedByDefaultAsIdentity(),
-  partId: integer("part_id")
-    .notNull()
-    .references(() => partsTable.partId),
-  chapNum: integer("chap_num").notNull(),
-  title: varchar("title", { length: 255 }).notNull(),
-  subChapter: varchar("sub_chapter", { length: 1 }),
-  subTitle: varchar("sub_title", { length: 255 }),
-  lang: varchar("lang", { length: 2 }).default("en"),
-  description: text("description"),
 });
 
 export const entityInvolvedEnum = pgEnum("entity_involved", [
@@ -131,6 +83,46 @@ export const intentEnum = pgEnum("intent", [
   "Transferred Intent",
 ]);
 
+export const booksTable = pgTable("tbl_p_books", {
+  bookId: integer("book_id")
+    .primaryKey()
+    .notNull()
+    .generatedByDefaultAsIdentity(),
+  title: varchar("title", { length: 255 }).notNull(),
+  lang: varchar("lang", { length: 2 }).default("en"),
+  description: text("description"),
+});
+
+export const partsTable = pgTable("tbl_p_parts", {
+  partId: integer("part_id")
+    .primaryKey()
+    .notNull()
+    .generatedByDefaultAsIdentity(),
+  bookId: integer("book_id")
+    .notNull()
+    .references(() => booksTable.bookId),
+  partNum: integer("part_num").notNull(),
+  title: varchar("title", { length: 255 }).notNull(),
+  lang: varchar("lang", { length: 2 }).default("en"),
+  description: text("description"),
+});
+
+export const chaptersTable = pgTable("tbl_p_chapters", {
+  chapId: integer("chap_id")
+    .primaryKey()
+    .notNull()
+    .generatedByDefaultAsIdentity(),
+  partId: integer("part_id")
+    .notNull()
+    .references(() => partsTable.partId),
+  chapNum: integer("chap_num").notNull(),
+  title: varchar("title", { length: 255 }).notNull(),
+  subChapter: varchar("sub_chapter", { length: 1 }),
+  subTitle: varchar("sub_title", { length: 255 }),
+  lang: varchar("lang", { length: 2 }).default("en"),
+  description: text("description"),
+});
+
 export const sectionsTable = pgTable(
   "tbl_p_sections",
   {
@@ -156,9 +148,7 @@ export const sectionsTable = pgTable(
     intent: intentEnum(),
     offenseCategory: offenseCategory(),
     lawReferences: integer("law_references").array(),
-    searchVector: tsvector("search_vector").generatedAlwaysAs(
-      (): SQL => sql`${fts_query}`
-    ),
+    searchVector: tsvector("search_vector"),
     embeddings: vector("embeddings", { dimensions: 1536 }),
   },
   (table) => [
@@ -167,5 +157,6 @@ export const sectionsTable = pgTable(
       foreignColumns: [table.sectionId],
       name: "self_sectionId_fk",
     }),
+    index("idx_search").using("gin", table.searchVector),
   ]
 );

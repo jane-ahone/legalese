@@ -1,7 +1,9 @@
+import "dotenv/config";
 import express from "express";
 import cors from "cors";
-import SectionRouter from "./routes/fetch-sections.mjs";
-import SearchRouter from './routes/search.mjs'
+import SectionRouter from "./routes/fetch-sections/fetch-sections.mjs";
+import SearchRouter from "./routes/search/index.mjs";
+
 
 const app = express();
 const port = 5000;
@@ -9,10 +11,9 @@ const port = 5000;
 app.use(cors());
 app.use(express.json());
 
-app.use("/fetch-section", SectionRouter);
+app.use("/sections", SectionRouter);
 
 app.use("/search", SearchRouter);
-
 
 app.get("/", (req, res) => {
   res.send("Hello World!");
