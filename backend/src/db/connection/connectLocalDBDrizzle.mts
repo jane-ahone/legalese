@@ -1,4 +1,3 @@
-import dotenv from "dotenv";
 import { drizzle } from "drizzle-orm/node-postgres";
 import { Pool } from "pg";
 
@@ -8,4 +7,8 @@ if (!DATABASE_URL) {
   throw new Error("Database variable is not set");
 }
 
-const db = drizzle({ connection: DATABASE_URL, casing: "snake_case" });
+const pool = new Pool({
+  connectionString: DATABASE_URL,
+});
+
+export const db = drizzle({ client: pool, casing: "snake_case" });

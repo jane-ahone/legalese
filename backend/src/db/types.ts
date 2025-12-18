@@ -1,0 +1,23 @@
+import { InferSelectModel, InferInsertModel } from "drizzle-orm";
+import {
+  booksTable,
+  chaptersTable,
+  partsTable,
+  sectionsTable,
+  synonymsTable,
+} from "./schema";
+
+export type Book = InferSelectModel<typeof booksTable>;
+export type NewBook = InferInsertModel<typeof booksTable>;
+
+export type Parts = InferSelectModel<typeof partsTable>;
+export type NewPart = InferInsertModel<typeof partsTable>;
+
+export type Chapters = InferSelectModel<typeof chaptersTable>;
+export type NewChapter = InferInsertModel<typeof chaptersTable>;
+
+export type Sections = InferSelectModel<typeof sectionsTable>;
+export type NewSection = InferInsertModel<typeof sectionsTable>;
+
+export type Synonyms = InferSelectModel<typeof synonymsTable>;
+export type NewSynonym = InferInsertModel<typeof synonymsTable>;

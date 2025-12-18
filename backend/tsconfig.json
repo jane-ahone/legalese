@@ -10,13 +10,12 @@
     "skipLibCheck": true,
     "strict": true,
     "forceConsistentCasingInFileNames": true,
-    "outDir": "dist"
+    "outDir": "dist",
+    "paths": {
+      "@db/*": ["src/db/*"],
+      "@routes/*": ["src/routes/*"]
+    }
   },
   "include": ["src/**/*", "types"],
-  "exclude": ["node_modules", "db/schema.ts", "dist"],
-  "baseUrl": "./src",
-  "paths": {
-    "@db/*": ["db/*"],
-    "@routes/*": ["routes/*"]
-  }
+  "exclude": ["node_modules", "db/schema.ts", "dist"]
 }

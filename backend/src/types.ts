@@ -16,3 +16,12 @@ export interface RequestParams {
 }
 
 export type Filters = Omit<RequestParams, "q">;
+
+export const filterColumnMapping: Record<string, string> = {
+  has_fine: "has_fine",
+  minimum_fine: "min_fine",
+  maximum_fine: "max_fine",
+  has_imprisonment: "has_imprisonment",
+  min_imprisonment: "min_imprisonment",
+  max_imprisonment: "max_imprisonment",
+};

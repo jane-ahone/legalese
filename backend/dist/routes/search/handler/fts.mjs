@@ -1,5 +1,5 @@
 // Update data to Sentence case
-import pool from "../../../db/connection/connectLocalDB.mjs";
+import { pool2 } from "../../../db/connection/connectLocalDB.mjs";
 const filterColumnMapping = {
     has_fine: "has_fine",
     minimum_fine: "min_fine",
@@ -32,10 +32,8 @@ export async function fullTextSearch(searchInfo, req, res) {
     tbl_p_sections.section_num,
     tbl_p_sections.title AS section_title,
     tbl_p_sections.description,
-    tbl_p_sections.sub_section,
-    tbl_p_sections.sub_title,
-    tbl_p_sections.sub_description,
-    ts_rank_cd(tbl_p_sections.search_vector, query, 1 | 4) AS rank
+    tbl_p_sections.search_vector,
+    ts_rank(tbl_p_sections.search_vector, query,8) AS rank
     FROM tbl_p_sections
     INNER JOIN tbl_p_chapters 
         ON tbl_p_chapters.chap_id = tbl_p_sections.chap_id
@@ -47,11 +45,11 @@ export async function fullTextSearch(searchInfo, req, res) {
     WHERE tbl_p_sections.search_vector @@ query ${baseFilterQuery}
     ORDER BY rank DESC
     LIMIT 40;`;
-        const result = await pool.query(db_query, [preparedQuery]);
+        const result = await pool2.query(db_query, [preparedQuery]);
         return result.rows;
     }
     catch (err) {
         console.error(err);
-        res.status(500).json({ error: "Database error" });
+        res.status(500).json({ error: "Database errors" });
     }
 }

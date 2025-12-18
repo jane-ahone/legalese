@@ -1,7 +1,7 @@
 import express, { type Request, type Response } from "express";
 import { fullTextSearch } from "./handler/fts.mjs";
 import { vectorSearch } from "./handler/vector-search.mjs";
-import { RequestParams } from "../../../types/types";
+import { RequestParams } from "../../types";
 
 const router = express.Router();
 
@@ -15,11 +15,11 @@ router.get(
     // validation
 
     const result1 = await fullTextSearch({ q, filters }, req, res);
-    // const result2 = await vectorSearch(q);
+    const result2 = await vectorSearch(q);
 
     // Put the 2 results together and filter out the common ones
 
-    res.status(200).json({ message: "success" });
+    res.status(200).json({ fts: result1, vs: result2 });
   }
 );
 

@@ -126,10 +126,7 @@ export const chaptersTable = pgTable("tbl_p_chapters", {
 export const sectionsTable = pgTable(
   "tbl_p_sections",
   {
-    sectionId: integer("section_id")
-      .primaryKey()
-      .notNull()
-      .generatedByDefaultAsIdentity(),
+    sectionId: integer("section_id").primaryKey().notNull(),
     chapId: integer("chap_id").references(() => chaptersTable.chapId),
     parentSectionId: integer("parent_section_id"),
     level: integer("level").notNull(),
@@ -143,10 +140,10 @@ export const sectionsTable = pgTable(
     hasImprisonment: boolean("has_imprisonment"),
     minImprisonment: integer("min_imprisonment"),
     maxImprisonment: integer("max_imprisonment"),
-    entityInvolved: entityInvolvedEnum(),
-    actionType: actionType(),
-    intent: intentEnum(),
-    offenseCategory: offenseCategory(),
+    entityInvolved: entityInvolvedEnum("entity_involved"),
+    actionType: actionType("action_type"),
+    intent: intentEnum("intent"),
+    offenseCategory: offenseCategory("offense_category"),
     lawReferences: integer("law_references").array(),
     searchVector: tsvector("search_vector"),
     embeddings: vector("embeddings", { dimensions: 1536 }),
@@ -155,8 +152,13 @@ export const sectionsTable = pgTable(
     foreignKey({
       columns: [table.parentSectionId],
       foreignColumns: [table.sectionId],
-      name: "self_sectionId_fk",
+      name: "self_sectionid_fk",
     }),
     index("idx_search").using("gin", table.searchVector),
   ]
 );
+
+export const synonymsTable = pgTable("tbl_p_synonyms", {
+  baseWord: text("base_word").primaryKey(),
+  synonyms: text("synonyms").array().notNull(),
+});

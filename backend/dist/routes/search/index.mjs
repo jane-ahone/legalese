@@ -1,13 +1,14 @@
 import express from "express";
 import { fullTextSearch } from "./handler/fts.mjs";
+import { vectorSearch } from "./handler/vector-search.mjs";
 const router = express.Router();
 router.get("/", async (req, res) => {
     const queryParams = req.query;
     const { q, ...filters } = queryParams;
     // validation
     const result1 = await fullTextSearch({ q, filters }, req, res);
-    // const result2 = await vectorSearch(q);
+    const result2 = await vectorSearch(q);
     // Put the 2 results together and filter out the common ones
-    res.status(200).json({ message: "success" });
+    res.status(200).json({ fts: result1, vs: result2 });
 });
 export default router;

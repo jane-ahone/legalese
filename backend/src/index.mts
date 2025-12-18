@@ -4,7 +4,6 @@ import cors from "cors";
 import SectionRouter from "./routes/fetch-sections/fetch-sections.mjs";
 import SearchRouter from "./routes/search/index.mjs";
 
-
 const app = express();
 const port = 5000;
 

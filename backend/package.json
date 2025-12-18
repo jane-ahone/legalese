@@ -5,10 +5,10 @@
   "license": "ISC",
   "author": "jane-ahone",
   "type": "module",
-  "main": "src/index.mjs",
+  "main": "index.mjs",
   "scripts": {
     "build": "rmdir /s /q dist && tsc",
-    "start": "node dist/src/index.mjs",
+    "start": "nodemon dist/index.mjs",
     "dev": "npm run build && npm run start",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
