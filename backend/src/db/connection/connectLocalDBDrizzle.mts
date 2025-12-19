@@ -1,11 +1,8 @@
 import { drizzle } from "drizzle-orm/node-postgres";
 import { Pool } from "pg";
+import getEnvOrThrow from "../../utils/throwErrorEnv.js";
 
-const DATABASE_URL = process.env.DATABASE_URL_NEW;
-
-if (!DATABASE_URL) {
-  throw new Error("Database variable is not set");
-}
+const DATABASE_URL = getEnvOrThrow("DATABASE_URL_NEW");
 
 const pool = new Pool({
   connectionString: DATABASE_URL,

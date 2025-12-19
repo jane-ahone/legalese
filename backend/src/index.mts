@@ -1,6 +1,6 @@
 import express from "express";
 import cors from "cors";
-import SectionRouter from "./routes/fetch-sections/fetch-sections.mjs";
+import SectionRouter from "./routes/sections/index.mjs";
 import SearchRouter from "./routes/search/index.mjs";
 
 const app = express();
@@ -10,7 +10,6 @@ app.use(cors());
 app.use(express.json());
 
 app.use("/sections", SectionRouter);
-
 app.use("/search", SearchRouter);
 
 app.get("/", (req, res) => {

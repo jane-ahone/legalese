@@ -6,10 +6,6 @@
   "author": "jane-ahone",
   "type": "module",
   "main": "index.mjs",
-  "imports": {
-    "#db/*": "./dist/db/*.js",
-    "#routes/*": "./dist/routes/*.js"
-  },
   "scripts": {
     "build": "rmdir /s /q dist && tsc",
     "start": "nodemon dist/index.mjs",

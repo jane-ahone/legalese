@@ -10,6 +10,12 @@ import {
   foreignKey,
   pgEnum,
 } from "drizzle-orm/pg-core";
+import {
+  ENTITY_INVOLVED_VALUES,
+  OFFENSE_CATEGORY_VALUES,
+  ACTION_TYPE_VALUES,
+  INTENT_VALUES,
+} from "../constants.js";
 
 export const tsvector = customType<{ data: string }>({
   dataType() {
@@ -17,71 +23,19 @@ export const tsvector = customType<{ data: string }>({
   },
 });
 
-export const entityInvolvedEnum = pgEnum("entity_involved", [
-  "Person",
-  "Public Officer",
-  "Corporation",
-  "Minor",
-  "Government Agency",
-  "Foreign National",
-  "Citizen",
-  "Offender/Accused",
-  "Family Member",
-  "Religious Figure",
-  "Property Owner",
-  "Medical Professional",
-  "Employer/Employee",
-  "Victim",
-]);
+export const entityInvolvedEnum = pgEnum(
+  "entity_involved",
+  ENTITY_INVOLVED_VALUES
+);
 
-export const offenseCategory = pgEnum("offense_category", [
-  "Not Applicable",
-  "Misdemeanour",
-  "Felony",
-  "Simple Offence",
-]);
+export const offenseCategoryEnum = pgEnum(
+  "offense_category",
+  OFFENSE_CATEGORY_VALUES
+);
 
-export const actionType = pgEnum("action_type", [
-  "Procedural/Administrative",
-  "Treason/Sedition",
-  "Corruption",
-  "Corporate Offence",
-  "General Offence",
-  "Public Order Offence",
-  "Fraud",
-  "Obstruction",
-  "Assault",
-  "Misappropriation",
-  "Theft",
-  "Electoral Offence",
-  "Abuse of Authority",
-  "Official Misconduct",
-  "Forgery",
-  "Negligence",
-  "Harassment",
-  "Sexual Offence",
-  "Perjury/False Statement",
-  "Drug/Substance Offence",
-  "Kidnapping/Unlawful Detention",
-  "Property Damage",
-  "Gaming Offence",
-  "Money Laundering",
-  "Public Morals Offence",
-  "Human Trafficking",
-]);
+export const actionTypeEnum = pgEnum("action_type", ACTION_TYPE_VALUES);
 
-export const intentEnum = pgEnum("intent", [
-  "Not Applicable",
-  "Intentional",
-  "Strict Liability",
-  "Negligent",
-  "Reckless",
-  "Knowledge-Based",
-  "Omission",
-  "Presumed Intent",
-  "Mixed Intent",
-  "Transferred Intent",
-]);
+export const intentEnum = pgEnum("intent", INTENT_VALUES);
 
 export const booksTable = pgTable("tbl_p_books", {
   bookId: integer("book_id")
@@ -128,9 +82,9 @@ export const sectionsTable = pgTable(
   {
     sectionId: integer("section_id").primaryKey().notNull(),
     chapId: integer("chap_id").references(() => chaptersTable.chapId),
-    parentSectionId: integer("parent_section_id"),
+    parentSectionId: integer("parent_section_id").notNull(),
     level: integer("level").notNull(),
-    sectionNum: integer("section_num"),
+    sectionNum: integer("section_num").notNull(),
     title: varchar("title", { length: 150 }),
     description: text("description"),
     tags: text("tags").array(),
@@ -141,10 +95,10 @@ export const sectionsTable = pgTable(
     minImprisonment: integer("min_imprisonment"),
     maxImprisonment: integer("max_imprisonment"),
     entityInvolved: entityInvolvedEnum("entity_involved"),
-    actionType: actionType("action_type"),
+    actionType: actionTypeEnum("action_type"),
     intent: intentEnum("intent"),
-    offenseCategory: offenseCategory("offense_category"),
-    lawReferences: integer("law_references").array(),
+    offenseCategory: offenseCategoryEnum("offense_category"),
+    lawReferences: integer("law_references").array().notNull(),
     searchVector: tsvector("search_vector"),
     embeddings: vector("embeddings", { dimensions: 1536 }),
   },

@@ -3,6 +3,7 @@ import { type Response } from "express";
 import { Filters } from "../../../types.js";
 import { filterParamsToString, prepareQuery } from "./handler.mjs";
 import { getFTSMatch } from "../../../db/queries/sections.js";
+import { fetchReferencedSections } from "../handler.mjs";
 
 interface SearchInfo {
   q: string;
@@ -22,12 +23,10 @@ export async function fullTextSearch(searchInfo: SearchInfo, res: Response) {
   try {
     let baseFilterQuery = filterParamsToString(filters);
 
-    console.log("Base", baseFilterQuery);
-
-    // Convert to an OR FTS query
+    // Expand and convert to an OR FTS query
     const preparedQuery = await prepareQuery(q);
-    console.log("Prepare", preparedQuery);
     const response = await getFTSMatch(preparedQuery, baseFilterQuery);
+    fetchReferencedSections(response);
     return response;
   } catch (err) {
     console.error(err);

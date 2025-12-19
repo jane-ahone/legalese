@@ -18,22 +18,23 @@ export const filterParamsToString = (filters: Filters) => {
   return baseFilterQuery;
 };
 
+// Expand query and separate words using OR
+
 export const prepareQuery = async (searchTerm: string) => {
   const searchWords = searchTerm.split(" ");
 
   const expandedWords = await Promise.all(
     searchWords.map(async (word) => {
       const result = await getSynonymns(word);
-      if (result && result.length > 0) {
+
+      if (result !== null) {
         return [word, ...result];
+      } else {
+        return [word];
       }
-      return [word];
     })
   );
 
-  console.log("Expanded words", expandedWords);
-
   const flattened = expandedWords.flat();
-
-  return flattened.join(" | ");
+  return flattened.join(" OR ");
 };
