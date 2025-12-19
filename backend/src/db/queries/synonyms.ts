@@ -1,6 +1,6 @@
-import { db } from "@db/connection/connectLocalDBDrizzle.mjs";
-import { synonymsTable } from "@db/schema";
 import { eq } from "drizzle-orm";
+import { db } from "../connection/connectLocalDBDrizzle.mjs";
+import { synonymsTable } from "../schema.js";
 
 export const getSynonymns = async (base_word: string) => {
   const results = await db

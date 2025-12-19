@@ -1,4 +1,3 @@
-import "dotenv/config";
 import express from "express";
 import cors from "cors";
 import SectionRouter from "./routes/fetch-sections/fetch-sections.mjs";

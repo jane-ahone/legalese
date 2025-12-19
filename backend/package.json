@@ -6,6 +6,10 @@
   "author": "jane-ahone",
   "type": "module",
   "main": "index.mjs",
+  "imports": {
+    "#db/*": "./dist/db/*.js",
+    "#routes/*": "./dist/routes/*.js"
+  },
   "scripts": {
     "build": "rmdir /s /q dist && tsc",
     "start": "nodemon dist/index.mjs",
@@ -32,7 +36,6 @@
     "@types/express": "^5.0.3",
     "@types/pg": "^8.16.0",
     "drizzle-kit": "^0.31.8",
-    "tsconfig-paths": "^4.2.0",
     "tsx": "^4.21.0"
   }
 }

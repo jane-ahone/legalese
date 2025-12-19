@@ -1,8 +1,8 @@
 import { type Response } from "express";
 // Update data to Sentence case
-import { Filters } from "../../../types";
-import { getFTSMatch } from "@db/queries/sections";
+import { Filters } from "../../../types.js";
 import { filterParamsToString, prepareQuery } from "./handler.mjs";
+import { getFTSMatch } from "../../../db/queries/sections.js";
 
 interface SearchInfo {
   q: string;

@@ -1,7 +1,6 @@
-import { db } from "@db/connection/connectLocalDBDrizzle.mjs";
-import { chaptersTable, sectionsTable } from "@db/schema";
-import { Book, Chapters, Parts, Sections } from "@db/types";
 import { eq, sql } from "drizzle-orm";
+import { db } from "../connection/connectLocalDBDrizzle.mjs";
+import { Book, Parts, Chapters, Sections } from "../types.js";
 
 type SearchResult = {
   book_id: Book["bookId"];

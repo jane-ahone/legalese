@@ -5,7 +5,7 @@ import {
   partsTable,
   sectionsTable,
   synonymsTable,
-} from "./schema";
+} from "./schema.js";
 
 export type Book = InferSelectModel<typeof booksTable>;
 export type NewBook = InferInsertModel<typeof booksTable>;

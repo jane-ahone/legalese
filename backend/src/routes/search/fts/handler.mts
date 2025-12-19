@@ -1,5 +1,5 @@
-import { getSynonymns } from "@db/queries/synonyms";
-import { filterColumnMapping, Filters } from "src/types";
+import { getSynonymns } from "../../../db/queries/synonyms.js";
+import { Filters, filterColumnMapping } from "../../../types.js";
 
 // Convert params to string, joined together by AND
 export const filterParamsToString = (filters: Filters) => {
