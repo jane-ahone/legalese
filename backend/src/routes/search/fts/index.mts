@@ -26,7 +26,9 @@ export async function fullTextSearch(searchInfo: SearchInfo, res: Response) {
     // Expand and convert to an OR FTS query
     const preparedQuery = await prepareQuery(q);
     const response = await getFTSMatch(preparedQuery, baseFilterQuery);
-    fetchReferencedSections(response);
+
+    const referencedSections = fetchReferencedSections(response);
+    console.log(referencedSections);
     return response;
   } catch (err) {
     console.error(err);

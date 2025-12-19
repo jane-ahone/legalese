@@ -1,8 +1,7 @@
 import express, { type Request, type Response } from "express";
 import { RequestParams } from "../../types.js";
 import { fullTextSearch } from "./fts/index.mjs";
-import { vectorSearch } from "./vs/index.mjs";
-import z from "zod";
+import z, { ZodError } from "zod";
 import {
   ACTION_TYPE_VALUES,
   ENTITY_INVOLVED_VALUES,
@@ -12,42 +11,46 @@ import {
 
 const router = express.Router();
 
-const queryValidation = z.object({
-  q: z.string(),
-});
+const Query = z.string();
 
-const filterValidation = z.object({
-  book: z.string().nullable(),
-  chapter: z.string().nullable(),
-  part: z.string().nullable(),
-  has_fine: z.boolean().nullable(),
-  minimum_fine: z.number().nullable(),
-  maximum_fine: z.number().nullable(),
-  has_imprisonment: z.boolean().nullable(),
-  min_imprisonment: z.number().positive().nullable(),
-  max_imprisonment: z.number().positive().nullable(),
-  offense: z.enum(OFFENSE_CATEGORY_VALUES).nullable(),
-  entity_involved: z.enum(ENTITY_INVOLVED_VALUES).nullable(),
-  action_type: z.enum(ACTION_TYPE_VALUES).nullable(),
-  intent: z.enum(INTENT_VALUES).nullable(),
+const Filters = z.object({
+  book: z.string().optional(),
+  chapter: z.string().optional(),
+  part: z.string().optional(),
+  has_fine: z.boolean().optional(),
+  minimum_fine: z.number().optional(),
+  maximum_fine: z.number().optional(),
+  has_imprisonment: z.boolean().optional(),
+  min_imprisonment: z.number().positive().optional(),
+  max_imprisonment: z.number().positive().optional(),
+  offense: z.enum(OFFENSE_CATEGORY_VALUES).optional(),
+  entity_involved: z.enum(ENTITY_INVOLVED_VALUES).optional(),
+  action_type: z.enum(ACTION_TYPE_VALUES).optional(),
+  intent: z.enum(INTENT_VALUES).optional(),
 });
 
 router.get(
   "/",
   async (req: Request<{}, {}, {}, RequestParams>, res: Response) => {
     const queryParams = req.query;
-
     const { q, ...filters } = queryParams;
 
-    // validation
+    try {
+      const result = Query.parse(q);
+      const result2 = Filters.parse(filters);
 
-    const result1 = await fullTextSearch({ q, filters }, res);
-    // const result2 = await vectorSearch(q);
+      const result1 = await fullTextSearch({ q, filters }, res);
+      // const result2 = await vectorSearch(q);
 
-    // Put the 2 results together and filter out the common ones
+      // Put the 2 results together and filter out the common ones
 
-    // res.status(200).json({ fts: result1, vs: result2 });
-    res.status(200).json({ fts: result1 });
+      // res.status(200).json({ fts: result1, vs: result2 });
+      res.status(200).json({ fts: result1 });
+    } catch (error) {
+      if (error instanceof z.ZodError) {
+        res.status(400).json(error.issues);
+      }
+    }
   }
 );
 

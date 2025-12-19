@@ -8,20 +8,21 @@ import {
   sectionsTable,
 } from "../schema.js";
 
-export type SearchResult = {
-  book_id: Book["bookId"];
-  part_num: Parts["partNum"];
-  title: Parts["title"];
-  chap_num: Chapters["chapNum"];
-  section_num: Sections["sectionNum"];
-  section_title: Sections["title"];
-  description: Sections["description"];
-  law_references: Sections["lawReferences"];
-  search_vector: Sections["searchVector"];
-  rank: number;
+export type SectionDetail = {
+  bookId: number;
+  partNum: number;
+  partTitle: string;
+  chapNum: number;
+  chapterTitle: string;
+  sectionNum: number;
+  sectionTitle: string | null;
+  description: string | null;
+  lawReferences: number[];
 };
 
-export const getSection = async (sectionNum: number) => {
+export const getSection = async (
+  sectionNum: number
+): Promise<SectionDetail | null> => {
   const sectionQuery = await db
     .select({
       bookId: booksTable.bookId,
@@ -40,6 +41,11 @@ export const getSection = async (sectionNum: number) => {
     .innerJoin(booksTable, eq(partsTable.bookId, booksTable.bookId))
     .where(eq(sectionsTable.sectionNum, sectionNum))
     .limit(1);
+
+  if (sectionQuery.length) {
+    return sectionQuery[0];
+  }
+  return null;
 };
 
 export const getSectionsByChapter = (
@@ -125,21 +131,33 @@ export const getSectionHeadingByChapter = (
     .orderBy(chaptersTable.chapNum, chaptersTable.subChapter);
 };
 
+export type SearchResult = {
+  bookId: Book["bookId"];
+  partNum: Parts["partNum"];
+  title: Parts["title"];
+  chapNum: Chapters["chapNum"];
+  sectionNum: Sections["sectionNum"];
+  sectionTitle: Sections["title"];
+  description: Sections["description"];
+  lawReferences: Sections["lawReferences"];
+  searchVector: Sections["searchVector"];
+  rank: number;
+};
 export const getFTSMatch = async (
   searchTerm: string,
   baseFilterQuery: string
 ) => {
   const response = await db.execute<SearchResult>(sql`
     SELECT 
-	  p.book_id, 
-      p.part_num,  
-      p.title, 
-      c.chap_num,
-      s.section_num,
-      s.title AS section_title,
+	  p.book_id as "bookId", 
+      p.part_num as "partNum",  
+      p.title as "partTitle", 
+      c.chap_num as "chapNum",
+      s.section_num as "sectionNum",
+      s.title as "sectionTitle",
       s.description,
-      s.law_references,
-      s.search_vector,
+      s.law_references as "lawReferences",
+      s.search_vector as "searchVector",
       ts_rank(s.search_vector, query,8) AS rank
     FROM tbl_p_sections s
     INNER JOIN tbl_p_chapters c
