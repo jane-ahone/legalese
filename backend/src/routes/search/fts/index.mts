@@ -2,8 +2,9 @@ import { type Response } from "express";
 // Update data to Sentence case
 import { Filters } from "../../../types.js";
 import { filterParamsToString, prepareQuery } from "./handler.mjs";
-import { getFTSMatch } from "../../../db/queries/sections.js";
+import { getFTSMatch, SearchResult } from "../../../db/queries/sections.js";
 import { fetchReferencedSections } from "../handler.mjs";
+import { setErrorMap } from "zod";
 
 interface SearchInfo {
   q: string;
@@ -17,7 +18,10 @@ Concept:
 Use OR to find everything, but rank results with ALL terms much higher.
 */
 
-export async function fullTextSearch(searchInfo: SearchInfo, res: Response) {
+export async function fullTextSearch(
+  searchInfo: SearchInfo,
+  res: Response
+): Promise<SearchResult[]> {
   const { q, filters } = searchInfo;
 
   try {
@@ -33,5 +37,6 @@ export async function fullTextSearch(searchInfo: SearchInfo, res: Response) {
   } catch (err) {
     console.error(err);
     res.status(500).json({ error: "Database errors" });
+    throw setErrorMap;
   }
 }

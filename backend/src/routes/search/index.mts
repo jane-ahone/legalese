@@ -1,18 +1,19 @@
 import express, { type Request, type Response } from "express";
 import { RequestParams } from "../../types.js";
 import { fullTextSearch } from "./fts/index.mjs";
-import z, { ZodError } from "zod";
+import z from "zod";
 import {
   ACTION_TYPE_VALUES,
   ENTITY_INVOLVED_VALUES,
   INTENT_VALUES,
   OFFENSE_CATEGORY_VALUES,
 } from "../../constants.js";
+import { reciprocalRankFusion } from "./handler.mjs";
+import { vectorSearch } from "./vs/index.mjs";
 
 const router = express.Router();
 
 const Query = z.string();
-
 const Filters = z.object({
   book: z.string().optional(),
   chapter: z.string().optional(),
@@ -36,16 +37,16 @@ router.get(
     const { q, ...filters } = queryParams;
 
     try {
-      const result = Query.parse(q);
-      const result2 = Filters.parse(filters);
+      Query.parse(q);
+      Filters.parse(filters);
 
       const result1 = await fullTextSearch({ q, filters }, res);
-      // const result2 = await vectorSearch(q);
+      const result2 = await vectorSearch(q);
 
       // Put the 2 results together and filter out the common ones
+      const combinedResult = reciprocalRankFusion(result1, result2);
 
-      // res.status(200).json({ fts: result1, vs: result2 });
-      res.status(200).json({ fts: result1 });
+      res.status(200).json({ fts: result1, vs: result2, cb: combinedResult });
     } catch (error) {
       if (error instanceof z.ZodError) {
         res.status(400).json(error.issues);

@@ -1,5 +1,6 @@
 import {
   getSection,
+  SearchResultOptions,
   SectionDetail,
   type SearchResult,
 } from "../../db/queries/sections.js";
@@ -31,27 +32,24 @@ export function fetchReferencedSections(sections: SearchResult[]) {
 }
 
 // Reciprocal Rank Fusion
+// Ranks starts at 1
 
-type SearchResultRRF = SearchResult & {
-  rrf: number;
-};
-
-function getRRFValue(rank: number) {
-  const k = 60;
-  return 1 / (k + rank);
-}
-
-export function CalculateReciprocalRankFusion(
-  section: SearchResultRRF,
+export function calculateReciprocalRankFusion(
+  section: SearchResultOptions,
   rank: number
 ) {
-  const reciprocalRank = getRRFValue(rank);
-  section["rrf"] = reciprocalRank;
+  const k = 60;
+  const reciprocalRank = 1 / (k + rank);
+
+  return {
+    ...section,
+    rrf: reciprocalRank,
+  };
 }
 
 export function combineRetrievers(
-  fts: SearchResultRRF[],
-  vs: SearchResultRRF[]
+  fts: SearchResultOptions[],
+  vs: SearchResultOptions[]
 ) {
   const sectionMap = new Map(
     fts.map((section) => [section.sectionNum, section])
@@ -63,11 +61,27 @@ export function combineRetrievers(
       if (matchedSection) {
         sectionMap.set(section.sectionNum, {
           ...matchedSection,
-          rank: matchedSection.rank + section.rank,
+          rrf: matchedSection.rrf + section.rrf,
         });
       }
     } else {
       sectionMap.set(section.sectionNum, section);
     }
   });
+  return sectionMap;
+}
+
+export function reciprocalRankFusion(
+  fts: SearchResultOptions[],
+  vs: SearchResultOptions[]
+) {
+  const ftsRRF = fts.map((section, index) =>
+    calculateReciprocalRankFusion(section, index + 1)
+  );
+
+  const vsRRF = vs.map((section, index) =>
+    calculateReciprocalRankFusion(section, index + 1)
+  );
+
+  return combineRetrievers(ftsRRF, vsRRF);
 }

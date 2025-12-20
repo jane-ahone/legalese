@@ -142,7 +142,15 @@ export type SearchResult = {
   lawReferences: Sections["lawReferences"];
   searchVector: Sections["searchVector"];
   rank: number;
+  rrf: number;
 };
+
+type SearchResultRRF = SearchResult & {
+  rrf: number;
+};
+
+export type SearchResultOptions = SearchResult | SearchResultRRF;
+
 export const getFTSMatch = async (
   searchTerm: string,
   baseFilterQuery: string
