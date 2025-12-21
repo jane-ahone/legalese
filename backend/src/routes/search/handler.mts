@@ -1,41 +1,67 @@
 import {
   getSection,
-  SearchResultOptions,
-  SectionDetail,
-  type SearchResult,
+  SearchResultWithRank,
+  SearchResultWithRRF,
 } from "../../db/queries/sections.js";
 
-// What if the section I fetch references another section?
-
-export function fetchReferencedSections(sections: SearchResult[]) {
-  // Check if referenced section already exists in search results If not, fetch section
-  let newSections: SectionDetail[] = [];
+export async function fetchReferencedSections(
+  sections: SearchResultWithRank[]
+) {
+  let newSections: SearchResultWithRank[] = [];
 
   const existingSections = new Set(
     sections.map((section) => section.sectionNum)
   );
 
-  sections.forEach((section) => {
-    if (section.lawReferences.length) {
-      section.lawReferences.map(async (references) => {
-        if (!existingSections.has(references)) {
-          const response = await getSection(section.sectionNum);
-          if (response !== null) {
-            newSections.push(response);
-          }
-        }
-      });
+  // Recursive function to fetch section and its references
+  async function fetchWithReferences(
+    sectionNum: number,
+    rank: number
+  ): Promise<void> {
+    // Skip if already processed
+    if (existingSections.has(sectionNum)) {
+      return;
     }
-  });
+
+    // Fetch the section
+    const response = await getSection(sectionNum);
+    if (response === null) {
+      return;
+    }
+
+    const responseWithRank: SearchResultWithRank = {
+      ...response,
+      rank: rank,
+    };
+
+    // Mark as processed and add to results
+    existingSections.add(sectionNum);
+    newSections.push(responseWithRank);
+
+    // Recursively fetch its references
+    if (response.lawReferences.length > 0) {
+      for (const reference of response.lawReferences) {
+        await fetchWithReferences(reference, rank);
+      }
+    }
+  }
+
+  // Process all sections
+  for (const section of sections) {
+    if (section.lawReferences.length > 0) {
+      for (const reference of section.lawReferences) {
+        await fetchWithReferences(reference, section.rank);
+      }
+    }
+  }
 
   return newSections;
 }
 
 // Reciprocal Rank Fusion
-// Ranks starts at 1
 
 export function calculateReciprocalRankFusion(
-  section: SearchResultOptions,
+  section: SearchResultWithRank,
   rank: number
 ) {
   const k = 60;
@@ -48,8 +74,8 @@ export function calculateReciprocalRankFusion(
 }
 
 export function combineRetrievers(
-  fts: SearchResultOptions[],
-  vs: SearchResultOptions[]
+  fts: SearchResultWithRRF[],
+  vs: SearchResultWithRRF[]
 ) {
   const sectionMap = new Map(
     fts.map((section) => [section.sectionNum, section])
@@ -72,8 +98,8 @@ export function combineRetrievers(
 }
 
 export function reciprocalRankFusion(
-  fts: SearchResultOptions[],
-  vs: SearchResultOptions[]
+  fts: SearchResultWithRank[],
+  vs: SearchResultWithRank[]
 ) {
   const ftsRRF = fts.map((section, index) =>
     calculateReciprocalRankFusion(section, index + 1)
@@ -83,5 +109,9 @@ export function reciprocalRankFusion(
     calculateReciprocalRankFusion(section, index + 1)
   );
 
-  return combineRetrievers(ftsRRF, vsRRF);
+  let combinedResult = Array.from(combineRetrievers(ftsRRF, vsRRF).values());
+
+  combinedResult.sort((a, b) => b.rrf - a.rrf);
+
+  return combinedResult;
 }

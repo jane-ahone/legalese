@@ -13,11 +13,18 @@ export async function vectorSearch(q: string) {
   const query_embeddings = JSON.stringify(embedding.data[0].embedding);
 
   const db_query = `
-  SELECT section_id, chap_id, section_num, title, description, 
-         1 - (embeddings <=> $1::vector) as similarity 
+  SELECT 
+    section_id as "sectionId", 
+    chap_id as "chapId", 
+    section_num as "sectionNum", 
+    title as "sectionTitle", 
+    description, 
+    law_references as "lawReferences",
+    1 - (embeddings <=> $1::vector) as similarity 
   FROM tbl_p_sections 
-  WHERE embeddings IS NOT NULL 
-    AND (1 - (embeddings <=> $1::vector)) > 0.3
+  WHERE 
+    embeddings IS NOT NULL AND 
+    (1 - (embeddings <=> $1::vector)) > 0.3
   ORDER BY embeddings <=> $1::vector
   LIMIT 30;
 `;

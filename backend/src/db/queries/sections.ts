@@ -8,21 +8,33 @@ import {
   sectionsTable,
 } from "../schema.js";
 
-export type SectionDetail = {
-  bookId: number;
-  partNum: number;
-  partTitle: string;
-  chapNum: number;
-  chapterTitle: string;
-  sectionNum: number;
-  sectionTitle: string | null;
-  description: string | null;
-  lawReferences: number[];
+// Types
+
+export type SearchResult = {
+  bookId: Book["bookId"];
+  partNum: Parts["partNum"];
+  partTitle: Parts["title"];
+  chapNum: Chapters["chapNum"];
+  chapterTitle: Chapters["title"];
+  sectionNum: Sections["sectionNum"];
+  sectionTitle: Sections["title"];
+  description: Sections["description"];
+  lawReferences: Sections["lawReferences"];
 };
+
+export type SearchResultWithRank = SearchResult & {
+  rank: number;
+};
+
+export type SearchResultWithRRF = SearchResult & {
+  rrf: number;
+};
+
+// Fetch sections
 
 export const getSection = async (
   sectionNum: number
-): Promise<SectionDetail | null> => {
+): Promise<SearchResult | null> => {
   const sectionQuery = await db
     .select({
       bookId: booksTable.bookId,
@@ -131,31 +143,13 @@ export const getSectionHeadingByChapter = (
     .orderBy(chaptersTable.chapNum, chaptersTable.subChapter);
 };
 
-export type SearchResult = {
-  bookId: Book["bookId"];
-  partNum: Parts["partNum"];
-  title: Parts["title"];
-  chapNum: Chapters["chapNum"];
-  sectionNum: Sections["sectionNum"];
-  sectionTitle: Sections["title"];
-  description: Sections["description"];
-  lawReferences: Sections["lawReferences"];
-  searchVector: Sections["searchVector"];
-  rank: number;
-  rrf: number;
-};
-
-type SearchResultRRF = SearchResult & {
-  rrf: number;
-};
-
-export type SearchResultOptions = SearchResult | SearchResultRRF;
+// FTS
 
 export const getFTSMatch = async (
   searchTerm: string,
   baseFilterQuery: string
 ) => {
-  const response = await db.execute<SearchResult>(sql`
+  const response = await db.execute<SearchResultWithRank>(sql`
     SELECT 
 	  p.book_id as "bookId", 
       p.part_num as "partNum",  
@@ -164,9 +158,8 @@ export const getFTSMatch = async (
       s.section_num as "sectionNum",
       s.title as "sectionTitle",
       s.description,
-      s.law_references as "lawReferences",
-      s.search_vector as "searchVector",
-      ts_rank(s.search_vector, query,8) AS rank
+      s.law_references as "lawReferences", 
+      ts_rank(s.search_vector, query,1) AS rank
     FROM tbl_p_sections s
     INNER JOIN tbl_p_chapters c
         ON s.chap_id = c.chap_id
