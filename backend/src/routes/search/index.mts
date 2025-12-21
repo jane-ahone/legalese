@@ -47,6 +47,7 @@ router.get(
       const combinedResult = reciprocalRankFusion(ftsResults, vsResults);
 
       res.status(200).json({ fts: ftsResults });
+      // res.status(200).json({ fts: ftsResults, vs:vsResults, cb:combinedResult });
     } catch (error) {
       if (error instanceof z.ZodError) {
         res.status(400).json(error.issues);

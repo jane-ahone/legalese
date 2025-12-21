@@ -3,6 +3,7 @@ import {
   SearchResultWithRank,
   SearchResultWithRRF,
 } from "../../db/queries/sections.js";
+import { EXCLUDED_WORDS, getSynonymns } from "../../db/queries/synonyms.js";
 
 export async function fetchReferencedSections(
   sections: SearchResultWithRank[]
@@ -18,12 +19,10 @@ export async function fetchReferencedSections(
     sectionNum: number,
     rank: number
   ): Promise<void> {
-    // Skip if already processed
     if (existingSections.has(sectionNum)) {
       return;
     }
 
-    // Fetch the section
     const response = await getSection(sectionNum);
     if (response === null) {
       return;
@@ -114,4 +113,57 @@ export function reciprocalRankFusion(
   combinedResult.sort((a, b) => b.rrf - a.rrf);
 
   return combinedResult;
+}
+
+// Title boosting
+
+function escapeRegex(str: string): string {
+  return str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+export async function titleBoosting(
+  query: string,
+  fts: SearchResultWithRank[]
+): Promise<SearchResultWithRank[]> {
+  const queryWords = query
+    .trim()
+    .toLowerCase()
+    .split(/\s+/)
+    .filter((word) => word.length >= 2 && !EXCLUDED_WORDS.has(word));
+
+  // Expand with synonyms (await all at once)
+  const synonymPromises = queryWords.map((word) => getSynonymns(word));
+  const synonymResults = await Promise.all(synonymPromises);
+
+  const expandedTerms = new Set<string>(queryWords);
+  for (const synonyms of synonymResults) {
+    if (synonyms) {
+      synonyms.forEach((syn) => expandedTerms.add(syn));
+    }
+  }
+
+  // Create regexes once
+  const termRegexes = Array.from(expandedTerms).map(
+    (term) => new RegExp(`\\b${escapeRegex(term)}\\b`, "i")
+  );
+
+  // Apply boost
+  for (const section of fts) {
+    const titleLower = section.sectionTitle?.toLowerCase();
+    if (!titleLower) continue;
+
+    let matchCount = 0;
+    for (const regex of termRegexes) {
+      if (regex.test(titleLower)) {
+        matchCount++;
+      }
+    }
+
+    if (matchCount > 0) {
+      section.rank = section.rank * (1 + matchCount * 0.5);
+      // 1 match: 1.5x, 2 matches: 2x, 3 matches: 2.5x, etc.
+    }
+  }
+
+  return fts;
 }

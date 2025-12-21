@@ -7,7 +7,6 @@ import {
   SearchResultWithRank,
 } from "../../../db/queries/sections.js";
 import { fetchReferencedSections } from "../handler.mjs";
-import { setErrorMap } from "zod";
 
 interface SearchInfo {
   q: string;
