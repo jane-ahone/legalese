@@ -14,14 +14,23 @@
   top: 0;
   left: 0;
   z-index: 2;
-  /* text styling */
+  background-position: 0 0, 50%;
+  background-image: linear-gradient(
+    0deg,
+    rgba(28, 22, 22, 0.95) 18%,
+    rgba(28, 22, 22, 0.6) 30%,
+    rgba(28, 22, 22, 0) 55%
+  );
+  background-blend-mode: overlay;
   color: white;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
   padding: 2rem;
   text-align: center;
+  /* display: flex; */
+  display: grid;
+  align-items: center;
+  column-gap: 3rem;
+  grid-template-rows: repeat(10, 1fr);
+  grid-template-columns: 1fr 1fr;
 }
 
 .heroImg {
@@ -37,35 +46,46 @@
   font-size: 5rem;
   margin-bottom: 2rem;
   line-height: 1.1;
+  grid-column: 1 / 2;
+  grid-row: 3 / 9;
 }
 
 .heroSubtitle {
-  font-size: 4rem;
-  font-weight: 600;
+  font-size: 4.75rem;
+  /* font-weight: 600; */
+  text-align: left;
   margin-bottom: 3rem;
-  line-height: 1.4;
-  max-width: 800px;
+  line-height: 1.5;
+  margin: 2rem;
+  /* max-width: 500px; */
+  grid-column: 1/2;
+  grid-row: 4/9;
 }
 
 .heroDescription {
+  text-align: left;
   font-size: 1.25rem;
   font-weight: 400;
   line-height: 2;
   max-width: 600px;
   margin-bottom: 0.15rem;
+  grid-column: 2;
+  grid-row: 7;
 }
 
 .heroDisclaimer {
   font-size: 0.875rem;
   font-style: italic;
   line-height: 1.6;
-  max-width: 500px;
+  /* max-width: 500px; */
   opacity: 0.9;
+  grid-column: 1/3;
+  grid-row: 10;
 }
 
-.heroButton {
+.cta {
   margin-top: 3rem;
-  border-radius: 1.875rem;
+  border-radius: 0.5rem;
   background: #fff;
   cursor: pointer;
   padding: 0.875rem 2.875rem;
@@ -77,15 +97,18 @@
   font-weight: 500;
   display: inline-block;
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  width: 50%;
+  grid-column: 2;
+  grid-row: 8;
 }
 
-.heroButton:hover {
+.cta:hover {
   background: rgba(255, 255, 255, 0.9);
   transform: translateY(-2px);
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
 }
 
-.heroButton:active {
+.cta:active {
   transform: translateY(0);
 }
 
@@ -120,7 +143,7 @@
     font-size: 1.125rem;
   }
 
-  .heroButton {
+  .cta {
     font-size: 1.125rem;
     padding: 0.75rem 2.5rem;
   }
@@ -133,7 +156,7 @@
     justify-content: center;
   }
 
-  .heroButton {
+  .cta {
     margin-top: 2rem;
     font-size: 1rem;
     padding: 0.75rem 2rem;
@@ -146,7 +169,7 @@
   .heroDescriptionCntr {
     margin: 1rem;
   }
-  .heroButton {
+  .cta {
     margin-top: 1.5rem;
     font-size: 0.95rem;
     padding: 0.7rem 1.75rem;
@@ -185,7 +208,7 @@
     padding: 0 0.25rem;
   }
 
-  .heroButton {
+  .cta {
     font-size: 0.9rem;
     padding: 0.65rem 1.5rem;
     margin-top: 10vh;
@@ -203,7 +226,7 @@
     margin-bottom: 1rem;
   }
 
-  .heroButton {
+  .cta {
     margin-top: 7vh;
   }
 }
