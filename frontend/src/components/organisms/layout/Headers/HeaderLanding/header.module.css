@@ -149,31 +149,49 @@
 }
 
 /* Desktop (1025px+) */
-@media (min-width: 1025px) {
+@media (min-width: 1000px) {
   .header {
     gap: 3rem;
     padding: 1.5rem 2rem;
   }
 
   .logo {
-    font-size: 1rem;
+    font-size: 1.5rem;
+  }
+
+  .navButtons {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .linkName {
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: color 0.2s ease;
+  }
+  .linkName:hover {
+    color: #edece7;
+  }
+
+  .linkItems {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
   }
 
   .searchCntr {
     padding-bottom: 0.25rem;
-    width: 500px;
+    width: 250px;
     margin-bottom: 0.25rem;
     border: 1px solid rgb(223, 221, 221);
-  }
-
-  .searchCntr svg {
-    margin-right: 0.5rem;
+    position: relative;
   }
 
   .searchCntr p {
-    font-size: 0.875rem;
-    color: #b3afaf;
-    font-weight: 400;
+    font-size: 0.65rem;
+    color: #fdfdfd;
     letter-spacing: 0.01em;
     cursor: pointer;
     transition: color 0.2s ease;
@@ -181,17 +199,13 @@
     font-style: italic;
   }
 
-  .searchCntr p::before {
-    font-weight: 500;
-    margin-right: 0.25rem;
-    opacity: 0.7;
-  }
-
   .searchCntr:hover p {
-    color: #edece7;
+    color: #bdbaba;
   }
 
   .searchCntr svg {
+    position: absolute;
+    left: 1rem;
     color: #b5b3b3;
     flex-shrink: 0;
     margin: 0;
@@ -199,7 +213,7 @@
   }
 
   .searchCntr:hover svg {
-    color: #edece7;
+    stroke: #bdbaba;
   }
 
   .navList {
@@ -208,5 +222,11 @@
 
   .navItem {
     font-size: 1.15rem;
+  }
+}
+
+@media (min-width: 1440px) {
+  .searchCntr {
+    width: 500px;
   }
 }

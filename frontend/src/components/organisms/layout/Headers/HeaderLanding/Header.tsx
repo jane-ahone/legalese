@@ -4,7 +4,11 @@ import clsx from "clsx";
 import { useState, useEffect } from "react";
 import styles from "./header.module.css";
 import SearchModal from "@/components/modals/searchModal";
-import { BotMessageSquareIcon, MenuIcon, Search } from "lucide-react";
+import {
+  BotMessageSquareIcon,
+  ChevronDown,
+  Search,
+} from "lucide-react";
 import { Menu } from "@/icons";
 
 export default function Header() {
@@ -58,7 +62,7 @@ export default function Header() {
             <Search width={14} onClick={toggleSearchBar} color="white" />
           </ul>
 
-          <ul className={clsx("!hidden sm:!inline-block", styles.askAICntr)}>
+          <ul className={clsx("!hidden sm:!flex", styles.askAICntr)}>
             <span>Ask AI</span>
             <BotMessageSquareIcon width={14} />
           </ul>
@@ -70,54 +74,46 @@ export default function Header() {
       </div>
 
       {/* Desktop */}
-      <div className="hidden lg:flex mx-8 justify-between w-full items-center">
-        <div className="flex items-center">
+      <div className="hidden lg:flex justify-between w-full items-center">
+        <nav className="flex items-center gap-16">
           <h1 className={styles.logo}>
-            <Link href="/">L</Link>
+            <Link href="/">Legalese</Link>
           </h1>
 
-          <nav className="flex gap-24">
-            <p>Penal Code</p>
-            <p>Search</p>
-            <p>Ask AI</p>
-          </nav>
-        </div>
+          <ul className="flex items-center gap-10 text-sm">
+            <li className={styles.linkItems}>
+              <span className={styles.linkName}>Penal Code</span>
+              <ChevronDown width={18} />
+            </li>
 
-        <div>
-          <nav
-            className={clsx("lg:hidden", styles.navSecondary)}
-            aria-label="Secondary menu"
-          >
-            <ul className={styles.searchCntr}>
-              <Search width={16} />
-            </ul>
+            <li>
+              <span className={styles.linkName}>Constitution</span>
+              <ChevronDown width={18} />
+            </li>
 
-            {isSearchBarOpen && (
-              <SearchModal setIsSearchBarOpen={setIsSearchBarOpen} />
-            )}
-          </nav>
-          <nav
-            className={clsx("hidden lg:block", styles.navSecondary)}
-            aria-label="Secondary menu"
-          >
-            <ul className={styles.searchCntr}>
-              <Search width={16} onClick={toggleSearchBar} />
-              <p
-                className="text-xs cursor-pointer font-semibold hover:text-neutral-200"
-                onClick={toggleSearchBar}
-              >
-                Search or jump to...
-              </p>
-            </ul>
+            <li>
+              <span className={styles.linkName}>Labour Code</span>
+              <ChevronDown width={18} />
+            </li>
+          </ul>
+        </nav>
 
-            {isSearchBarOpen && (
-              <SearchModal setIsSearchBarOpen={setIsSearchBarOpen} />
-            )}
-          </nav>
+        <div className={clsx(styles.navButtons)}>
+          <button className={styles.searchCntr}>
+            <Search width={14} onClick={toggleSearchBar} color="white" />
+            <p>Search or jump to...</p>
+          </button>
+
+          <button className={clsx("!hidden sm:!flex", styles.askAICntr)}>
+            <span>Ask AI</span>
+            <BotMessageSquareIcon width={14} />
+          </button>
+
+          {isSearchBarOpen && (
+            <SearchModal setIsSearchBarOpen={setIsSearchBarOpen} />
+          )}
         </div>
       </div>
-
-      {/* Desktop */}
     </header>
   );
 }
