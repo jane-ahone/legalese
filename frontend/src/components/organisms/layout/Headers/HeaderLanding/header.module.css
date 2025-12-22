@@ -189,20 +189,6 @@
     position: relative;
   }
 
-  .searchCntr p {
-    font-size: 0.65rem;
-    color: #fdfdfd;
-    letter-spacing: 0.01em;
-    cursor: pointer;
-    transition: color 0.2s ease;
-    user-select: none;
-    font-style: italic;
-  }
-
-  .searchCntr:hover p {
-    color: #bdbaba;
-  }
-
   .searchCntr svg {
     position: absolute;
     left: 1rem;
@@ -214,6 +200,22 @@
 
   .searchCntr:hover svg {
     stroke: #bdbaba;
+  }
+
+  .searchCntr p {
+    position: absolute;
+    left: 2.5rem;
+    font-size: 0.65rem;
+    color: #fdfdfd;
+    letter-spacing: 0.01em;
+    cursor: pointer;
+    transition: color 0.2s ease;
+    user-select: none;
+    font-style: italic;
+  }
+
+  .searchCntr:hover p {
+    color: #bdbaba;
   }
 
   .navList {
