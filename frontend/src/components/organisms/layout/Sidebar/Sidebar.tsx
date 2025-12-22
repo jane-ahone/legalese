@@ -4,7 +4,7 @@ import { ChevronRight, X } from "@/icons";
 import styles from "./sidebarmain.module.css";
 import data from "@/data/data.json";
 import { Dispatch, JSX, SetStateAction, useEffect, useState } from "react";
-import { toSentenceCase } from "@/helper/toSentenceCase";
+import { toSentenceCase } from "@/utils/toSentenceCase";
 import clsx from "clsx";
 import Link from "next/link";
 import { usePathname } from "next/navigation";

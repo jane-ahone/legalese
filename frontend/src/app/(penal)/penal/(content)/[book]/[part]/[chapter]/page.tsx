@@ -8,7 +8,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Chapter, ChaptersResponse, TocChapter } from "@/types/types";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { determineNavigationUrls, isUrlValid } from "@/helper/determineNextUrl";
+import { determineNavigationUrls, isUrlValid } from "@/utils/determineNextUrl";
 import Link from "next/link";
 import React from "react";
 

@@ -32,7 +32,6 @@ export default function Home() {
 
         <section className={styles.hero}>
           <div className={styles.heroBlur}>
-            <h1 className={styles.heroTitle}>Legalese</h1>
             <h2 className={styles.heroSubtitle}>
               Find Any Law in the Cameroonian Penal Code
             </h2>
@@ -81,7 +80,6 @@ export default function Home() {
           </div>
         </section>
       </main>
-   
     </>
   );
 }

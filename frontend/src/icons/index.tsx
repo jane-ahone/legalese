@@ -79,9 +79,10 @@ const ExternalLink = ({ className }: IconProps) => {
     </svg>
   );
 };
-const Menu = ({ width = 32, height = 32 }: IconProps) => {
+const Menu = ({ width = 32, height = 32, className }: IconProps) => {
   return (
     <svg
+      className={className}
       xmlns="http://www.w3.org/2000/svg"
       width={width}
       height={height}

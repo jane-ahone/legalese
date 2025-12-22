@@ -1,16 +1,16 @@
-/* Header.module.css */
 .header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 3rem;
-  padding: 1.25rem 2rem;
+  gap: 1rem;
+  padding: 0.875rem 1rem;
   border-bottom: 1px solid #95959527;
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
   background-color: transparent;
+  backdrop-filter: blur(3.5px);
   color: white;
   transition: all 0.3s ease;
   z-index: 1000;
@@ -22,74 +22,74 @@
 }
 
 .logo {
-  font-size: 2.25rem;
-  font-style: normal;
+  font-size: 1.25rem;
   font-weight: 800;
   z-index: 1001;
 }
 
-/* Search bar */
+.menuButton {
+  vertical-align: middle;
+  cursor: pointer;
+  transition: all 0.3s ease-in;
+}
+.menuButton:hover {
+  transform: scale(1.15);
+}
 
-.searchCntr {
+/* Search bar - Mobile */
+.searchCntr,
+.askAICntr {
+  width: 30px;
+  height: 28px;
+  background-color: #484a4d;
+  border: 0.8px solid #cac7c72f;
+  border-radius: 6px;
   display: flex;
   align-items: center;
-  padding-bottom: 0.25rem;
-  width: 500px;
-  margin-bottom: 0.25rem;
-  border-bottom: 1px solid rgb(223, 221, 221);
+  justify-content: center;
+  padding: 0.25rem;
   cursor: pointer;
+  transition: all 0.2s ease-in;
 }
 
-.searchCntr p {
-  font-size: 0.875rem;
-  color: #b3afaf;
-  font-weight: 400;
-  letter-spacing: 0.01em;
-  cursor: pointer;
-  transition: color 0.2s ease;
-  user-select: none;
-  font-style: italic;
+.searchCntr:hover,
+.askAICntr:hover {
+  background-color: #5a5d61;
+  border-color: #cac7c74d;
 }
 
-.searchCntr p::before {
-  content: "Try: ";
-  font-weight: 500;
-  margin-right: 0.25rem;
-  opacity: 0.7;
+.searchCntr:active,
+.askAICntr:active {
+  transform: scale(0.98);
 }
 
-.searchCntr:hover p {
-  color: #edece7;
+.askAICntr {
+  padding: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: fit-content;
+}
+.askAICntr span {
+  font-size: 12px;
 }
 
-.searchCntr svg {
-  color: #b5b3b3;
-  flex-shrink: 0;
-  margin-right: 0.5rem;
-  transition: color 0.2s ease;
-}
-
-.searchCntr:hover svg {
-  color: #edece7;
-}
-
-/* Navigation */
+/* Navigation - Mobile */
 .nav {
-  display: flex;
-  align-items: center;
   display: none;
+  align-items: center;
 }
 
 .navList {
   display: flex;
-  gap: 4.5rem;
+  gap: 1.5rem;
   list-style: none;
   margin: 0;
   padding: 0;
 }
 
 .navItem {
-  font-size: 1.15rem;
+  font-size: 1rem;
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -108,42 +108,105 @@
   gap: 0.25rem;
 }
 
-/* Mobile Responsive Styles */
-
-/* Desktop to Tablet styles */
-@media (max-width: 1024px) {
-  .searchCntr {
-    border: none;
-    width: min-content;
-    padding: 0;
-  }
-  .searchCntr svg {
-    margin: 0;
-  }
+/* Tablet (481px+) */
+@media (min-width: 481px) {
   .header {
-    padding: 1rem 1.5rem;
+    gap: 2rem;
   }
-}
 
-@media (max-width: 1024px) and (min-width: 769px) {
-  .logo {
-    font-size: 2rem;
-  }
-}
-
-/* Tablet and below  */
-@media (max-width: 768px) {
   .logo {
     font-size: 1.75rem;
   }
+
+  .searchCntr,
+  .askAICntr {
+    width: 35px;
+    height: 35px;
+  }
+  .askAICntr {
+    width: fit-content;
+  }
 }
 
-@media (max-width: 480px) {
+/* Tablet Landscape (769px+) */
+@media (min-width: 769px) {
   .header {
-    padding: 0.875rem 1rem;
+    padding: 1rem 1.5rem;
+    gap: 2.5rem;
   }
 
   .logo {
-    font-size: 1.5rem;
+    font-size: 2rem;
+  }
+
+  .navList {
+    gap: 2.5rem;
+  }
+
+  .navItem {
+    font-size: 1.1rem;
+  }
+}
+
+/* Desktop (1025px+) */
+@media (min-width: 1025px) {
+  .header {
+    gap: 3rem;
+    padding: 1.5rem 2rem;
+  }
+
+  .logo {
+    font-size: 1rem;
+  }
+
+  .searchCntr {
+    padding-bottom: 0.25rem;
+    width: 500px;
+    margin-bottom: 0.25rem;
+    border: 1px solid rgb(223, 221, 221);
+  }
+
+  .searchCntr svg {
+    margin-right: 0.5rem;
+  }
+
+  .searchCntr p {
+    font-size: 0.875rem;
+    color: #b3afaf;
+    font-weight: 400;
+    letter-spacing: 0.01em;
+    cursor: pointer;
+    transition: color 0.2s ease;
+    user-select: none;
+    font-style: italic;
+  }
+
+  .searchCntr p::before {
+    font-weight: 500;
+    margin-right: 0.25rem;
+    opacity: 0.7;
+  }
+
+  .searchCntr:hover p {
+    color: #edece7;
+  }
+
+  .searchCntr svg {
+    color: #b5b3b3;
+    flex-shrink: 0;
+    margin: 0;
+    transition: color 0.2s ease;
+  }
+
+  .searchCntr:hover svg {
+    color: #edece7;
+  }
+
+  .navList {
+    gap: 4.5rem;
+  }
+
+  .navItem {
+    font-size: 1.15rem;
   }
 }

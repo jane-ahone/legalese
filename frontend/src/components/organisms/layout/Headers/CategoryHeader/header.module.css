@@ -1,56 +1,31 @@
+/* Mobile */
+
 .header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 2rem;
+  padding: 1rem;
   color: white;
-  border-radius: 0.75rem;
+  border-radius: 0.5rem;
   background: #1c1616;
-}
-
-.navSecondary {
-  display: flex;
-  align-items: center;
-  gap: 1.5rem;
+  gap: 0.75rem;
+  flex-wrap: nowrap;
 }
 
 /* Search bar */
 .searchCntr {
   display: flex;
   align-items: center;
-  padding-bottom: 0.25rem;
-  width: 150px;
-  margin-bottom: 0.25rem;
-  border-bottom: 1px solid rgb(223, 221, 221);
+  border: none;
+  width: min-content;
+  padding: 0;
   cursor: pointer;
-}
-
-.searchCntr p {
-  font-size: 0.875rem;
-  color: #b3afaf;
-  font-weight: 400;
-  letter-spacing: 0.01em;
-  cursor: pointer;
-  transition: color 0.2s ease;
-  user-select: none;
-  font-style: italic;
-}
-
-.searchCntr p::before {
-  content: "Try: ";
-  font-weight: 500;
-  margin-right: 0.25rem;
-  opacity: 0.7;
-}
-
-.searchCntr:hover p {
-  color: #edece7;
 }
 
 .searchCntr svg {
   color: #b5b3b3;
   flex-shrink: 0;
-  margin-right: 0.5rem;
+  margin: 0;
   transition: color 0.2s ease;
 }
 
@@ -75,13 +50,12 @@
   background-color: rgba(255, 255, 255, 0.1);
 }
 
-.menuLabel {
-  font-size: 1rem;
-}
-
 .title {
-  font-size: 2rem;
+  font-size: 1.25rem;
   font-weight: bold;
+  order: 1;
+  flex: 1;
+  text-align: center;
 }
 
 .title a {
@@ -92,10 +66,19 @@
   opacity: 0.9;
 }
 
+.navPrimary {
+  order: 0;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
 .navList {
   list-style: none;
-  display: flex;
-  gap: 1.5rem;
+  display: none;
+  justify-content: center;
+  width: 100%;
+  gap: 0.75rem;
   margin: 0;
   padding: 0;
 }
@@ -110,7 +93,8 @@
 
 .navItem a {
   color: white;
-  padding: 0.5rem;
+  font-size: 0.85rem;
+  padding: 0.25rem;
   border-radius: 0.25rem;
   transition: background-color 0.2s ease;
 }
@@ -119,38 +103,15 @@
   background-color: rgba(255, 255, 255, 0.1);
 }
 
-/* Responsive styles */
-
-/* Desktop and below */
-@media (max-width: 1024px) {
+/* Tablet and above (480px+) */
+@media (min-width: 480px) {
   .header {
-    border-radius: 0.5rem;
-    row-gap: 0.5rem;
     padding: 1.25rem;
-  }
-
-  .searchCntr {
-    border: none;
-    width: min-content;
-    padding: 0;
-  }
-  .searchCntr svg {
-    margin: 0;
+    gap: 0.5rem;
   }
 
   .title {
     font-size: 1.5rem;
-    order: 1;
-    flex: 1;
-    text-align: center;
-  }
-
-  .navPrimary {
-    order: 0;
-  }
-
-  .menuLabel {
-    display: none;
   }
 
   .navList {
@@ -163,53 +124,8 @@
   }
 }
 
-@media (max-width: 768px) {
-  .navPrimary {
-    display: flex;
-    align-items: center;
-    gap: 1.5rem;
-  }
-}
-
-/* Mobile to Desktop */
-
-@media (min-width: 480px) and (max-width: 1024px) {
-  .navSecondary {
-    order: 2;
-  }
-}
-
-/* Mobile and below */
-@media (max-width: 480px) {
-  .header {
-    padding: 1rem;
-    gap: 0.75rem;
-    flex-wrap: nowrap;
-  }
-
-  .title {
-    font-size: 1.25rem;
-  }
-
-  .navList {
-    display: none;
-    justify-content: center;
-    width: 100%;
-    gap: 0.75rem;
-  }
-
-  .navItem a {
-    font-size: 0.85rem;
-    padding: 0.25rem;
-  }
-
-  .navSecondary {
-    order: 2;
-  }
-}
-
-/* Tablet Landscape Adjustments */
-@media (min-width: 769px) and (max-width: 1024px) {
+/* Tablet Landscape (769px+) */
+@media (min-width: 769px) {
   .header {
     padding: 1.5rem;
   }
@@ -224,5 +140,87 @@
 
   .navItem a {
     font-size: 0.95rem;
+  }
+
+  .menuLabel {
+    display:block;
+  }
+}
+
+/* Desktop (1025px+) */
+@media (min-width: 1025px) {
+  .header {
+    border-radius: 0.75rem;
+    padding: 2rem;
+  }
+
+  .searchCntr {
+    padding-bottom: 0.25rem;
+    width: 150px;
+    margin-bottom: 0.25rem;
+    border-bottom: 1px solid rgb(223, 221, 221);
+  }
+
+  .searchCntr p {
+    font-size: 0.875rem;
+    color: #b3afaf;
+    font-weight: 400;
+    letter-spacing: 0.01em;
+    cursor: pointer;
+    transition: color 0.2s ease;
+    user-select: none;
+    font-style: italic;
+  }
+
+  .searchCntr p::before {
+    font-weight: 500;
+    margin-right: 0.25rem;
+    opacity: 0.7;
+  }
+
+  .searchCntr:hover p {
+    color: #edece7;
+  }
+
+  .navSecondary {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    order: 2;
+  }
+
+  .searchCntr svg {
+    margin-right: 0.5rem;
+  }
+
+  .menuLabel {
+    display: inline;
+    font-size: 1rem;
+  }
+
+  .title {
+    font-size: 2rem;
+    order: initial;
+    flex: initial;
+    text-align: left;
+  }
+
+  .navPrimary {
+    order: initial;
+  }
+
+  .navSecondary {
+    order: initial;
+  }
+
+  .navList {
+    display: flex;
+    gap: 1.5rem;
+    width: auto;
+  }
+
+  .navItem a {
+    font-size: 1rem;
+    padding: 0.5rem;
   }
 }
