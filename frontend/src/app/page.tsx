@@ -4,7 +4,7 @@ import Link from "next/link";
 import DescriptionCards from "@/components/templates/descriptionCard";
 import Card from "@/components/organisms/Card";
 import Header from "@/components/organisms/layout/Headers/HeaderLanding/Header";
-import { ChevronRightCircle } from "lucide-react";
+import { Plus } from "lucide-react";
 import clsx from "clsx";
 
 const appFeatures = [
@@ -62,7 +62,7 @@ export default function Home() {
           />
         </section>
 
-        <section className={styles.featureSection}>
+        {/* <section className={styles.featureSection}>
           <header className={styles.featureSectionHeader}>
             <h2 className={styles.featureSectionHeaderText}>
               Accelerate your entire workflow
@@ -76,36 +76,21 @@ export default function Home() {
 
           <div className={styles.featureList}>
             <div className={styles.featureItem}>
-              <Image
-                height={300}
-                width={300}
-                alt="picture"
-                src="/public/Monument.png"
-              />
+              <Image height={300} width={300} alt="picture" src="/" />
               <div>
                 <span className={styles.featureItemText}>Penal Code</span>
                 <ChevronRightCircle className={styles.featureItemIcon} />
               </div>
             </div>
             <div className={styles.featureItem}>
-              <Image
-                height={300}
-                width={300}
-                alt="picture"
-                src="/public/Monument.png"
-              />
+              <Image height={300} width={300} alt="picture" src="/" />
               <div className="">
                 <span className={styles.featureItemText}>Constitution</span>
                 <ChevronRightCircle className={styles.featureItemIcon} />
               </div>
             </div>
             <div className={styles.featureItem}>
-              <Image
-                height={300}
-                width={300}
-                alt="picture"
-                src="/public/Monument.png"
-              />
+              <Image height={300} width={300} alt="picture" src="/" />
               <div>
                 <span className={styles.featureItemText}>Labour Code</span>
                 <ChevronRightCircle className={styles.featureItemIcon} />
@@ -116,59 +101,98 @@ export default function Home() {
           <div className={clsx(styles.orb, styles.orb1)}></div>
           <div className={clsx(styles.orb, styles.orb2)}></div>
           <div className={clsx(styles.orb, styles.orb3)}></div>
-        </section>
+          <div className={clsx(styles.streak, styles.streak1)}></div>
+          <div className={clsx(styles.streak, styles.streak2)}></div>
+          <div className={clsx(styles.streak, styles.streak3)}></div>
+        </section> */}
 
-        <section className={styles.featureSection}>
-          <header className={styles.featureSectionHeader}>
+        {/* Quick Search */}
+
+        <section className={clsx(styles.featureSection)}>
+          <header
+            className={clsx(styles.featureSectionHeader, styles.textGradient1)}
+          >
             <h2 className={styles.featureSectionHeaderText}>
-              Your legal repository
+              Search the entire code in milliseconds
             </h2>
             <p className={styles.featureSectionDescription}>
-              Built for easy access and navigation of foundational Cameroonian
-              laws, designed to support research, learning, and everyday legal
-              use.
+              Find exactly what you need—whether by keyword, offense name, or
+              section number—in seconds.
             </p>
           </header>
 
-          <div className={styles.featureList}>
-            <div className={styles.featureItem}>
-              <Image
-                height={300}
-                width={300}
-                alt="picture"
-                src="/public/Monument.png"
-              />
-              <div>
-                <span className={styles.featureItemText}>Penal Code</span>
-                <ChevronRightCircle className={styles.featureItemIcon} />
-              </div>
-            </div>
-            <div className={styles.featureItem}>
-              <Image
-                height={300}
-                width={300}
-                alt="picture"
-                src="/public/Monument.png"
-              />
-              <div className="">
-                <span className={styles.featureItemText}>Constitution</span>
-                <ChevronRightCircle className={styles.featureItemIcon} />
-              </div>
-            </div>
-            <div className={styles.featureItem}>
-              <Image
-                height={300}
-                width={300}
-                alt="picture"
-                src="/public/Monument.png"
-              />
-              <div>
-                <span className={styles.featureItemText}>Labour Code</span>
-                <ChevronRightCircle className={styles.featureItemIcon} />
-              </div>
+          <div className={styles.featureList1}>
+            <ul className={styles.featureDescriptionCntr1}>
+              <li className={styles.featureItem1}>
+                <h3 className={styles.featureTitle1}>
+                  Powerful full-text and semantic search
+                  <Plus strokeWidth={3} width={16} />
+                </h3>
+                <p className={styles.featureDescription1}>
+                  Find any article instantly and get precise results even if you
+                  don&apos;t know the exact wording.
+                </p>
+              </li>
+              <li className={styles.featureItem1}>
+                <h3 className={styles.featureTitle1}>
+                  Jump directly to any article by number
+                  <Plus strokeWidth={3} width={16} />
+                </h3>
+                <p className={styles.featureDescription1}>
+                  Go straight to the article you need without scrolling.
+                </p>
+              </li>
+              <li className={styles.featureItem1}>
+                <h3 className={styles.featureTitle1}>
+                  Filter by book, title, or chapter
+                  <Plus strokeWidth={3} width={16} />
+                </h3>
+                <p className={styles.featureDescription1}>
+                  Refine your search by book, title, or chapter for faster
+                  results.
+                </p>
+              </li>
+            </ul>
+
+            <div className={styles.featurePreview}>
+              <Image height={300} width={300} alt="picture" src="/" />
             </div>
           </div>
+
+          <section>
+            <div className={clsx(styles.orb, styles.orb1)}></div>
+            <div className={clsx(styles.orb, styles.orb2)}></div>
+            <div className={clsx(styles.orb, styles.orb3)}></div>
+            <div className={clsx(styles.streak, styles.streak1)}></div>
+            <div className={clsx(styles.streak, styles.streak2)}></div>
+            <div className={clsx(styles.streak, styles.streak3)}></div>
+          </section>
         </section>
+
+        {/* AI Assistant */}
+        {/* <section className={styles.featureSection}>
+          <h2>Ask questions, get precise answers</h2>
+          <ul>
+            <li>RAG-powered chatbot trained on the Penal Code</li>
+            <li>Natural language questions get accurate citations</li>
+            <li>Verify every answer against the actual legal text</li>
+            <li>Cross-reference related provisions automatically</li>
+          </ul>
+        </section> */}
+
+        {/* Clean Navigation */}
+
+        {/* Feature: Navigation */}
+        {/* <section className={styles.featureSection}>
+          <h2>Navigate like it&apos;s a modern application</h2>
+          <ul>
+            <li>Clean hierarchy from books down to articles</li>
+            <li>Quick links to related sections</li>
+            <li>Bookmark frequently referenced provisions</li>
+            <li>Mobile-friendly for reference anywhere</li>
+          </ul>
+        </section> */}
+
         {/* Description section */}
 
         <DescriptionCards data={appFeatures} />
