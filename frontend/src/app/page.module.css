@@ -167,6 +167,7 @@
 
   .heroDiv {
     grid-column: 1;
+    justify-self: left;
     padding: 0;
     grid-row: 7;
   }
@@ -174,6 +175,7 @@
   .heroDescription {
     text-align: center;
     font-size: 1.25rem;
+    max-width: fit-content;
   }
 
   .cta {
@@ -188,101 +190,43 @@
   }
 }
 
-/* Tablet Landscape (769px+) */
-@media (min-width: 769px) {
-  .header {
-    padding: 1rem 1.5rem;
-    gap: 2.5rem;
+@media (max-width: 1000px) {
+  .heroBlur {
+    text-align: center;
+    display: grid;
+    align-items: end;
+    grid-template-columns: 1fr;
   }
 
-  .logo {
-    font-size: 2rem;
+  .heroSubtitle {
+    padding: 0;
+    text-align: left;
+    font-size: 2.5rem;
+    line-height: 1.4;
+    grid-row: 5;
   }
 
-  .navList {
-    gap: 2.5rem;
+  .heroDiv {
+    grid-column: 1;
+    justify-self: left;
+    padding: 0;
+    grid-row: 7;
   }
 
-  .navItem {
-    font-size: 1.1rem;
-  }
-}
-
-/* Desktop (1025px+) */
-@media (min-width: 1000px) {
-  .header {
-    gap: 3rem;
-    padding: 1.5rem 2rem;
+  .heroDescription {
+    text-align: left;
+    font-size: 1.25rem;
+    max-width: fit-content;
   }
 
-  .logo {
-    font-size: 1.5rem;
+  .cta {
+    max-width: 100%;
+    margin-top: 2rem;
+    padding: 0.5rem 2rem;
+    display: block;
   }
 
-  .navButtons {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-  }
-
-  .linkName {
-    font-size: 0.85rem;
-    font-weight: 500;
-    cursor: pointer;
-    transition: color 0.2s ease;
-  }
-  .linkName:hover {
-    color: #edece7;
-  }
-
-  .linkItems {
-    display: flex;
-    align-items: center;
-    gap: 0.25rem;
-  }
-
-  .searchCntr {
-    padding-bottom: 0.25rem;
-    width: 250px;
-    margin-bottom: 0.25rem;
-    border: 1px solid rgb(223, 221, 221);
-    position: relative;
-  }
-
-  .searchCntr svg {
-    position: absolute;
-    left: 1rem;
-    color: #b5b3b3;
-    flex-shrink: 0;
-    margin: 0;
-    transition: color 0.2s ease;
-  }
-
-  .searchCntr:hover svg {
-    stroke: #bdbaba;
-  }
-
-  .searchCntr p {
-    position: absolute;
-    left: 2.5rem;
-    font-size: 0.65rem;
-    color: #fdfdfd;
-    letter-spacing: 0.01em;
-    cursor: pointer;
-    transition: color 0.2s ease;
-    user-select: none;
-    font-style: italic;
-  }
-
-  .searchCntr:hover p {
-    color: #bdbaba;
-  }
-
-  .navList {
-    gap: 4.5rem;
-  }
-
-  .navItem {
-    font-size: 1.15rem;
+  .heroDisclaimer {
+    grid-row: 10;
   }
 }
