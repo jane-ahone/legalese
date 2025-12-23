@@ -33,19 +33,23 @@ export default function Home() {
         <section className={styles.hero}>
           <div className={styles.heroBlur}>
             <h2 className={styles.heroSubtitle}>
-              Your Shortcut to Cameroon&#39;s Penal Code            </h2>
+              Your Digital Shortcut to Cameroon&#39;s Penal Code{" "}
+            </h2>
 
-            <p className={styles.heroDescription}>
-              Search through the complete penal code quickly and easily. No more
-              flipping through thick books or hundred page PDFs
-            </p>
+            <div className={styles.heroDiv}>
+              <p className={styles.heroDescription}>
+                Search through the complete penal code quickly and easily. No
+                more flipping through thick books or hundred page PDFs
+              </p>
+              <Link href="/penal" className={styles.cta}>
+                Get Started
+              </Link>
+            </div>
+
             <p className={styles.heroDisclaimer}>
               This is not legal advice - purely a reference tool for reading
               actual legal text
             </p>
-            <Link href="/penal" className={styles.cta}>
-              Get Started
-            </Link>
           </div>
 
           <Image
