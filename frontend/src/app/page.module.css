@@ -149,6 +149,45 @@
   }
 }
 
+@media (max-width: 769px) {
+  .heroBlur {
+    text-align: center;
+    display: grid;
+    align-items: end;
+    grid-template-columns: 1fr;
+  }
+
+  .heroSubtitle {
+    padding: 0;
+    text-align: center;
+    font-size: 2.5rem;
+    line-height: 1.4;
+    grid-row: 5;
+  }
+
+  .heroDiv {
+    grid-column: 1;
+    padding: 0;
+    grid-row: 7;
+  }
+
+  .heroDescription {
+    text-align: center;
+    font-size: 1.25rem;
+  }
+
+  .cta {
+    max-width: 100%;
+    margin-top: 2rem;
+    padding: 0.5rem 2rem;
+    display: block;
+  }
+
+  .heroDisclaimer {
+    grid-row: 10;
+  }
+}
+
 /* Tablet Landscape (769px+) */
 @media (min-width: 769px) {
   .header {
