@@ -36,7 +36,6 @@ export default function Home() {
               Your Digital Shortcut to Cameroon&#39;s Penal Code{" "}
             </h2>
 
-
             <div className={styles.heroDiv}>
               <p className={styles.heroDescription}>
                 Search through the complete penal code quickly and easily. No
@@ -46,7 +45,6 @@ export default function Home() {
                 Get Started
               </Link>
             </div>
-
             <p className={styles.heroDisclaimer}>
               This is not legal advice - purely a reference tool for reading
               actual legal text
@@ -60,6 +58,20 @@ export default function Home() {
             height={4000}
             className={styles.heroImg}
           />
+        </section>
+
+        <section className={styles.featureSection}>
+          <h2 className={styles.featureSectionHeader}>
+            Search the entire code in milliseconds
+          </h2>
+          <ul>
+            <li>Full-text search across all articles and provisions</li>
+            <li>
+              Semantic search that understands legal concepts, not just keywords
+            </li>
+            <li>Jump directly to any article by number</li>
+            <li>Filter by book, title, or chapter</li>
+          </ul>
         </section>
 
         {/* Description section */}
