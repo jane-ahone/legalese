@@ -36,6 +36,7 @@ export default function Home() {
               Your Digital Shortcut to Cameroon&#39;s Penal Code{" "}
             </h2>
 
+
             <div className={styles.heroDiv}>
               <p className={styles.heroDescription}>
                 Search through the complete penal code quickly and easily. No
