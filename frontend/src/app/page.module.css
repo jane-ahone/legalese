@@ -115,3 +115,122 @@
   grid-column: 1/4;
   grid-row: 10;
 }
+
+@media (min-width: 481px) {
+  .header {
+    gap: 2rem;
+  }
+
+  .logo {
+    font-size: 1.75rem;
+  }
+
+  .searchCntr,
+  .askAICntr {
+    width: 35px;
+    height: 35px;
+  }
+  .askAICntr {
+    width: fit-content;
+  }
+}
+
+/* Tablet Landscape (769px+) */
+@media (min-width: 769px) {
+  .header {
+    padding: 1rem 1.5rem;
+    gap: 2.5rem;
+  }
+
+  .logo {
+    font-size: 2rem;
+  }
+
+  .navList {
+    gap: 2.5rem;
+  }
+
+  .navItem {
+    font-size: 1.1rem;
+  }
+}
+
+/* Desktop (1025px+) */
+@media (min-width: 1000px) {
+  .header {
+    gap: 3rem;
+    padding: 1.5rem 2rem;
+  }
+
+  .logo {
+    font-size: 1.5rem;
+  }
+
+  .navButtons {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .linkName {
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: color 0.2s ease;
+  }
+  .linkName:hover {
+    color: #edece7;
+  }
+
+  .linkItems {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+  }
+
+  .searchCntr {
+    padding-bottom: 0.25rem;
+    width: 250px;
+    margin-bottom: 0.25rem;
+    border: 1px solid rgb(223, 221, 221);
+    position: relative;
+  }
+
+  .searchCntr svg {
+    position: absolute;
+    left: 1rem;
+    color: #b5b3b3;
+    flex-shrink: 0;
+    margin: 0;
+    transition: color 0.2s ease;
+  }
+
+  .searchCntr:hover svg {
+    stroke: #bdbaba;
+  }
+
+  .searchCntr p {
+    position: absolute;
+    left: 2.5rem;
+    font-size: 0.65rem;
+    color: #fdfdfd;
+    letter-spacing: 0.01em;
+    cursor: pointer;
+    transition: color 0.2s ease;
+    user-select: none;
+    font-style: italic;
+  }
+
+  .searchCntr:hover p {
+    color: #bdbaba;
+  }
+
+  .navList {
+    gap: 4.5rem;
+  }
+
+  .navItem {
+    font-size: 1.15rem;
+  }
+}
+
