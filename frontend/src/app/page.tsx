@@ -4,6 +4,8 @@ import Link from "next/link";
 import DescriptionCards from "@/components/templates/descriptionCard";
 import Card from "@/components/organisms/Card";
 import Header from "@/components/organisms/layout/Headers/HeaderLanding/Header";
+import { ChevronRightCircle } from "lucide-react";
+import clsx from "clsx";
 
 const appFeatures = [
   {
@@ -61,19 +63,112 @@ export default function Home() {
         </section>
 
         <section className={styles.featureSection}>
-          <h2 className={styles.featureSectionHeader}>
-            Search the entire code in milliseconds
-          </h2>
-          <ul>
-            <li>Full-text search across all articles and provisions</li>
-            <li>
-              Semantic search that understands legal concepts, not just keywords
-            </li>
-            <li>Jump directly to any article by number</li>
-            <li>Filter by book, title, or chapter</li>
-          </ul>
+          <header className={styles.featureSectionHeader}>
+            <h2 className={styles.featureSectionHeaderText}>
+              Accelerate your entire workflow
+            </h2>
+            <p className={styles.featureSectionDescription}>
+              Built for easy access and navigation of foundational Cameroonian
+              laws, designed to support research, learning, and everyday legal
+              use.
+            </p>
+          </header>
+
+          <div className={styles.featureList}>
+            <div className={styles.featureItem}>
+              <Image
+                height={300}
+                width={300}
+                alt="picture"
+                src="/public/Monument.png"
+              />
+              <div>
+                <span className={styles.featureItemText}>Penal Code</span>
+                <ChevronRightCircle className={styles.featureItemIcon} />
+              </div>
+            </div>
+            <div className={styles.featureItem}>
+              <Image
+                height={300}
+                width={300}
+                alt="picture"
+                src="/public/Monument.png"
+              />
+              <div className="">
+                <span className={styles.featureItemText}>Constitution</span>
+                <ChevronRightCircle className={styles.featureItemIcon} />
+              </div>
+            </div>
+            <div className={styles.featureItem}>
+              <Image
+                height={300}
+                width={300}
+                alt="picture"
+                src="/public/Monument.png"
+              />
+              <div>
+                <span className={styles.featureItemText}>Labour Code</span>
+                <ChevronRightCircle className={styles.featureItemIcon} />
+              </div>
+            </div>
+          </div>
+
+          <div className={clsx(styles.orb, styles.orb1)}></div>
+          <div className={clsx(styles.orb, styles.orb2)}></div>
+          <div className={clsx(styles.orb, styles.orb3)}></div>
         </section>
 
+        <section className={styles.featureSection}>
+          <header className={styles.featureSectionHeader}>
+            <h2 className={styles.featureSectionHeaderText}>
+              Your legal repository
+            </h2>
+            <p className={styles.featureSectionDescription}>
+              Built for easy access and navigation of foundational Cameroonian
+              laws, designed to support research, learning, and everyday legal
+              use.
+            </p>
+          </header>
+
+          <div className={styles.featureList}>
+            <div className={styles.featureItem}>
+              <Image
+                height={300}
+                width={300}
+                alt="picture"
+                src="/public/Monument.png"
+              />
+              <div>
+                <span className={styles.featureItemText}>Penal Code</span>
+                <ChevronRightCircle className={styles.featureItemIcon} />
+              </div>
+            </div>
+            <div className={styles.featureItem}>
+              <Image
+                height={300}
+                width={300}
+                alt="picture"
+                src="/public/Monument.png"
+              />
+              <div className="">
+                <span className={styles.featureItemText}>Constitution</span>
+                <ChevronRightCircle className={styles.featureItemIcon} />
+              </div>
+            </div>
+            <div className={styles.featureItem}>
+              <Image
+                height={300}
+                width={300}
+                alt="picture"
+                src="/public/Monument.png"
+              />
+              <div>
+                <span className={styles.featureItemText}>Labour Code</span>
+                <ChevronRightCircle className={styles.featureItemIcon} />
+              </div>
+            </div>
+          </div>
+        </section>
         {/* Description section */}
 
         <DescriptionCards data={appFeatures} />

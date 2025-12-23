@@ -46,6 +46,9 @@
   line-height: 1.2;
   grid-column: 1;
   grid-row: 4;
+  color: transparent;
+  background: linear-gradient(180deg, #ffffff, #d4d4d4, #a8a8a8, #7a7a7a);
+  background-clip: text;
 }
 
 .heroDiv {
@@ -100,22 +103,6 @@
   opacity: 0.9;
   grid-column: 1/4;
   grid-row: 8;
-}
-
-.featureSection {
-  text-align: center;
-  padding: 5rem 3rem 3rem 3rem;
-  color: white;
-  backdrop-filter: blur(3.5px);
-
-  background: rgb(14, 11, 11);
-  background-blend-mode: overlay;
-  height: 100vh;
-}
-
-.featureSectionHeader {
-  font-size: 5rem;
-  font-weight: 600;
 }
 
 /* Tablet - 482px and up */
@@ -191,5 +178,99 @@
   }
 
   .featureSection {
+    text-align: center;
+    padding: 5rem 3rem 5rem 3rem;
+    color: white;
+    backdrop-filter: blur(3.5px);
+    background: rgb(14, 11, 11);
+    background-blend-mode: overlay;
+    height: 120vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    isolation: isolate;
+  }
+
+  .orb {
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.15), transparent);
+    pointer-events: none;
+    filter: blur(40px);
+    z-index: 0;
+  }
+
+  .orb1 {
+    width: 400px;
+    height: 400px;
+    top: 30px;
+    left: 0;
+    transform: translateX(-50%);
+  }
+
+  .orb2 {
+    width: 300px;
+    height: 300px;
+    bottom: 10%;
+    left: 5%;
+    opacity: 0.6;
+  }
+
+  .orb3 {
+    width: 200px;
+    height: 200px;
+    top: 50%;
+    right: 20%;
+    opacity: 0.4;
+  }
+
+  .featureSectionHeader {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .featureSectionHeaderText {
+    text-align: left;
+    font-family: "Poppins";
+    font-size: 3rem;
+    font-weight: 600;
+    letter-spacing: -0.0325rem;
+  }
+
+  .featureSectionDescription {
+    font-family: "Poppins";
+    max-width: 800px;
+    text-wrap: balance;
+    font-size: 1.25rem;
+    line-height: 2;
+    background: linear-gradient(180deg, #ffffff, #d4d4d4, #a8a8a8, #7a7a7a);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .featureList {
+    margin-top: 4rem;
+    display: grid;
+    column-gap: 1.5rem;
+    grid-template-columns: repeat(3, 1fr);
+    position: relative;
+    z-index: 10;
+  }
+  .featureItem {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    border-radius: 30px;
+    width: 100%;
+    height: 450px;
+    border: 1px solid white;
+    background-color: rgba(128, 128, 128, 0.303);
+    z-index: 1000;
+    position: relative;
   }
 }
