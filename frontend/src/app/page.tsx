@@ -34,7 +34,7 @@ export default function Home() {
         <section className={styles.hero}>
           <div className={styles.heroBlur}>
             <h2 className={styles.heroSubtitle}>
-              Your Digital Shortcut to Cameroon&#39;s Penal Code{" "}
+              Explore Cameroon&apos;s Penal Code Effortlessly
             </h2>
 
             <div className={styles.heroDiv}>
@@ -43,13 +43,15 @@ export default function Home() {
                 more flipping through thick books or hundred page PDFs
               </p>
             </div>
-            <Link href="/penal" className={styles.cta}>
-              Get Started
-            </Link>
-            <p className={styles.heroDisclaimer}>
-              This is not legal advice - purely a reference tool for reading
-              actual legal text
-            </p>
+            <div className={styles.ctaCntr}>
+              <Link href="/penal" className={styles.cta}>
+                Get Started
+              </Link>
+              <p className={styles.heroDisclaimer}>
+                This is not legal advice - purely a reference tool for reading
+                actual legal text
+              </p>
+            </div>
           </div>
 
           <Image
