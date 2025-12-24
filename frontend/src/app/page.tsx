@@ -2,7 +2,6 @@ import Image from "next/image";
 import styles from "./page.module.css";
 import Link from "next/link";
 import DescriptionCards from "@/components/templates/descriptionCard";
-import Card from "@/components/organisms/Card";
 import Header from "@/components/organisms/layout/Headers/HeaderLanding/Header";
 import { Plus } from "lucide-react";
 import clsx from "clsx";
@@ -43,10 +42,10 @@ export default function Home() {
                 Search through the complete penal code quickly and easily. No
                 more flipping through thick books or hundred page PDFs
               </p>
-              <Link href="/penal" className={styles.cta}>
-                Get Started
-              </Link>
             </div>
+            <Link href="/penal" className={styles.cta}>
+              Get Started
+            </Link>
             <p className={styles.heroDisclaimer}>
               This is not legal advice - purely a reference tool for reading
               actual legal text
@@ -192,22 +191,6 @@ export default function Home() {
         {/* Description section */}
 
         <DescriptionCards data={appFeatures} />
-
-        {/* Quick Access section */}
-
-        <section className="py-20 bg-gray-100">
-          <div className="container mx-auto px-6">
-            <h2 className="text-4xl md:text-5xl font-serif font-bold text-center mb-12">
-              Quick Access to Popular Sections
-            </h2>
-            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-              <Card />
-              <Card />
-              <Card />
-              <Card />
-            </div>
-          </div>
-        </section>
       </main>
     </>
   );
