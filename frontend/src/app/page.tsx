@@ -159,13 +159,9 @@ export default function Home() {
             </div>
           </div>
 
-          <section>
-            <div className={clsx(styles.orb, styles.orb1)}></div>
-            <div className={clsx(styles.orb, styles.orb2)}></div>
-            <div className={clsx(styles.orb, styles.orb3)}></div>
+          <section className="overflow-hidden">
             <div className={clsx(styles.streak, styles.streak1)}></div>
-            <div className={clsx(styles.streak, styles.streak2)}></div>
-            <div className={clsx(styles.streak, styles.streak3)}></div>
+            <div className={clsx(styles.streak)}></div>
           </section>
         </section>
 
