@@ -96,7 +96,7 @@ const Penal = () => {
 
   return (
     <main className={styles.penalContainer}>
-      <Header IsMenuPresentOnDesktop={true} setIsOpen={setIsOpen} />
+      <Header />
 
       <div
         id="sidebar-modal"

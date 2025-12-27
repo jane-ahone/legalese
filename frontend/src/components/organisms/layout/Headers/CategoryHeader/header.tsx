@@ -1,22 +1,12 @@
-import { Menu } from "@/icons";
+import { ChevronDown, Menu } from "@/icons";
 import styles from "./header.module.css";
-import { Dispatch, SetStateAction,  useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import clsx from "clsx";
-import { Search } from "lucide-react";
+import { BotMessageSquareIcon, Search } from "lucide-react";
 import SearchModal from "@/components/modals/searchModal";
 
-interface HeaderProps {
-  setIsOpen: Dispatch<SetStateAction<boolean>>;
-  IsMenuPresentOnDesktop?: boolean;
-  className?: string;
-}
-
-const Header = ({
-  setIsOpen,
-  IsMenuPresentOnDesktop = false,
-  className = " ",
-}: HeaderProps) => {
+const Header = () => {
   const [isSearchBarOpen, setIsSearchBarOpen] = useState(false);
 
   // useEffect(() => {
@@ -35,61 +25,74 @@ const Header = ({
   };
 
   return (
-    <header className={clsx(styles.header, className)}>
-      <nav className="flex items-center">
-        <div
-          className={clsx(
-            styles.navPrimary,
-            "md:hidden",
-            IsMenuPresentOnDesktop && "md:!block"
+    <>
+      <header className={clsx(styles.header)}>
+        {/* Mobile */}
+
+        <div className="flex justify-between w-full items-center lg:hidden">
+          <span className="flex items-center">
+            <Menu width={20} className={styles.menuButton} />
+            <span className={clsx("ml-4 hidden sm:inline", styles.menuText)}>
+              Menu
+            </span>
+          </span>
+
+          <h1 className={styles.logo}>
+            <Link href="/">Legalese</Link>
+          </h1>
+          <span className="flex items-center gap-4">
+            <ul className={styles.searchCntr}>
+              <Search width={14} onClick={toggleSearchBar} color="white" />
+            </ul>
+
+            <ul className={clsx("!hidden sm:!flex", styles.askAICntr)}>
+              <span>Ask AI</span>
+              <BotMessageSquareIcon width={14} />
+            </ul>
+          </span>
+
+          {isSearchBarOpen && (
+            <SearchModal setIsSearchBarOpen={setIsSearchBarOpen} />
           )}
-          aria-label="Main menu"
-        >
-          <button onClick={() => setIsOpen(true)} className={styles.menuButton}>
-            <Menu width={20} height={20} />
-            <span className={styles.menuLabel}>Menu</span>
-          </button>
         </div>
-      </nav>
 
-      <h1 className={styles.title}>
-        <Link href="/">Legalese</Link>
-      </h1>
+        {/* Desktop */}
+        <div className="hidden lg:flex justify-between w-full items-center">
+          <nav className="flex items-center gap-16">
+            <ul className="flex items-center gap-10 text-sm">
+              <h1 className={styles.logo}>
+                <Link href="/">Legalese</Link>
+              </h1>
+              <li className={styles.linkItems}>
+                <span className={styles.linkName}>Book 1</span>
+                <ChevronDown width={18} />
+              </li>
 
-      <nav
-        className={clsx("!hidden lg:!block", styles.navSecondary)}
-        aria-label="Secondary menu"
-      >
-        <ul className={styles.searchCntr}>
-          <Search width={16} onClick={toggleSearchBar} />
-          <p
-            className="text-xs cursor-pointer font-semibold hover:text-neutral-200"
-            onClick={toggleSearchBar}
-          >
-            Section 151
-          </p>
-        </ul>
+              <li>
+                <span className={styles.linkName}>Book 2</span>
+                <ChevronDown width={18} />
+              </li>
+            </ul>
+          </nav>
 
-        {isSearchBarOpen && (
-          <SearchModal setIsSearchBarOpen={setIsSearchBarOpen} />
-        )}
-      </nav>
+          <div className={clsx(styles.navButtons)}>
+            <button className={styles.searchCntr}>
+              <Search width={14} onClick={toggleSearchBar} color="white" />
+              <p>Search or jump to...</p>
+            </button>
 
-      {/* Mobile menu */}
+            <button className={clsx("!hidden sm:!flex", styles.askAICntr)}>
+              <span>Ask AI</span>
+              <BotMessageSquareIcon width={14} />
+            </button>
 
-      <nav
-        className={clsx("lg:!hidden", styles.navSecondary)}
-        aria-label="Secondary menu"
-      >
-        <ul className={styles.searchCntr}>
-          <Search width={16} onClick={toggleSearchBar} />
-        </ul>
-
-        {isSearchBarOpen && (
-          <SearchModal setIsSearchBarOpen={setIsSearchBarOpen} />
-        )}
-      </nav>
-    </header>
+            {isSearchBarOpen && (
+              <SearchModal setIsSearchBarOpen={setIsSearchBarOpen} />
+            )}
+          </div>
+        </div>
+      </header>
+    </>
   );
 };
 
