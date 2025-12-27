@@ -3,7 +3,7 @@ import styles from "./page.module.css";
 import Link from "next/link";
 import DescriptionCards from "@/components/templates/descriptionCard";
 import Header from "@/components/organisms/layout/Headers/HeaderLanding/Header";
-import { Plus } from "lucide-react";
+import { ChevronRight, ChevronRightCircle, Plus } from "lucide-react";
 import clsx from "clsx";
 
 const appFeatures = [
@@ -11,16 +11,6 @@ const appFeatures = [
     title: "Browse by Category",
     subtitle: " Organized Like the Official Code",
     desc: "All sections arranged exactly as they appear in the official penal code, from preliminary provisions to specific offenses.",
-  },
-  {
-    title: "Find Any Section Fast",
-    subtitle: " Organized Like the Official Code",
-    desc: "Search by keywords, offense names, or section numbers. Get to the exact law you need in seconds.",
-  },
-  {
-    title: "Quick Navigation",
-    subtitle: "Jump Around Easily ",
-    desc: "Bookmark sections, go back to previous searches, and move between related laws without losing your place",
   },
 ];
 
@@ -63,7 +53,7 @@ export default function Home() {
           />
         </section>
 
-        {/* <section className={styles.featureSection}>
+        <section className={styles.featureSection}>
           <header className={styles.featureSectionHeader}>
             <h2 className={styles.featureSectionHeaderText}>
               Accelerate your entire workflow
@@ -102,10 +92,46 @@ export default function Home() {
           <div className={clsx(styles.orb, styles.orb1)}></div>
           <div className={clsx(styles.orb, styles.orb2)}></div>
           <div className={clsx(styles.orb, styles.orb3)}></div>
-          <div className={clsx(styles.streak, styles.streak1)}></div>
-          <div className={clsx(styles.streak, styles.streak2)}></div>
-          <div className={clsx(styles.streak, styles.streak3)}></div>
-        </section> */}
+        </section>
+
+        {/* Clean Navigation */}
+
+        <section className={styles.featureSection2}>
+          <header
+            className={clsx(styles.featureSectionHeader, styles.textGradient1)}
+          >
+            <h2 className={styles.featureSectionHeaderText}>
+              Navigate like it&apos;s a modern application
+            </h2>
+            <p className={styles.featureSectionDescription}>
+              Organized like the official code from preliminary provisions to
+              specific offenses
+            </p>
+          </header>
+          <div className={styles.featurePreview2}>
+            <ul className={styles.featureDescription3}>
+              <li>
+                <p>
+                  Smart navigation at your fingertips. Save time and access
+                  content with ease.
+                </p>
+              </li>
+              <li>
+                Check it out <ChevronRight />
+              </li>
+            </ul>
+            <div className={styles.featurePreview3}>
+              <div className={styles.featureImage3}>
+                {/* <Image
+                  width={300}
+                  height={300}
+                  alt="image"
+                  src="/Monument.webp"
+                /> */}
+              </div>
+            </div>
+          </div>
+        </section>
 
         {/* Quick Search */}
 
@@ -131,26 +157,29 @@ export default function Home() {
                 </h3>
                 <p className={styles.featureDescription1}>
                   Find any article instantly and get precise results even if you
-                  don&apos;t know the exact wording.
+                  don&apos;t know the exact wording. Jump directly to any
+                  article by number
                 </p>
               </li>
-              <li className={styles.featureItem1}>
-                <h3 className={styles.featureTitle1}>
-                  Jump directly to any article by number
-                  <Plus strokeWidth={3} width={16} />
-                </h3>
-                <p className={styles.featureDescription1}>
-                  Go straight to the article you need without scrolling.
-                </p>
-              </li>
+
               <li className={styles.featureItem1}>
                 <h3 className={styles.featureTitle1}>
                   Filter by book, title, or chapter
                   <Plus strokeWidth={3} width={16} />
                 </h3>
                 <p className={styles.featureDescription1}>
-                  Refine your search by book, title, or chapter for faster
+                  Refine your search by book, fine, or offense for more precise
                   results.
+                </p>
+              </li>
+              <li className={styles.featureItem1}>
+                <h3 className={styles.featureTitle1}>
+                  Ask questions, get precise answers
+                  <Plus strokeWidth={3} width={16} />
+                </h3>
+                <p className={styles.featureDescription1}>
+                  RAG-powered chatbot trained on the Penal Code. Verify every
+                  answer against the actual legal text.
                 </p>
               </li>
             </ul>
@@ -165,30 +194,6 @@ export default function Home() {
             <div className={clsx(styles.streak)}></div>
           </section>
         </section>
-
-        {/* AI Assistant */}
-        {/* <section className={styles.featureSection}>
-          <h2>Ask questions, get precise answers</h2>
-          <ul>
-            <li>RAG-powered chatbot trained on the Penal Code</li>
-            <li>Natural language questions get accurate citations</li>
-            <li>Verify every answer against the actual legal text</li>
-            <li>Cross-reference related provisions automatically</li>
-          </ul>
-        </section> */}
-
-        {/* Clean Navigation */}
-
-        {/* Feature: Navigation */}
-        {/* <section className={styles.featureSection}>
-          <h2>Navigate like it&apos;s a modern application</h2>
-          <ul>
-            <li>Clean hierarchy from books down to articles</li>
-            <li>Quick links to related sections</li>
-            <li>Bookmark frequently referenced provisions</li>
-            <li>Mobile-friendly for reference anywhere</li>
-          </ul>
-        </section> */}
 
         {/* Description section */}
 
