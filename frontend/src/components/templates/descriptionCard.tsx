@@ -20,15 +20,10 @@ const DescriptionCards: React.FC<DescriptionCardsProps> = ({ data }) => {
           className={styles.card}
           aria-labelledby={`card-title-${index}`}
         >
-          <div className={styles.numbering} aria-hidden="true">
-            {index + 1}
-          </div>
-
           <h2 id={`card-title-${index}`} className={styles.title}>
-            {item.title}
+            &quot;Neither ignorance of the law nor motive shall be material to
+            criminal responsibility.&#34; - Section 75, Cameroon Penal Code
           </h2>
-          <h3 className={styles.subtitle}>{item.subtitle}</h3>
-          <p className={styles.description}>{item.desc}</p>
         </div>
       ))}
     </section>
@@ -36,26 +31,3 @@ const DescriptionCards: React.FC<DescriptionCardsProps> = ({ data }) => {
 };
 
 export default DescriptionCards;
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

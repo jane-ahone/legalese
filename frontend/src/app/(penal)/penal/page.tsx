@@ -95,21 +95,22 @@ const Penal = () => {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <main className={styles.penalContainer}>
+    <>
       <Header />
+      <main className={styles.penalContainer}>
+        <div
+          id="sidebar-modal"
+          className={clsx(styles.penalModal, {
+            [styles.finalPosition]: isOpen,
+          })}
+        >
+          <Sidebar
+            activateMobileNavStyling={true}
+            onClose={() => setIsOpen(false)}
+            isOpen={isOpen}
+          />
+        </div>
 
-      <div
-        id="sidebar-modal"
-        className={clsx(styles.penalModal, { [styles.finalPosition]: isOpen })}
-      >
-        <Sidebar
-          activateMobileNavStyling={true}
-          onClose={() => setIsOpen(false)}
-          isOpen={isOpen}
-        />
-      </div>
-
-      <section className={styles.penal}>
         <header className={styles.header}>
           <h1 className={styles.headerTitle}>Penal Code</h1>
           <p className={styles.headerDesc}>
@@ -117,98 +118,145 @@ const Penal = () => {
           </p>
         </header>
 
-        {data.map((value, index) => (
-          <Section
-            key={index}
-            title={value.title}
-            desc={value.desc}
-            href={value.href}
-          />
-        ))}
+        <section className={styles.penal}>
+          {data.map((value, index) => (
+            <Section
+              key={index}
+              title={value.title}
+              desc={value.desc}
+              href={value.href}
+            />
+          ))}
 
-        <section className="py-20 bg-gray-100">
-          <div className="container mx-auto px-6">
-            <h2 className="text-4xl md:text-5xl font-serif font-bold text-left mb-12">
-              Popular Sections
-            </h2>
-            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-              <Card />
-              <Card />
-              <Card />
-              <Card />
+          <div className={styles.routeTree}>
+            {/* Level 1: Books */}
+            <div>
+              <p>Book 1: General Provisions</p>
+              <p>Book 2: Specific Offences</p>
+            </div>
+
+            {/* Level 2: Parts for Book 1 */}
+            <div>
+              <p>Part 1: Criminal Law</p>
+              <p>Part 2: Punishments</p>
+              <p>Part 3: Criminal Responsibility</p>
+              <p>Part 4: Circumstances Affecting Criminal Responsibility</p>
+            </div>
+
+            {/* Level 3: Chapters under each Part of Book 1 */}
+            <div className="flex flex-col gap-8">
+              {/* Chapters for Part 1: Criminal Law */}
+              <div>
+                <p>Chapter 1: Application of Criminal Law</p>
+                <p>Chapter 2: Time and Place of Commission</p>
+                <p>Chapter 3: Classification of Offences</p>
+              </div>
+
+              {/* Chapters for Part 2: Punishments */}
+              <div>
+                <p>Chapter 1: Principal Punishments</p>
+                <p>Chapter 2: Accessory Punishments</p>
+                <p>Chapter 3: Execution of Punishments</p>
+              </div>
+
+              {/* Chapters for Part 3: Criminal Responsibility */}
+              <div>
+                <p>Chapter 1: General Principles</p>
+                <p>Chapter 2: Participation in Crime</p>
+                <p>Chapter 3: Attempt</p>
+              </div>
+
+              {/* Chapters for Part 4: Circumstances Affecting Criminal Responsibility */}
+              <div>
+                <p>Chapter 1: Justifications</p>
+                <p>Chapter 2: Excuses</p>
+                <p>Chapter 3: Aggravating and Mitigating Circumstances</p>
+              </div>
             </div>
           </div>
-        </section>
-
-        {/* Version History Section */}
-        <section className="py-20 bg-gray-50">
-          <div className="container mx-auto ">
-            <h2 className="text-4xl md:text-5xl font-serif font-bold text-gray-900 mb-12">
-              Version history
-            </h2>
-            <div className="overflow-x-scroll">
-              <table className="w-full ">
-                <thead>
-                  <tr className="border-b border-gray-300">
-                    <th className="text-left py-4 px-4 text-gray-700 font-semibold text-sm md:text-base">
-                      Version
-                    </th>
-                    <th className="text-left py-4 px-4 text-gray-700 font-semibold text-sm md:text-base">
-                      Changes
-                    </th>
-                    <th className="text-left py-4 px-4 text-gray-700 font-semibold text-sm md:text-base hidden sm:table-cell">
-                      Enacted
-                    </th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {versionHistory.map((item, index) => (
-                    <tr
-                      key={index}
-                      className="border-b border-gray-200 transition-colors"
-                    >
-                      <td className="py-4 px-4">
-                        <div className="flex flex-col  items-start gap-2">
-                          <p className="inline-block bg-gray-800 text-white px-3 py-1 rounded-md text-xs md:text-sm font-mono">
-                            {item.version}
-                          </p>
-                          {item.current && (
-                            <p className="inline-block bg-green-600 text-white px-2 py-1 rounded text-xs font-semibold">
-                              CURRENT
-                            </p>
-                          )}
-                        </div>
-                      </td>
-                      <td
-                        className={clsx(
-                          "py-4 px-4 text-gray-700 text-xs  md:text-base break-keep ",
-                          styles.lineBreak
-                        )}
-                      >
-                        {item.changes}
-                        <div className="text-xs text-gray-500 mt-1 sm:hidden">
-                          {item.enacted}
-                        </div>
-                      </td>
-                      <td className="py-4 px-4 text-gray-600 text-sm md:text-base hidden sm:table-cell">
-                        {item.enacted}
-                      </td>
+          <section className="py-20 bg-gray-100">
+            <div className="container mx-auto px-6">
+              <h2 className="text-4xl md:text-5xl font-serif font-bold text-left mb-12">
+                Popular Sections
+              </h2>
+              <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <Card />
+                <Card />
+                <Card />
+                <Card />
+              </div>
+            </div>
+          </section>
+          {/* Version History Section */}
+          <section className="py-20 bg-gray-50">
+            <div className="container mx-auto ">
+              <h2 className="text-4xl md:text-5xl font-serif font-bold text-gray-900 mb-12">
+                Version history
+              </h2>
+              <div className="overflow-x-scroll">
+                <table className="w-full ">
+                  <thead>
+                    <tr className="border-b border-gray-300">
+                      <th className="text-left py-4 px-4 text-gray-700 font-semibold text-sm md:text-base">
+                        Version
+                      </th>
+                      <th className="text-left py-4 px-4 text-gray-700 font-semibold text-sm md:text-base">
+                        Changes
+                      </th>
+                      <th className="text-left py-4 px-4 text-gray-700 font-semibold text-sm md:text-base hidden sm:table-cell">
+                        Enacted
+                      </th>
                     </tr>
-                  ))}
-                </tbody>
-              </table>
+                  </thead>
+                  <tbody>
+                    {versionHistory.map((item, index) => (
+                      <tr
+                        key={index}
+                        className="border-b border-gray-200 transition-colors"
+                      >
+                        <td className="py-4 px-4">
+                          <div className="flex flex-col  items-start gap-2">
+                            <p className="inline-block bg-gray-800 text-white px-3 py-1 rounded-md text-xs md:text-sm font-mono">
+                              {item.version}
+                            </p>
+                            {item.current && (
+                              <p className="inline-block bg-green-600 text-white px-2 py-1 rounded text-xs font-semibold">
+                                CURRENT
+                              </p>
+                            )}
+                          </div>
+                        </td>
+                        <td
+                          className={clsx(
+                            "py-4 px-4 text-gray-700 text-xs  md:text-base break-keep ",
+                            styles.lineBreak
+                          )}
+                        >
+                          {item.changes}
+                          <div className="text-xs text-gray-500 mt-1 sm:hidden">
+                            {item.enacted}
+                          </div>
+                        </td>
+                        <td className="py-4 px-4 text-gray-600 text-sm md:text-base hidden sm:table-cell">
+                          {item.enacted}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <div className="mt-6 p-4 bg-gray-100 border-l-4 border-gray-400 rounded">
+                <p className="text-sm text-gray-700">
+                  <span className="font-semibold">Note:</span> The version
+                  marked as &quot;CURRENT&quot; represents the version of the
+                  Penal Code currently reflected in this application.
+                </p>
+              </div>
             </div>
-            <div className="mt-6 p-4 bg-gray-100 border-l-4 border-gray-400 rounded">
-              <p className="text-sm text-gray-700">
-                <span className="font-semibold">Note:</span> The version marked
-                as &quot;CURRENT&quot; represents the version of the Penal Code
-                currently reflected in this application.
-              </p>
-            </div>
-          </div>
+          </section>
         </section>
-      </section>
-    </main>
+      </main>
+    </>
   );
 };
 

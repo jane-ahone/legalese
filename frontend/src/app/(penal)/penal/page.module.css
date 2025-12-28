@@ -1,4 +1,4 @@
-.penalContainer {
+.penalContainer .penalContainer {
   padding: 2rem;
 }
 
@@ -81,6 +81,17 @@
   text-transform: capitalize;
   line-height: 2;
   color: #444;
+}
+
+@media (min-width: 1025px) {
+  .penalContainer {
+    padding: 0 2.5rem;
+  }
+  .routeTree {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.25fr;
+    gap: 2rem;
+  }
 }
 
 /* Desktop and below  */

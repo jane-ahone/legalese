@@ -196,8 +196,11 @@ export default function Home() {
         </section>
 
         {/* Description section */}
+        {/* Frequently asked questions */}
 
         <DescriptionCards data={appFeatures} />
+
+    
       </main>
     </>
   );
