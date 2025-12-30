@@ -5,6 +5,7 @@ Test retrieval systems using BM25Retriever and BGERetriever with sample queries 
 import csv
 import random as rd
 
+from ..config import DATA_PATH, TEST_QUERIES_CSV_PATH
 from ..models.section import Section
 from ..retrievers.bge_retriever import BGERetriever
 from ..retrievers.bm25_retriever import BM25Retriever
@@ -13,9 +14,7 @@ from ..services.data_loader import load_sections_from_jsonl
 
 def test_bm25():
     try:
-        data: list[Section] = load_sections_from_jsonl(
-            "/Users/bogningguy-robert/Desktop/legalese/legalese/chunks_optimized (1).jsonl"
-        )
+        data: list[Section] = load_sections_from_jsonl(DATA_PATH)
     except Exception as e:
         print(f"Error loading sections from JSONL file: {e}")
         return
@@ -25,10 +24,7 @@ def test_bm25():
         print(f"Error initializing BM25Retriever: {e}")
         return
 
-    with open(
-        "/Users/bogningguy-robert/Desktop/legalese/legalese/backend/fastapi_retrieval/tests/test_queries.csv",
-        "r",
-    ) as test_file:
+    with open(TEST_QUERIES_CSV_PATH, "r") as test_file:
         reader = csv.reader(test_file)
         _ = next(reader)
         queries: list[str] = [row[1] for row in rd.sample(list(reader), 10)]
@@ -46,9 +42,7 @@ def test_bm25():
 
 def test_bge():
     try:
-        data: list[Section] = load_sections_from_jsonl(
-            "/Users/bogningguy-robert/Desktop/legalese/legalese/chunks_optimized (1).jsonl"
-        )
+        data: list[Section] = load_sections_from_jsonl(DATA_PATH)
     except Exception as e:
         print(f"Error loading sections from JSONL file: {e}")
         return
@@ -58,10 +52,7 @@ def test_bge():
         print(f"Error initializing BGERetriever: {e}")
         return
 
-    with open(
-        "/Users/bogningguy-robert/Desktop/legalese/legalese/backend/fastapi_retrieval/tests/test_queries.csv",
-        "r",
-    ) as test_file:
+    with open(TEST_QUERIES_CSV_PATH, "r") as test_file:
         reader = csv.reader(test_file)
         _ = next(reader)
         queries: list[str] = [row[1] for row in rd.sample(list(reader), 10)]
