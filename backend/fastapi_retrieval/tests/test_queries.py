@@ -5,7 +5,7 @@ Test retrieval systems using BM25Retriever and BGERetriever with sample queries 
 import csv
 import random as rd
 
-from ..config import DATA_PATH, TEST_QUERIES_PATH
+from ..config import DATA_PATH, TEST_QUERIES_CSV_PATH
 from ..models.section import Section
 from ..retrievers.bge_retriever import BGERetriever
 from ..retrievers.bm25_retriever import BM25Retriever
@@ -24,7 +24,7 @@ def test_bm25():
         print(f"Error initializing BM25Retriever: {e}")
         return
 
-    with open(TEST_QUERIES_PATH, "r") as test_file:
+    with open(TEST_QUERIES_CSV_PATH, "r") as test_file:
         reader = csv.reader(test_file)
         _ = next(reader)
         queries: list[str] = [row[1] for row in rd.sample(list(reader), 10)]
@@ -52,7 +52,7 @@ def test_bge():
         print(f"Error initializing BGERetriever: {e}")
         return
 
-    with open(TEST_QUERIES_PATH, "r") as test_file:
+    with open(TEST_QUERIES_CSV_PATH, "r") as test_file:
         reader = csv.reader(test_file)
         _ = next(reader)
         queries: list[str] = [row[1] for row in rd.sample(list(reader), 10)]
