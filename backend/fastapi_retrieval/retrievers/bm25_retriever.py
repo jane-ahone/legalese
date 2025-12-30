@@ -12,11 +12,20 @@ def _ensure_nltk_data() -> None:
     """
     Ensure NLTK punkt_tab data is available.
     Downloads only if not already present to avoid network issues in production.
+    
+    Raises:
+        RuntimeError: If NLTK data cannot be downloaded due to network or permission issues.
     """
     try:
         nltk.data.find("tokenizers/punkt_tab")
     except LookupError:
-        nltk.download("punkt_tab", quiet=True)
+        try:
+            nltk.download("punkt_tab", quiet=True)
+        except Exception as e:
+            raise RuntimeError(
+                f"Failed to download NLTK punkt_tab data. "
+                f"Please ensure network access or download manually. Error: {e}"
+            ) from e
 
 
 class BM25Retriever:
