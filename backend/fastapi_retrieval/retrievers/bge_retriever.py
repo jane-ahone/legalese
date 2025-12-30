@@ -7,6 +7,7 @@ import chromadb
 from chromadb.api.types import Metadata
 from sentence_transformers import SentenceTransformer
 
+from ..config import CHROMA_DATA_PATH
 from ..models.section import Section
 
 
@@ -22,7 +23,7 @@ class BGERetriever:
 
         # initialize chromadb client
         print("Initalizing ChromaDB client....")
-        self.client = chromadb.PersistentClient(path="./chroma_data")
+        self.client = chromadb.PersistentClient(path=CHROMA_DATA_PATH)
         self.collection = self.client.get_or_create_collection(
             name="penal_code_sections",
             metadata={
