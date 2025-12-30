@@ -44,6 +44,7 @@ DATABASE_URL=
 PYTHON_SERVICE_PORT=8001
 BGE_MODEL=intfloat/e5-large-v2
 RERANKER_MODEL=BAAI/bge-reranker-base
+CHROMA_DATA_PATH=./chroma_data
 ```
 
 The service is pre-configured to use `chunks_optimized (1).jsonl` for data loading.
