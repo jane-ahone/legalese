@@ -96,7 +96,10 @@ async def search(request: SearchRequest):
     try:
         # Run tri-retrieval pipeline
         candidates = tri_retriever.search(
-            query=request.q, alpha=request.alpha, top_k=request.top_k
+            query=request.q,
+            alpha=request.alpha,
+            top_k=request.top_k,
+            num_candidates=request.num_candidates,
         )
 
         # Format results
@@ -123,6 +126,7 @@ async def search(request: SearchRequest):
             config={
                 "alpha": request.alpha,
                 "top_k": request.top_k,
+                "num_candidates": request.num_candidates,
                 "use_reranker": request.use_reranker,
                 "response_time_ms": elasped * 1000,
             },
