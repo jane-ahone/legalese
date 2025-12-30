@@ -139,9 +139,7 @@ const Penal = () => {
                   version="1.1"
                   xmlns="http://www.w3.org/2000/svg"
                   className="absolute top-3/4 overflow-visible -z-10"
-                >
-                  <line x1="-50" x2="250" stroke="orange" strokeWidth="2" />
-                </svg>
+                ></svg>
               </button>
               <button className="px-5 py-3 bg-gray-50 text-gray-600 font-semibold rounded-md border-2 border-gray-300 hover:bg-gray-100 transition-colors text-left">
                 Book 2: Specific Offences
@@ -149,7 +147,7 @@ const Penal = () => {
             </div>
 
             {/* Level 2: Parts for Book 1 */}
-            <div className="flex flex-col gap-4">
+            <div className="flex flex-col gap-12">
               <p className="text-gray-800 font-medium">Part 1: Criminal Law</p>
               <p className="text-gray-800 font-medium">Part 2: Punishments</p>
               <p className="text-gray-800 font-medium">
