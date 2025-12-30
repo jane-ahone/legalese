@@ -7,12 +7,24 @@ from rank_bm25 import BM25Okapi
 
 from ..models.section import Section
 
-nltk.download("punkt_tab")
+
+def _ensure_nltk_data() -> None:
+    """
+    Ensure NLTK punkt_tab data is available.
+    Downloads only if not already present to avoid network issues in production.
+    """
+    try:
+        nltk.data.find("tokenizers/punkt_tab")
+    except LookupError:
+        nltk.download("punkt_tab", quiet=True)
 
 
 class BM25Retriever:
     def __init__(self, sections: list[Section]):
         """Initialize the BM25Retriever"""
+        # Ensure NLTK data is available before tokenization
+        _ensure_nltk_data()
+        
         self.sections: list[Section] = sections
 
         # Tokenize all docs
