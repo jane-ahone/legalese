@@ -22,6 +22,7 @@ class TriRetriever:
         query: str,
         alpha: float = 0.75,
         top_k: int = 5,
+        num_candidates: int | None = None,
     ) -> list[tuple[Section, float]]:
         """
         Complete three-stage retrieval pipeline
@@ -30,12 +31,14 @@ class TriRetriever:
            query: Search query
            alpha: Weight for semantic search in hybrid stage
            top_k: Final number of results to return
+           num_candidates: Number of candidates to retrieve in hybrid stage (defaults to top_k * 2)
 
         Returns:
             List of (Section, score) tuples
         """
         # Stage 1: Hybrid retrieval
-        candidates = self.hybrid_retriever.search(query, alpha=alpha, top_k=top_k * 2)
+        candidate_count = num_candidates if num_candidates is not None else top_k * 2
+        candidates = self.hybrid_retriever.search(query, alpha=alpha, top_k=candidate_count)
 
         # Stage 2: Reranking
         if self.reranker and candidates:
