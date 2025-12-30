@@ -89,8 +89,9 @@
   }
   .routeTree {
     display: grid;
-    grid-template-columns: 1fr 1fr 1.25fr;
-    gap: 2rem;
+    grid-template-columns: auto auto 1.25fr;
+    gap: 3rem;
+    justify-items: center;
   }
 }
 

@@ -5,15 +5,14 @@ import styles from "./page.module.css";
 
 import Header from "@/components/organisms/layout/Headers/CategoryHeader/header";
 import { useState } from "react";
-import Link from "next/link";
 import clsx from "clsx";
 import Sidebar from "@/components/organisms/layout/Sidebar/Sidebar";
 
-interface SectionDataType {
-  title: string;
-  desc: string;
-  href: string;
-}
+// interface SectionDataType {
+//   title: string;
+//   desc: string;
+//   href: string;
+// }
 
 interface VersionHistoryType {
   version: string;
@@ -22,23 +21,23 @@ interface VersionHistoryType {
   current: boolean;
 }
 
-const data: SectionDataType[] = [
-  {
-    title: "Books",
-    desc: "The Cameroonian Penal Code is divided into two main Books. Book I sets out general provisions such as definitions, scope of application, types of penalties, rules on criminal responsibility, and procedural matters. Book II contains special provisions dealing with specific offences (crimes and misdemeanors) and their corresponding penalties.",
-    href: "/penal/book-1",
-  },
-  {
-    title: "Parts",
-    desc: "Each Book is subdivided into Parts. For example, in Book II (Special Provisions), the Parts group together broad categories of offences: offences against the State, against persons, against property, and against public order. ",
-    href: "/penal/book-1/part-1",
-  },
-  {
-    title: "Chapters",
-    desc: "Within each Part, the Code is further divided into Chapters. Each Chapter focuses on a narrower category of offences. For example, under offences against persons, there are Chapters on homicide, bodily harm, sexual offences, and family-related offences. Chapters provide a structured pathway down to individual sections (articles).",
-    href: "/penal/book-1/part-1/chapter-1",
-  },
-];
+// const data: SectionDataType[] = [
+//   {
+//     title: "Books",
+//     desc: "The Cameroonian Penal Code is divided into two main Books. Book I sets out general provisions such as definitions, scope of application, types of penalties, rules on criminal responsibility, and procedural matters. Book II contains special provisions dealing with specific offences (crimes and misdemeanors) and their corresponding penalties.",
+//     href: "/penal/book-1",
+//   },
+//   {
+//     title: "Parts",
+//     desc: "Each Book is subdivided into Parts. For example, in Book II (Special Provisions), the Parts group together broad categories of offences: offences against the State, against persons, against property, and against public order. ",
+//     href: "/penal/book-1/part-1",
+//   },
+//   {
+//     title: "Chapters",
+//     desc: "Within each Part, the Code is further divided into Chapters. Each Chapter focuses on a narrower category of offences. For example, under offences against persons, there are Chapters on homicide, bodily harm, sexual offences, and family-related offences. Chapters provide a structured pathway down to individual sections (articles).",
+//     href: "/penal/book-1/part-1/chapter-1",
+//   },
+// ];
 
 const versionHistory: VersionHistoryType[] = [
   {
@@ -78,18 +77,18 @@ const versionHistory: VersionHistoryType[] = [
   },
 ];
 
-const Section = ({ title, desc, href }: SectionDataType) => {
-  return (
-    <section className={styles.section} aria-labelledby="books-title">
-      <Link href={href}>
-        <h2 id="books-title" className={styles.sectionTitle}>
-          {title}
-        </h2>
-      </Link>
-      <p className={styles.sectionDesc}>{desc}</p>
-    </section>
-  );
-};
+// const Section = ({ title, desc, href }: SectionDataType) => {
+//   return (
+//     <section className={styles.section} aria-labelledby="books-title">
+//       <Link href={href}>
+//         <h2 id="books-title" className={styles.sectionTitle}>
+//           {title}
+//         </h2>
+//       </Link>
+//       <p className={styles.sectionDesc}>{desc}</p>
+//     </section>
+//   );
+// };
 
 const Penal = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -119,58 +118,96 @@ const Penal = () => {
         </header>
 
         <section className={styles.penal}>
-          {data.map((value, index) => (
-            <Section
-              key={index}
-              title={value.title}
-              desc={value.desc}
-              href={value.href}
-            />
-          ))}
-
+          <h2 className="text-center my-20 font-semibold">Organisation</h2>
           <div className={styles.routeTree}>
             {/* Level 1: Books */}
-            <div>
-              <p>Book 1: General Provisions</p>
-              <p>Book 2: Specific Offences</p>
+            <div className="justify-self-start flex flex-col gap-8">
+              <button className="relative  px-5 py-3 bg-amber-50  text-amber-900 font-semibold rounded-md border-2 border-amber-600 hover:bg-amber-100 transition-colors text-left shadow-sm">
+                Book 1: General Provisions
+                <svg
+                  width="200"
+                  height="5"
+                  version="1.1"
+                  xmlns="http://www.w3.org/2000/svg"
+                  className="absolute top-0 overflow-visible -z-10"
+                >
+                  <line x1="-50" x2="250" stroke="orange" strokeWidth="2" />
+                </svg>
+                <svg
+                  width="200"
+                  height="5"
+                  version="1.1"
+                  xmlns="http://www.w3.org/2000/svg"
+                  className="absolute top-3/4 overflow-visible -z-10"
+                >
+                  <line x1="-50" x2="250" stroke="orange" strokeWidth="2" />
+                </svg>
+              </button>
+              <button className="px-5 py-3 bg-gray-50 text-gray-600 font-semibold rounded-md border-2 border-gray-300 hover:bg-gray-100 transition-colors text-left">
+                Book 2: Specific Offences
+              </button>
             </div>
 
             {/* Level 2: Parts for Book 1 */}
-            <div>
-              <p>Part 1: Criminal Law</p>
-              <p>Part 2: Punishments</p>
-              <p>Part 3: Criminal Responsibility</p>
-              <p>Part 4: Circumstances Affecting Criminal Responsibility</p>
+            <div className="flex flex-col gap-4">
+              <p className="text-gray-800 font-medium">Part 1: Criminal Law</p>
+              <p className="text-gray-800 font-medium">Part 2: Punishments</p>
+              <p className="text-gray-800 font-medium">
+                Part 3: Criminal Responsibility
+              </p>
+              <p className="text-gray-800 font-medium">
+                Part 4: Circumstances Affecting Criminal Responsibility
+              </p>
             </div>
 
             {/* Level 3: Chapters under each Part of Book 1 */}
             <div className="flex flex-col gap-8">
               {/* Chapters for Part 1: Criminal Law */}
-              <div>
-                <p>Chapter 1: Application of Criminal Law</p>
-                <p>Chapter 2: Time and Place of Commission</p>
-                <p>Chapter 3: Classification of Offences</p>
+              <div className="flex flex-col gap-2">
+                <p className="text-gray-600 text-sm">
+                  Chapter 1: Application of Criminal Law
+                </p>
+                <p className="text-gray-600 text-sm">
+                  Chapter 2: Time and Place of Commission
+                </p>
+                <p className="text-gray-600 text-sm">
+                  Chapter 3: Classification of Offences
+                </p>
               </div>
 
               {/* Chapters for Part 2: Punishments */}
-              <div>
-                <p>Chapter 1: Principal Punishments</p>
-                <p>Chapter 2: Accessory Punishments</p>
-                <p>Chapter 3: Execution of Punishments</p>
+              <div className="flex flex-col gap-2">
+                <p className="text-gray-600 text-sm">
+                  Chapter 1: Principal Punishments
+                </p>
+                <p className="text-gray-600 text-sm">
+                  Chapter 2: Accessory Punishments
+                </p>
+                <p className="text-gray-600 text-sm">
+                  Chapter 3: Execution of Punishments
+                </p>
               </div>
 
               {/* Chapters for Part 3: Criminal Responsibility */}
-              <div>
-                <p>Chapter 1: General Principles</p>
-                <p>Chapter 2: Participation in Crime</p>
-                <p>Chapter 3: Attempt</p>
+              <div className="flex flex-col gap-2">
+                <p className="text-gray-600 text-sm">
+                  Chapter 1: General Principles
+                </p>
+                <p className="text-gray-600 text-sm">
+                  Chapter 2: Participation in Crime
+                </p>
+                <p className="text-gray-600 text-sm">Chapter 3: Attempt</p>
               </div>
 
               {/* Chapters for Part 4: Circumstances Affecting Criminal Responsibility */}
-              <div>
-                <p>Chapter 1: Justifications</p>
-                <p>Chapter 2: Excuses</p>
-                <p>Chapter 3: Aggravating and Mitigating Circumstances</p>
+              <div className="flex flex-col gap-2">
+                <p className="text-gray-600 text-sm">
+                  Chapter 1: Justifications
+                </p>
+                <p className="text-gray-600 text-sm">Chapter 2: Excuses</p>
+                <p className="text-gray-600 text-sm">
+                  Chapter 3: Aggravating and Mitigating Circumstances
+                </p>
               </div>
             </div>
           </div>
