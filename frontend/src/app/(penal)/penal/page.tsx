@@ -121,40 +121,104 @@ const Penal = () => {
           <h2 className="text-center my-20 font-semibold">Organisation</h2>
           <div className={styles.routeTree}>
             {/* Level 1: Books */}
-            <div className="justify-self-start flex flex-col gap-8">
+            <div className="flex flex-col gap-8 ">
               <button className="relative  px-5 py-3 bg-amber-50  text-amber-900 font-semibold rounded-md border-2 border-amber-600 hover:bg-amber-100 transition-colors text-left shadow-sm">
                 Book 1: General Provisions
-                <svg
-                  width="200"
-                  height="5"
-                  version="1.1"
-                  xmlns="http://www.w3.org/2000/svg"
-                  className="absolute top-0 overflow-visible -z-10"
-                >
-                  <line x1="-50" x2="250" stroke="orange" strokeWidth="2" />
-                </svg>
-                <svg
-                  width="200"
-                  height="5"
-                  version="1.1"
-                  xmlns="http://www.w3.org/2000/svg"
-                  className="absolute top-3/4 overflow-visible -z-10"
-                ></svg>
               </button>
               <button className="px-5 py-3 bg-gray-50 text-gray-600 font-semibold rounded-md border-2 border-gray-300 hover:bg-gray-100 transition-colors text-left">
                 Book 2: Specific Offences
               </button>
             </div>
 
+            <svg
+              className="absolute left-[220px] top-0 pointer-events-none -z-10"
+              width="320"
+              height="300"
+              style={{ overflow: "visible" }}
+            >
+              <path
+                d="M 0 24 C 120 24, 200 10, 310 10"
+                stroke="#666"
+                strokeWidth="2"
+                fill="none"
+                strokeLinecap="round"
+              />
+              <path
+                d="M 0 24 C 120 24, 200 85, 310 85"
+                stroke="#666"
+                strokeWidth="2"
+                fill="none"
+                strokeLinecap="round"
+              />
+              <path
+                d="M 0 24 C 120 24, 200 160, 310 160"
+                stroke="#666"
+                strokeWidth="2"
+                fill="none"
+                strokeLinecap="round"
+              />
+              <path
+                d="M 0 24 C 120 24, 200 235, 310 235"
+                stroke="#666"
+                strokeWidth="2"
+                fill="none"
+                strokeLinecap="round"
+              />
+            </svg>
+
+            <svg
+              className="absolute !hidden left-[220px] top-[80px] pointer-events-none -z-10"
+              width="320"
+              height="300"
+              style={{ overflow: "visible" }}
+            >
+              {/* Line to Part 1 */}
+              <path
+                d="M 0 24 C 100 24, 250 -65, 310 -65"
+                stroke="#666"
+                strokeWidth="2"
+                fill="none"
+                strokeLinecap="round"
+              />
+              {/* Line to Part 2 */}
+              <path
+                d="M 0 24 C 100 24, 250 10, 310 10"
+                stroke="#666"
+                strokeWidth="2"
+                fill="none"
+                strokeLinecap="round"
+              />
+              {/* Line to Part 3 */}
+              <path
+                d="M 0 24 C 100 24, 250 85, 310 85"
+                stroke="#666"
+                strokeWidth="2"
+                fill="none"
+                strokeLinecap="round"
+              />
+              {/* Line to Part 4 */}
+              <path
+                d="M 0 24 C 100 24, 250 160, 310 160"
+                stroke="#666"
+                strokeWidth="2"
+                fill="none"
+                strokeLinecap="round"
+              />
+            </svg>
             {/* Level 2: Parts for Book 1 */}
-            <div className="flex flex-col gap-12">
-              <p className="text-gray-800 font-medium">Part 1: Criminal Law</p>
-              <p className="text-gray-800 font-medium">Part 2: Punishments</p>
-              <p className="text-gray-800 font-medium">
-                Part 3: Criminal Responsibility
+            <div className="flex flex-col gap-12 bg-[#f9f9f9] relative z-20 ml-8">
+              <p className="text-gray-800 font-medium max-w-[400px] ">
+                Part 1: Criminal Law
               </p>
-              <p className="text-gray-800 font-medium">
-                Part 4: Circumstances Affecting Criminal Responsibility
+              <p className="text-gray-800 font-medium max-w-[400px]">
+                Part 2: Punishment and Preventions
+              </p>
+              <p className="text-gray-800 font-medium max-w-[400px]">
+                Part 3: Criminal Responsibilities of Natural Persons and
+                Corporate Bodies
+              </p>
+              <p className="text-gray-800 font-medium max-w-[400px]">
+                Part 4: State Laws
               </p>
             </div>
 
@@ -163,49 +227,69 @@ const Penal = () => {
               {/* Chapters for Part 1: Criminal Law */}
               <div className="flex flex-col gap-2">
                 <p className="text-gray-600 text-sm">
-                  Chapter 1: Application of Criminal Law
+                  Chapter 1: Preliminary Provisions
                 </p>
                 <p className="text-gray-600 text-sm">
-                  Chapter 2: Time and Place of Commission
+                  Chapter 2: Application of Criminal Law
                 </p>
                 <p className="text-gray-600 text-sm">
-                  Chapter 3: Classification of Offences
+                  Chapter 3: Application of Space
+                </p>
+                <p className="text-gray-600 text-sm">
+                  Chapter 3: Foreign Criminal Law and Judgements
                 </p>
               </div>
 
               {/* Chapters for Part 2: Punishments */}
               <div className="flex flex-col gap-2">
                 <p className="text-gray-600 text-sm">
-                  Chapter 1: Principal Punishments
+                  Chapter 1: Preliminary Provisions
                 </p>
                 <p className="text-gray-600 text-sm">
-                  Chapter 2: Accessory Punishments
+                  Chapter 2: Principal Penalties
                 </p>
                 <p className="text-gray-600 text-sm">
-                  Chapter 3: Execution of Punishments
+                  Chapter 3: Accessory Penalties
+                </p>
+                <p className="text-gray-600 text-sm">
+                  Chapter 4: Preventive Measures
+                </p>
+                <p className="text-gray-600 text-sm">Chapter 5: Recognizance</p>
+                <p className="text-gray-600 text-sm">
+                  Chapter 6: Concurrent and Consecutive Sentences
+                </p>
+                <p className="text-gray-600 text-sm">
+                  Chapter 7: Suspension and Remission of Sentence
+                </p>
+                <p className="text-gray-600 text-sm">
+                  Chapter 8: Expungement of Conviction
                 </p>
               </div>
 
               {/* Chapters for Part 3: Criminal Responsibility */}
               <div className="flex flex-col gap-2">
                 <p className="text-gray-600 text-sm">
-                  Chapter 1: General Principles
+                  Chapter 1: General Provisions
                 </p>
                 <p className="text-gray-600 text-sm">
-                  Chapter 2: Participation in Crime
+                  Chapter 2: Irresponsibility and Diminished Responsibility
                 </p>
-                <p className="text-gray-600 text-sm">Chapter 3: Attempt</p>
+                <p className="text-gray-600 text-sm">
+                  Chapter 3: Aggravation of Criminal Responsibility of Natural
+                  Persons and Corporate Bodies
+                </p>
+                <p className="text-gray-600 text-sm">
+                  Chapter 4:Mitigation and Selection of Sentence
+                </p>
+                <p className="text-gray-600 text-sm">
+                  Chapter 5:Attempt and Conspiracy
+                </p>
+                <p className="text-gray-600 text-sm">Chapter 6:Participation</p>
               </div>
 
               {/* Chapters for Part 4: Circumstances Affecting Criminal Responsibility */}
               <div className="flex flex-col gap-2">
-                <p className="text-gray-600 text-sm">
-                  Chapter 1: Justifications
-                </p>
-                <p className="text-gray-600 text-sm">Chapter 2: Excuses</p>
-                <p className="text-gray-600 text-sm">
-                  Chapter 3: Aggravating and Mitigating Circumstances
-                </p>
+                <p className="text-gray-600 text-sm">Chapter 1:</p>
               </div>
             </div>
           </div>
