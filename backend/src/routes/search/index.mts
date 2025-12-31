@@ -44,10 +44,13 @@ router.get(
       const vsResults = await vectorSearch(q);
 
       // Put the 2 results together and filter out the common ones
-      const combinedResult = reciprocalRankFusion(ftsResults, vsResults);
+      const combinedResult = reciprocalRankFusion(ftsResults, vsResults).slice(
+        0,
+        20
+      );
 
-      res.status(200).json({ fts: ftsResults });
-      // res.status(200).json({ fts: ftsResults, vs:vsResults, cb:combinedResult });
+      // res.status(200).json({ fts: ftsResults });
+      res.status(200).json({ cb: combinedResult });
     } catch (error) {
       if (error instanceof z.ZodError) {
         res.status(400).json(error.issues);

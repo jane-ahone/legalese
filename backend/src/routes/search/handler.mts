@@ -17,20 +17,28 @@ export async function fetchReferencedSections(
   // Recursive function to fetch section and its references
   async function fetchWithReferences(
     sectionNum: number,
-    rank: number
+    rank: number,
+    depth: number
   ): Promise<void> {
+    // Exit function after fetching twice
+    if (depth >= 3) {
+      return;
+    }
+
+    // Exit if reference has been fetched
     if (existingSections.has(sectionNum)) {
       return;
     }
 
     const response = await getSection(sectionNum);
+
     if (response === null) {
       return;
     }
 
     const responseWithRank: SearchResultWithRank = {
       ...response,
-      rank: rank,
+      rank: rank * (1 + depth * 0.15),
     };
 
     // Mark as processed and add to results
@@ -38,18 +46,18 @@ export async function fetchReferencedSections(
     newSections.push(responseWithRank);
 
     // Recursively fetch its references
-    if (response.lawReferences.length > 0) {
+    if (response.lawReferences && response.lawReferences.length > 0) {
       for (const reference of response.lawReferences) {
-        await fetchWithReferences(reference, rank);
+        await fetchWithReferences(reference, rank, depth + 1);
       }
     }
   }
 
   // Process all sections
   for (const section of sections) {
-    if (section.lawReferences.length > 0) {
+    if (section.lawReferences && section.lawReferences.length > 0) {
       for (const reference of section.lawReferences) {
-        await fetchWithReferences(reference, section.rank);
+        await fetchWithReferences(reference, section.rank, 1);
       }
     }
   }

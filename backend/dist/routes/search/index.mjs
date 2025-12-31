@@ -30,8 +30,9 @@ router.get("/", async (req, res) => {
         const ftsResults = await fullTextSearch({ q, filters }, res);
         const vsResults = await vectorSearch(q);
         // Put the 2 results together and filter out the common ones
-        const combinedResult = reciprocalRankFusion(ftsResults, vsResults);
-        res.status(200).json({ fts: ftsResults });
+        const combinedResult = reciprocalRankFusion(ftsResults, vsResults).slice(0, 20);
+        // res.status(200).json({ fts: ftsResults });
+        res.status(200).json({ cb: combinedResult });
     }
     catch (error) {
         if (error instanceof z.ZodError) {

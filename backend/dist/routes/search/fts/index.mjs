@@ -1,5 +1,5 @@
 import { filterParamsToString, prepareQuery } from "./handler.mjs";
-import { getFTSMatch, getFTSMatch2, } from "../../../db/queries/sections.js";
+import { getFTSMatch, } from "../../../db/queries/sections.js";
 import { fetchReferencedSections } from "../handler.mjs";
 /*
 
@@ -14,9 +14,8 @@ export async function fullTextSearch(searchInfo, res) {
         // Expand and convert to an OR FTS query
         const preparedQuery = await prepareQuery(q);
         const response = await getFTSMatch(preparedQuery, baseFilterQuery);
-        const response2 = await getFTSMatch2(preparedQuery, baseFilterQuery);
-        const referencedSections = await fetchReferencedSections(response2);
-        return response2.concat(referencedSections);
+        const referencedSections = await fetchReferencedSections(response);
+        return response.concat(referencedSections);
     }
     catch (err) {
         console.error(err);

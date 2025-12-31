@@ -1,37 +1,41 @@
 import { getSection, } from "../../db/queries/sections.js";
+import { EXCLUDED_WORDS, getSynonymns } from "../../db/queries/synonyms.js";
 export async function fetchReferencedSections(sections) {
     let newSections = [];
     const existingSections = new Set(sections.map((section) => section.sectionNum));
     // Recursive function to fetch section and its references
-    async function fetchWithReferences(sectionNum, rank) {
-        // Skip if already processed
+    async function fetchWithReferences(sectionNum, rank, depth) {
+        // Exit function after fetching twice
+        if (depth >= 3) {
+            return;
+        }
+        // Exit if reference has been fetched
         if (existingSections.has(sectionNum)) {
             return;
         }
-        // Fetch the section
         const response = await getSection(sectionNum);
         if (response === null) {
             return;
         }
         const responseWithRank = {
             ...response,
-            rank: rank,
+            rank: rank * (1 + depth * 0.15),
         };
         // Mark as processed and add to results
         existingSections.add(sectionNum);
         newSections.push(responseWithRank);
         // Recursively fetch its references
-        if (response.lawReferences.length > 0) {
+        if (response.lawReferences && response.lawReferences.length > 0) {
             for (const reference of response.lawReferences) {
-                await fetchWithReferences(reference, rank);
+                await fetchWithReferences(reference, rank, depth + 1);
             }
         }
     }
     // Process all sections
     for (const section of sections) {
-        if (section.lawReferences.length > 0) {
+        if (section.lawReferences && section.lawReferences.length > 0) {
             for (const reference of section.lawReferences) {
-                await fetchWithReferences(reference, section.rank);
+                await fetchWithReferences(reference, section.rank, 1);
             }
         }
     }
@@ -70,4 +74,43 @@ export function reciprocalRankFusion(fts, vs) {
     let combinedResult = Array.from(combineRetrievers(ftsRRF, vsRRF).values());
     combinedResult.sort((a, b) => b.rrf - a.rrf);
     return combinedResult;
+}
+// Title boosting
+function escapeRegex(str) {
+    return str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+export async function titleBoosting(query, fts) {
+    const queryWords = query
+        .trim()
+        .toLowerCase()
+        .split(/\s+/)
+        .filter((word) => word.length >= 2 && !EXCLUDED_WORDS.has(word));
+    // Expand with synonyms (await all at once)
+    const synonymPromises = queryWords.map((word) => getSynonymns(word));
+    const synonymResults = await Promise.all(synonymPromises);
+    const expandedTerms = new Set(queryWords);
+    for (const synonyms of synonymResults) {
+        if (synonyms) {
+            synonyms.forEach((syn) => expandedTerms.add(syn));
+        }
+    }
+    // Create regexes once
+    const termRegexes = Array.from(expandedTerms).map((term) => new RegExp(`\\b${escapeRegex(term)}\\b`, "i"));
+    // Apply boost
+    for (const section of fts) {
+        const titleLower = section.sectionTitle?.toLowerCase();
+        if (!titleLower)
+            continue;
+        let matchCount = 0;
+        for (const regex of termRegexes) {
+            if (regex.test(titleLower)) {
+                matchCount++;
+            }
+        }
+        if (matchCount > 0) {
+            section.rank = section.rank * (1 + matchCount * 0.5);
+            // 1 match: 1.5x, 2 matches: 2x, 3 matches: 2.5x, etc.
+        }
+    }
+    return fts;
 }
