@@ -1,7 +1,7 @@
 "use client";
 
 import styles from "../../[book]/page.module.css";
-import LinkCard from "@/components/molecules/LinkCard/LinkCard";
+import LinkCard from "@/components/patterns/PenalSectionSummaryCard";
 import { usePathname, useRouter } from "next/navigation";
 import { ChapterDataType, ContentCategories } from "@/types/types";
 

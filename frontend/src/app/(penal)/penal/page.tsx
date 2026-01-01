@@ -1,12 +1,13 @@
 "use client";
 
-import Card from "@/components/organisms/Card";
+import Card from "@/components/features/Card";
 import styles from "./page.module.css";
 
-import Header from "@/components/organisms/layout/Headers/CategoryHeader/header";
 import { useState } from "react";
 import clsx from "clsx";
-import Sidebar from "@/components/organisms/layout/Sidebar/Sidebar";
+import Header from "@/components/ui/layout/Header/CategoryHeader";
+import Sidebar from "@/components/ui/layout/Sidebar";
+import PenalTree from "@/components/features/penal/PenalTree";
 
 // interface SectionDataType {
 //   title: string;
@@ -110,189 +111,79 @@ const Penal = () => {
           />
         </div>
 
-        <header className={styles.header}>
-          <h1 className={styles.headerTitle}>Penal Code</h1>
-          <p className={styles.headerDesc}>
-            {`The Penal Code of Cameroon is the main law that explains what actions are considered crimes and what punishments apply. It is organized into sections that cover general rules and specific offences, like crimes against people, property, or public order. It helps everyone understand what the law allows or forbids, guides judges and lawyers in court, and protect the rights of citizens by making sure punishments are applied fairly and consistently.`}
-          </p>
-        </header>
+        <section className={styles.hero}>
+          {/* Scales of Justice SVG */}
+          <svg
+            className={styles.scalesDecoration}
+            viewBox="0 0 100 100"
+            fill="currentColor"
+          >
+            <path
+              d="M50 5v90M30 20h40M20 35a10 10 0 0020 0M60 35a10 10 0 0020 0M25 35v-15M75 35v-15"
+              stroke="white"
+              strokeWidth="2"
+              fill="none"
+            />
+          </svg>
 
-        <section className={styles.penal}>
-          <h2 className="text-center my-20 font-semibold">Organisation</h2>
-          <div className={styles.routeTree}>
-            {/* Level 1: Books */}
-            <div className="flex flex-col gap-8 ">
-              <button className="relative  px-5 py-3 bg-amber-50  text-amber-900 font-semibold rounded-md border-2 border-amber-600 hover:bg-amber-100 transition-colors text-left shadow-sm">
-                Book 1: General Provisions
-              </button>
-              <button className="px-5 py-3 bg-gray-50 text-gray-600 font-semibold rounded-md border-2 border-gray-300 hover:bg-gray-100 transition-colors text-left">
-                Book 2: Specific Offences
-              </button>
+          <div className={styles.heroContent}>
+            <div className={styles.badge}>
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+              >
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              </svg>
+              Republic of Cameroon
             </div>
 
-            <svg
-              className="absolute left-[220px] top-0 pointer-events-none -z-10"
-              width="320"
-              height="300"
-              style={{ overflow: "visible" }}
-            >
-              <path
-                d="M 0 24 C 120 24, 200 10, 310 10"
-                stroke="#666"
-                strokeWidth="2"
-                fill="none"
-                strokeLinecap="round"
-              />
-              <path
-                d="M 0 24 C 120 24, 200 85, 310 85"
-                stroke="#666"
-                strokeWidth="2"
-                fill="none"
-                strokeLinecap="round"
-              />
-              <path
-                d="M 0 24 C 120 24, 200 160, 310 160"
-                stroke="#666"
-                strokeWidth="2"
-                fill="none"
-                strokeLinecap="round"
-              />
-              <path
-                d="M 0 24 C 120 24, 200 235, 310 235"
-                stroke="#666"
-                strokeWidth="2"
-                fill="none"
-                strokeLinecap="round"
-              />
-            </svg>
+            <h1 className={styles.heroTitle}>
+              <span>Official Legal Documentation</span>
+              Penal Code
+            </h1>
 
-            <svg
-              className="absolute !hidden left-[220px] top-[80px] pointer-events-none -z-10"
-              width="320"
-              height="300"
-              style={{ overflow: "visible" }}
-            >
-              {/* Line to Part 1 */}
-              <path
-                d="M 0 24 C 100 24, 250 -65, 310 -65"
-                stroke="#666"
-                strokeWidth="2"
-                fill="none"
-                strokeLinecap="round"
-              />
-              {/* Line to Part 2 */}
-              <path
-                d="M 0 24 C 100 24, 250 10, 310 10"
-                stroke="#666"
-                strokeWidth="2"
-                fill="none"
-                strokeLinecap="round"
-              />
-              {/* Line to Part 3 */}
-              <path
-                d="M 0 24 C 100 24, 250 85, 310 85"
-                stroke="#666"
-                strokeWidth="2"
-                fill="none"
-                strokeLinecap="round"
-              />
-              {/* Line to Part 4 */}
-              <path
-                d="M 0 24 C 100 24, 250 160, 310 160"
-                stroke="#666"
-                strokeWidth="2"
-                fill="none"
-                strokeLinecap="round"
-              />
-            </svg>
-            {/* Level 2: Parts for Book 1 */}
-            <div className="flex flex-col gap-12 bg-[#f9f9f9] relative z-20 ml-8">
-              <p className="text-gray-800 font-medium max-w-[400px] ">
-                Part 1: Criminal Law
-              </p>
-              <p className="text-gray-800 font-medium max-w-[400px]">
-                Part 2: Punishment and Preventions
-              </p>
-              <p className="text-gray-800 font-medium max-w-[400px]">
-                Part 3: Criminal Responsibilities of Natural Persons and
-                Corporate Bodies
-              </p>
-              <p className="text-gray-800 font-medium max-w-[400px]">
-                Part 4: State Laws
-              </p>
-            </div>
+            <p className={styles.heroDescription}>
+              The comprehensive criminal law framework of Cameroon, defining
+              offences against persons, property, and public order—guiding
+              judicial interpretation and ensuring fair, consistent application
+              of justice.
+            </p>
 
-            {/* Level 3: Chapters under each Part of Book 1 */}
-            <div className="flex flex-col gap-8">
-              {/* Chapters for Part 1: Criminal Law */}
-              <div className="flex flex-col gap-2">
-                <p className="text-gray-600 text-sm">
-                  Chapter 1: Preliminary Provisions
-                </p>
-                <p className="text-gray-600 text-sm">
-                  Chapter 2: Application of Criminal Law
-                </p>
-                <p className="text-gray-600 text-sm">
-                  Chapter 3: Application of Space
-                </p>
-                <p className="text-gray-600 text-sm">
-                  Chapter 3: Foreign Criminal Law and Judgements
-                </p>
+            <div className={styles.heroStats}>
+              <div className={styles.stat}>
+                <div className={styles.statValue}>2</div>
+                <div className={styles.statLabel}>Books</div>
               </div>
 
-              {/* Chapters for Part 2: Punishments */}
-              <div className="flex flex-col gap-2">
-                <p className="text-gray-600 text-sm">
-                  Chapter 1: Preliminary Provisions
-                </p>
-                <p className="text-gray-600 text-sm">
-                  Chapter 2: Principal Penalties
-                </p>
-                <p className="text-gray-600 text-sm">
-                  Chapter 3: Accessory Penalties
-                </p>
-                <p className="text-gray-600 text-sm">
-                  Chapter 4: Preventive Measures
-                </p>
-                <p className="text-gray-600 text-sm">Chapter 5: Recognizance</p>
-                <p className="text-gray-600 text-sm">
-                  Chapter 6: Concurrent and Consecutive Sentences
-                </p>
-                <p className="text-gray-600 text-sm">
-                  Chapter 7: Suspension and Remission of Sentence
-                </p>
-                <p className="text-gray-600 text-sm">
-                  Chapter 8: Expungement of Conviction
-                </p>
+              <div className={styles.statDivider}></div>
+
+              <div className={styles.stat}>
+                <div className={styles.statValue}>370+</div>
+                <div className={styles.statLabel}>Articles</div>
               </div>
 
-              {/* Chapters for Part 3: Criminal Responsibility */}
-              <div className="flex flex-col gap-2">
-                <p className="text-gray-600 text-sm">
-                  Chapter 1: General Provisions
-                </p>
-                <p className="text-gray-600 text-sm">
-                  Chapter 2: Irresponsibility and Diminished Responsibility
-                </p>
-                <p className="text-gray-600 text-sm">
-                  Chapter 3: Aggravation of Criminal Responsibility of Natural
-                  Persons and Corporate Bodies
-                </p>
-                <p className="text-gray-600 text-sm">
-                  Chapter 4:Mitigation and Selection of Sentence
-                </p>
-                <p className="text-gray-600 text-sm">
-                  Chapter 5:Attempt and Conspiracy
-                </p>
-                <p className="text-gray-600 text-sm">Chapter 6:Participation</p>
-              </div>
+              <div className={styles.statDivider}></div>
 
-              {/* Chapters for Part 4: Circumstances Affecting Criminal Responsibility */}
-              <div className="flex flex-col gap-2">
-                <p className="text-gray-600 text-sm">Chapter 1:</p>
+              <div className={styles.stat}>
+                <div className={styles.statValue}>2016</div>
+                <div className={styles.statLabel}>Enacted</div>
               </div>
             </div>
           </div>
+
+          {/* Cameroon flag accent */}
+          <div className={styles.flagAccent}>
+            <div className={styles.flagGreen}></div>
+            <div className={styles.flagRed}></div>
+            <div className={styles.flagYellow}></div>
+          </div>
+        </section>
+
+        <section className={styles.penal}>
+          <h2 className="text-center my-20 font-semibold">Organisation</h2>
+          <PenalTree />
           <section className="py-20 bg-gray-100">
             <div className="container mx-auto px-6">
               <h2 className="text-4xl md:text-5xl font-serif font-bold text-left mb-12">

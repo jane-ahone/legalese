@@ -1,7 +1,7 @@
 "use client";
 
 import styles from "./page.module.css";
-import LinkCard from "@/components/molecules/LinkCard/LinkCard";
+import LinkCard from "@/components/patterns/PenalSectionSummaryCard";
 import { use } from "react";
 import { useRouter } from "next/navigation";
 import { ChapterDataType, ContentCategories } from "@/types/types";
@@ -86,10 +86,10 @@ const page = ({ params }: { params: Promise<{ book: string }> }) => {
       <p className={styles.bookTitle}>
         Book {selectedBook}: {bookParts[selectedBook - 1].title}
       </p>
-      <p className={styles.bookContent}>{bookParts[selectedBook-1].desc}</p>
+      <p className={styles.bookContent}>{bookParts[selectedBook - 1].desc}</p>
 
       <section className={styles.cardSection}>
-        {bookParts[selectedBook-1].parts.map((data, index) => (
+        {bookParts[selectedBook - 1].parts.map((data, index) => (
           <LinkCard
             key={index}
             type={ContentCategories.PARTS}

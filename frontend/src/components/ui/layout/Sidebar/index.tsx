@@ -1,7 +1,7 @@
 "use client";
 
-import { ChevronRight, X } from "@/icons";
-import styles from "./sidebarmain.module.css";
+import { ChevronRight, X } from "@/components/ui/Icon";
+import styles from "./style.module.css";
 import data from "@/data/data.json";
 import { Dispatch, JSX, SetStateAction, useEffect, useState } from "react";
 import { toSentenceCase } from "@/utils/toSentenceCase";

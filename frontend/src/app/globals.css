@@ -9,6 +9,15 @@
   --app-brown: #1c1616;
   --app-cream: #edece7;
   --app-grey: #8a8a8a;
+  --bg-dark: #0e0b0b;
+  --bg-card: #f8f6f2;
+  --gold: #c9a962;
+  --gold-light: #e8d5a3;
+  --text-dark: #1a1a1f;
+  --text-muted: #5a5a5f;
+  --green-cameroon: #007a33;
+  --red-cameroon: #ce1126;
+  --yellow-cameroon: #fcd116;
 }
 
 @theme inline {

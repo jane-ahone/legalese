@@ -1,10 +1,10 @@
-import { ChevronDown, Menu } from "@/icons";
-import styles from "./header.module.css";
+import { ChevronDown, Menu } from "@/components/ui/Icon";
+import styles from "./style.module.css";
 import { useState } from "react";
 import Link from "next/link";
 import clsx from "clsx";
 import { BotMessageSquareIcon, Search } from "lucide-react";
-import SearchModal from "@/components/modals/searchModal";
+import SearchModal from "@/components/ui/Modal/SearchModal";
 
 const Header = () => {
   const [isSearchBarOpen, setIsSearchBarOpen] = useState(false);

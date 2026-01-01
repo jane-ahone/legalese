@@ -1,8 +1,8 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { ExternalLink } from "@/icons";
-import styles from "./LinkCard.module.css";
+import { ExternalLink } from "@/components/ui/Icon";
+import styles from "./style.module.css";
 import { ContentCategories } from "@/types/types";
 import Link from "next/link";
 

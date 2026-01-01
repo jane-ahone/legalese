@@ -2,14 +2,10 @@
 import Link from "next/link";
 import clsx from "clsx";
 import { useState, useEffect } from "react";
-import styles from "./header.module.css";
-import SearchModal from "@/components/modals/searchModal";
-import {
-  BotMessageSquareIcon,
-  ChevronDown,
-  Search,
-} from "lucide-react";
-import { Menu } from "@/icons";
+import styles from "./style.module.css";
+import SearchModal from "@/components/ui/Modal/SearchModal";
+import { BotMessageSquareIcon, ChevronDown, Search } from "lucide-react";
+import { Menu } from "@/components/ui/Icon";
 
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);

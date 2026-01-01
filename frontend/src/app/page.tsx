@@ -1,18 +1,9 @@
 import Image from "next/image";
 import styles from "./page.module.css";
 import Link from "next/link";
-import DescriptionCards from "@/components/templates/descriptionCard";
-import Header from "@/components/organisms/layout/Headers/HeaderLanding/Header";
 import { ChevronRight, ChevronRightCircle, Plus } from "lucide-react";
 import clsx from "clsx";
-
-const appFeatures = [
-  {
-    title: "Browse by Category",
-    subtitle: " Organized Like the Official Code",
-    desc: "All sections arranged exactly as they appear in the official penal code, from preliminary provisions to specific offenses.",
-  },
-];
+import Header from "@/components/ui/layout/Header/HeaderLanding";
 
 export default function Home() {
   return (
@@ -195,12 +186,12 @@ export default function Home() {
           </section>
         </section>
 
-        {/* Description section */}
         {/* Frequently asked questions */}
 
-        <DescriptionCards data={appFeatures} />
-
-    
+        <h2 id={`card-title`} className={styles.title}>
+          &quot;Neither ignorance of the law nor motive shall be material to
+          criminal responsibility.&#34; - Section 75, Cameroon Penal Code
+        </h2>
       </main>
     </>
   );
