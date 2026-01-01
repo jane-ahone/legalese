@@ -2,3 +2,6 @@ node_modules
 ./db/connectDb.mjs
 .env
 drizzle
+__pycache__
+*.pyc
+*.pyo
