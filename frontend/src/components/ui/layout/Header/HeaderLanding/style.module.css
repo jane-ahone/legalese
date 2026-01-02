@@ -149,7 +149,7 @@
 }
 
 /* Desktop (1025px+) */
-@media (min-width: 1000px) {
+@media (min-width: 1024px) {
   .header {
     gap: 3rem;
     padding: 1.5rem 2rem;

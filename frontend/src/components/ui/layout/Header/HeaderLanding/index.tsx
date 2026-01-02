@@ -4,12 +4,14 @@ import clsx from "clsx";
 import { useState, useEffect } from "react";
 import styles from "./style.module.css";
 import SearchModal from "@/components/ui/Modal/SearchModal";
-import { BotMessageSquareIcon, ChevronDown, Search } from "lucide-react";
+import { BotMessageSquareIcon, Search, X } from "lucide-react";
 import { Menu } from "@/components/ui/Icon";
+import HeaderMenu from "./sidebar";
 
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [isSearchBarOpen, setIsSearchBarOpen] = useState(false);
+  const [isHeaderMenuOpen, setIsHeaderMenuOpen] = useState(false);
 
   console.log(isSearchBarOpen);
 
@@ -39,17 +41,56 @@ export default function Header() {
   };
 
   return (
-    <header className={clsx(styles.header, { [styles.scrolled]: scrolled })}>
+    <header
+      className={clsx(styles.header, {
+        [styles.scrolled]: scrolled || isHeaderMenuOpen,
+      })}
+    >
       {/* Mobile */}
 
-      <div className="flex justify-between w-full items-center lg:hidden">
+      <div className="flex justify-between w-full relative items-center md:hidden">
+        <h1 className={styles.logo}>
+          <Link href="/">Legalese</Link>
+        </h1>
+        <span className="flex items-center gap-3 sm:gap-4">
+          <ul className={styles.searchCntr}>
+            <Search width={14} onClick={toggleSearchBar} color="white" />
+          </ul>
+
+          <ul className={clsx(styles.askAICntr)}>
+            <BotMessageSquareIcon width={14} />
+          </ul>
+
+          <span className="flex items-center">
+            {!isHeaderMenuOpen ? (
+              // Menu Butoon
+              <div onClick={() => setIsHeaderMenuOpen(true)}>
+                <Menu width={20} className={styles.menuButton} />
+              </div>
+            ) : (
+              // Exit button
+              <div onClick={() => setIsHeaderMenuOpen(false)}>
+                <X width={20} className={styles.menuButton} />
+              </div>
+            )}
+          </span>
+        </span>
+
+        {isSearchBarOpen && (
+          <SearchModal setIsSearchBarOpen={setIsSearchBarOpen} />
+        )}
+      </div>
+      {isHeaderMenuOpen && <HeaderMenu />}
+
+      {/* Tablet */}
+
+      <div className="hidden md:flex justify-between w-full items-center lg:hidden">
         <span className="flex items-center">
           <Menu width={20} className={styles.menuButton} />
           <span className={clsx("ml-4 hidden sm:inline", styles.menuText)}>
             Menu
           </span>
         </span>
-
         <h1 className={styles.logo}>
           <Link href="/">Legalese</Link>
         </h1>
@@ -79,17 +120,14 @@ export default function Header() {
           <ul className="flex items-center gap-10 text-sm">
             <li className={styles.linkItems}>
               <span className={styles.linkName}>Penal Code</span>
-              <ChevronDown width={18} />
             </li>
 
             <li>
               <span className={styles.linkName}>Constitution</span>
-              <ChevronDown width={18} />
             </li>
 
             <li>
               <span className={styles.linkName}>Labour Code</span>
-              <ChevronDown width={18} />
             </li>
           </ul>
         </nav>

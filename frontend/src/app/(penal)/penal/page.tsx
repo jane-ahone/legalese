@@ -91,13 +91,36 @@ const versionHistory: VersionHistoryType[] = [
 //   );
 // };
 
+const cardContent = [
+  {
+    title: "Basic Law Concepts",
+    subtitle:
+      "Understand cocnepts such as recidivism, how the loaw defines different offences...",
+  },
+  {
+    title: "Death Penalty",
+    subtitle: "Understand the things that can send you to death penalty.",
+  },
+  {
+    title: "Aggravation",
+    subtitle: "Understand the things that can make sentences worse.",
+  },
+  {
+    title: "Mitigation",
+    subtitle: "Understand the things that can make sentences easier.",
+  },
+  {
+    title: "A Begineer's Guide to Imprisonment",
+    subtitle: "Everything you need to know about prison terms.",
+  },
+];
+
 const Penal = () => {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
     <>
       <Header />
-
       <PenalTree />
       <main className={styles.penalContainer}>
         <div
@@ -113,88 +136,20 @@ const Penal = () => {
           />
         </div>
 
-        <section className={styles.hero}>
-          {/* Scales of Justice SVG */}
-          <svg
-            className={styles.scalesDecoration}
-            viewBox="0 0 100 100"
-            fill="currentColor"
-          >
-            <path
-              d="M50 5v90M30 20h40M20 35a10 10 0 0020 0M60 35a10 10 0 0020 0M25 35v-15M75 35v-15"
-              stroke="white"
-              strokeWidth="2"
-              fill="none"
-            />
-          </svg>
-
-          <div className={styles.heroContent}>
-            <div className={styles.badge}>
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-              >
-                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-              </svg>
-              Republic of Cameroon
-            </div>
-
-            <h1 className={styles.heroTitle}>
-              <span>Official Legal Documentation</span>
-              Penal Code
-            </h1>
-
-            <p className={styles.heroDescription}>
-              The comprehensive criminal law framework of Cameroon, defining
-              offences against persons, property, and public order—guiding
-              judicial interpretation and ensuring fair, consistent application
-              of justice.
-            </p>
-
-            <div className={styles.heroStats}>
-              <div className={styles.stat}>
-                <div className={styles.statValue}>2</div>
-                <div className={styles.statLabel}>Books</div>
-              </div>
-
-              <div className={styles.statDivider}></div>
-
-              <div className={styles.stat}>
-                <div className={styles.statValue}>370+</div>
-                <div className={styles.statLabel}>Articles</div>
-              </div>
-
-              <div className={styles.statDivider}></div>
-
-              <div className={styles.stat}>
-                <div className={styles.statValue}>2016</div>
-                <div className={styles.statLabel}>Enacted</div>
-              </div>
-            </div>
-          </div>
-
-          {/* Cameroon flag accent */}
-          <div className={styles.flagAccent}>
-            <div className={styles.flagGreen}></div>
-            <div className={styles.flagRed}></div>
-            <div className={styles.flagYellow}></div>
-          </div>
-        </section>
-
         <section className={styles.penal}>
-          <h2 className="text-center my-20 font-semibold">Organisation</h2>
           <section className="py-20 bg-gray-100">
             <div className="container mx-auto px-6">
               <h2 className="text-4xl md:text-5xl font-serif font-bold text-left mb-12">
                 Popular Sections
               </h2>
               <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-                <Card />
-                <Card />
-                <Card />
-                <Card />
+                {cardContent.map((content, index) => (
+                  <Card
+                    key={index}
+                    title={content.title}
+                    description={content.subtitle}
+                  />
+                ))}
               </div>
             </div>
           </section>

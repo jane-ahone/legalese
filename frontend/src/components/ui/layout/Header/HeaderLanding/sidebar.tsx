@@ -1,0 +1,109 @@
+import Link from "next/link";
+import React, { useState } from "react";
+
+interface NavItem {
+  id: string;
+  label: string;
+  icon?: string;
+  hasDropdown?: boolean;
+  isLink?: boolean;
+}
+
+export default function HeaderMenu() {
+  const [openDropdowns, setOpenDropdowns] = useState<Set<string>>(new Set());
+
+  const navItems: NavItem[] = [
+    { id: "penal", label: "Penal Code", icon: "🎓", hasDropdown: true },
+    { id: "constitution", label: "Constitution", hasDropdown: true },
+    { id: "labour", label: "Labour Code", hasDropdown: true },
+    { id: "cybersecurity", label: "Cybersecurity Code", hasDropdown: true },
+  ];
+
+  const toggleDropdown = (id: string) => {
+    const newOpenDropdowns = new Set(openDropdowns);
+    if (newOpenDropdowns.has(id)) {
+      newOpenDropdowns.delete(id);
+    } else {
+      newOpenDropdowns.add(id);
+    }
+    setOpenDropdowns(newOpenDropdowns);
+  };
+
+  return (
+    <nav
+      className="w-full absolute top-full h-screen left-0 bg-[#1b1b1b] text-white"
+      role="navigation"
+      aria-label="Side navigation"
+    >
+      <ul>
+        {navItems.map((item, index) => (
+          <li
+            key={item.id}
+            className={`${
+              index !== navItems.length - 1 && index !== navItems.length - 2
+                ? "border-b border-gray-700"
+                : ""
+            }`}
+          >
+            {item.isLink ? (
+              <Link
+                href={`/${item.id}`}
+                className="flex items-center justify-between px-6 py-4
+                hover:bg-[#252525] transition-colors duration-200 text-white
+                no-underline"
+              >
+                <span className="text-base sm:text-lg font-normal">
+                  {item.label}
+                </span>
+              </Link>
+            ) : (
+              <button
+                onClick={() => item.hasDropdown && toggleDropdown(item.id)}
+                className="w-full flex items-center justify-between px-6 py-4 hover:bg-[#252525] transition-colors duration-200 text-left bg-transparent border-none cursor-pointer"
+                aria-expanded={openDropdowns.has(item.id)}
+                aria-controls={`${item.id}-submenu`}
+              >
+                <span className="text-base sm:text-lg font-normal flex items-center gap-2">
+                  {item.label}
+                  {item.icon && <span aria-hidden="true">{item.icon}</span>}
+                </span>
+                {item.hasDropdown && (
+                  <svg
+                    className={`w-4 h-4 transition-transform duration-200 ${
+                      openDropdowns.has(item.id) ? "rotate-180" : ""
+                    }`}
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M19 9l-7 7-7-7"
+                    />
+                  </svg>
+                )}
+              </button>
+            )}
+
+            {/* Dropdown content placeholder */}
+            {item.hasDropdown && openDropdowns.has(item.id) && (
+              <div
+                id={`${item.id}-submenu`}
+                className="bg-[#0d0d0d] px-6 py-4 border-t border-gray-800"
+                role="region"
+                aria-label={`${item.label} submenu`}
+              >
+                <p className="text-gray-400 text-sm">
+                  {item.label} content goes here
+                </p>
+              </div>
+            )}
+          </li>
+        ))}
+      </ul>
+    </nav>
+  );
+}
