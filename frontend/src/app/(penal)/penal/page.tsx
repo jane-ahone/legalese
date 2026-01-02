@@ -97,6 +97,8 @@ const Penal = () => {
   return (
     <>
       <Header />
+
+      <PenalTree />
       <main className={styles.penalContainer}>
         <div
           id="sidebar-modal"
@@ -183,7 +185,6 @@ const Penal = () => {
 
         <section className={styles.penal}>
           <h2 className="text-center my-20 font-semibold">Organisation</h2>
-          <PenalTree />
           <section className="py-20 bg-gray-100">
             <div className="container mx-auto px-6">
               <h2 className="text-4xl md:text-5xl font-serif font-bold text-left mb-12">

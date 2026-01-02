@@ -7,7 +7,7 @@ type PartOptionsBook2 = "part1" | "part2" | "part3" | "part4" | "part5";
 
 interface PartContentType {
   title: string;
-  subtitle?: string; // Make subtitle optional
+  subtitle?: string;
   chapters: string[];
 }
 
@@ -77,7 +77,8 @@ const data: BookType = {
     title: "Book 2: Specific Offences",
     parts: {
       part1: {
-        title: "Part 1: Felonies and Misdeameanours Against the State",
+        title: "Part 1: Felonies and Misdeameanours ",
+        subtitle: "against the State",
         chapters: [
           "Chapter 1: The Security of the State",
           "Chapter 2: Offences Against the Constitution",
@@ -87,8 +88,8 @@ const data: BookType = {
         ],
       },
       part2: {
-        title:
-          "Part 2: Felonies and Misdeameanours Against the General Interest",
+        title: "Part 2: Felonies and Misdeameanours ",
+        subtitle: "against the General Interest",
         chapters: [
           "Chapter 1: Public Safety",
           "Chapter 2: Offences Against Public Peace",
@@ -99,7 +100,8 @@ const data: BookType = {
         ],
       },
       part3: {
-        title: "Part 3: Felonies and Misdeameanours Against Private Interest",
+        title: "Part 3: Felonies and Misdeameanours ",
+        subtitle: "against Private Interest",
         chapters: [
           "Chapter 1: The Person",
           "Chapter 2: Private Liberty and Tranquility",
@@ -122,16 +124,22 @@ const data: BookType = {
 
 const PenalTree = () => {
   const [selectedBook, setSelectedBook] = useState<BookOptions>("book1");
-  const [selectedPart, setSelectedPart] = useState("part1");
-  const [hoveredChapter, setHoveredChapter] = useState(null);
+  const [selectedPart, setSelectedPart] = useState<string>("part1");
+  const [hoveredChapter, setHoveredChapter] = useState<number | null>(null);
 
   const currentBook = data[selectedBook];
   const currentPart =
-    currentBook.parts[selectedPart] ?? Object.values(currentBook.parts)[0];
+    currentBook.parts[selectedPart as PartOptionsBook1] ??
+    Object.values(currentBook.parts)[0];
   const partKeys = Object.keys(currentBook.parts);
 
   // SVG Path generator for curved connections
-  const generatePath = (startX, startY, endX, endY, index, total) => {
+  const generatePath = (
+    startX: number,
+    startY: number,
+    endX: number,
+    endY: number
+  ) => {
     const controlOffset = 60;
     const midX = startX + (endX - startX) * 0.5;
     return `M ${startX} ${startY} C ${
@@ -159,7 +167,7 @@ const PenalTree = () => {
             <button
               key={bookKey}
               onClick={() => {
-                setSelectedBook(bookKey);
+                setSelectedBook(bookKey as BookOptions);
                 setSelectedPart(Object.keys(book.parts)[0]);
               }}
               className={`${styles.bookButton} ${
@@ -188,14 +196,15 @@ const PenalTree = () => {
         </div>
 
         {/* Connection SVG - Books to Parts */}
-        <svg width="100" height="300" className={styles.connectionSvgBooks}>
+        <svg width="100" height="410" className={styles.connectionSvgBooks}>
           {partKeys.map((_, index) => {
-            const startY = selectedBook === "book1" ? 40 : 120;
-            const endY = 30 + index * 65;
+            const startY = selectedBook === "book1" ? 40 : 142;
+            const endY =
+              selectedBook === "book1" ? 30 + index * 85 : 30 + index * 95;
             return (
               <path
                 key={index}
-                d={generatePath(0, startY, 100, endY, index, partKeys.length)}
+                d={generatePath(0, startY, 100, endY)}
                 fill="none"
                 stroke="url(#goldGradient)"
                 strokeWidth="1.5"
@@ -259,7 +268,27 @@ const PenalTree = () => {
           {currentPart.chapters.map((_, index) => {
             const partIndex = partKeys.indexOf(selectedPart);
             const startY = 30 + partIndex * 65 + 20;
-            const endY = 24 + index * 48;
+            let endY;
+
+            switch (partIndex) {
+              case 0:
+                endY = 24 + index * 48;
+                break;
+
+              case 1:
+                endY = 24 + index * 51;
+                break;
+              case 2:
+                endY = 24 + index * 58;
+                break;
+              case 3:
+                endY = 24 + index * 48;
+                break;
+
+              default:
+                endY = 24 + index * 48;
+            }
+
             return (
               <path
                 key={index}
