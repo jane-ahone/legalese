@@ -1,6 +1,5 @@
 "use client";
-import SidebarMain from "@/components/organisms/layout/Sidebar/Sidebar";
-import Header from "@/components/organisms/layout/Headers/CategoryHeader/header";
+import Header from "@/components/ui/layout/Header/CategoryHeader";
 import { useState, useEffect } from "react";
 
 export default function SidebarLayout({
@@ -38,7 +37,7 @@ export default function SidebarLayout({
 
   return (
     <div className="px-6 pt-6">
-      <Header IsMenuPresentOnDesktop={false} setIsOpen={setIsSidebarOpen} />
+      <Header />
 
       {/* Mobile Overlay */}
       {isSidebarOpen && (
@@ -49,10 +48,10 @@ export default function SidebarLayout({
       )}
 
       <main className="md:grid grid-cols-[0.4fr_1fr] md:min-h-screen">
-        <SidebarMain
+        {/*    <SidebarMain
           isOpen={isSidebarOpen}
           onClose={() => setIsSidebarOpen(false)}
-        />
+        / */}
         <div className="md:ml-0">{children}</div>
       </main>
     </div>

@@ -13,7 +13,7 @@ import {
   legislation,
   parts,
 } from "@/data/constants";
-import Header from "@/components/organisms/layout/Headers/CategoryHeader/header";
+import Header from "@/components/ui/layout/Header/CategoryHeader";
 
 const mockResults = [
   {
@@ -97,7 +97,6 @@ const mockResults = [
 ];
 
 export default function LegalSearchPage() {
-  const [test, setTest] = useState(false);
   const [isSidebarVisible, setIsSidebarVisible] = useState(true);
   const [filters, setFilters] = useState(initialFilterState);
   const [searchQuery, setSearchQuery] = useState("assault");
@@ -120,8 +119,6 @@ export default function LegalSearchPage() {
       [section]: !prev[section],
     }));
   };
-
-  console.log(test);
 
   // Pagination logic
   const itemsPerPage = 9;
@@ -151,7 +148,7 @@ export default function LegalSearchPage() {
 
   return (
     <div style={{ padding: "2rem" }}>
-      <Header setIsOpen={setTest} className={styles.modifyHeader} />
+      <Header />
       <div className={styles.container}>
         {/* Sidebar with Filters */}
 

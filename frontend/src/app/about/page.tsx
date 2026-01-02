@@ -1,4 +1,4 @@
-import Header from "@/components/organisms/layout/Headers/HeaderLanding/Header";
+import Header from "@/components/ui/layout/Header/HeaderLanding";
 import styles from "./about.module.css";
 
 export default function About() {
