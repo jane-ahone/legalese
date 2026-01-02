@@ -8,12 +8,42 @@ import { BotMessageSquareIcon, Search, X } from "lucide-react";
 import { Menu } from "@/components/ui/Icon";
 import HeaderMenu from "./sidebar";
 
-export default function Header() {
+interface NavItem {
+  id: string;
+  label: string;
+  icon?: string;
+  hasDropdown?: boolean;
+  isLink?: boolean;
+}
+interface HeaderProps {
+  options?: NavItem[];
+  isHeaderFixed?: boolean;
+}
+
+const defaultHeaderOptions: NavItem[] = [
+  { id: "", label: "Penal Code", isLink: true },
+  { id: "", label: "Labour Code", isLink: true },
+  { id: "", label: "Constitution ", isLink: true },
+];
+
+export default function Header({
+  options = defaultHeaderOptions,
+  isHeaderFixed = false,
+}: HeaderProps) {
   const [scrolled, setScrolled] = useState(false);
   const [isSearchBarOpen, setIsSearchBarOpen] = useState(false);
   const [isHeaderMenuOpen, setIsHeaderMenuOpen] = useState(false);
+  const [openDropdowns, setOpenDropdowns] = useState<Set<string>>(new Set());
 
-  console.log(isSearchBarOpen);
+  const toggleDropdown = (id: string) => {
+    const newOpenDropdowns = new Set(openDropdowns);
+    if (newOpenDropdowns.has(id)) {
+      newOpenDropdowns.delete(id);
+    } else {
+      newOpenDropdowns.add(id);
+    }
+    setOpenDropdowns(newOpenDropdowns);
+  };
 
   // useEffect(() => {
   //   const body = document.querySelector("body");
@@ -44,6 +74,7 @@ export default function Header() {
     <header
       className={clsx(styles.header, {
         [styles.scrolled]: scrolled || isHeaderMenuOpen,
+        "!relative !bg-[#0e0b0b]": !isHeaderFixed,
       })}
     >
       {/* Mobile */}
@@ -80,7 +111,7 @@ export default function Header() {
           <SearchModal setIsSearchBarOpen={setIsSearchBarOpen} />
         )}
       </div>
-      {isHeaderMenuOpen && <HeaderMenu />}
+      {isHeaderMenuOpen && <HeaderMenu navItems={options} />}
 
       {/* Tablet */}
 
@@ -117,24 +148,52 @@ export default function Header() {
             <Link href="/">Legalese</Link>
           </h1>
 
-          <ul className="flex items-center gap-10 text-sm">
-            <li className={styles.linkItems}>
-              <span className={styles.linkName}>Penal Code</span>
-            </li>
-
-            <li>
-              <span className={styles.linkName}>Constitution</span>
-            </li>
-
-            <li>
-              <span className={styles.linkName}>Labour Code</span>
-            </li>
+          <ul className="flex items-center gap-10">
+            {options.map((option, index) =>
+              option.isLink ? (
+                <li className={styles.linkItems} key={index}>
+                  <Link href={option.id}>
+                    <span className={styles.linkName}>{option.label}</span>
+                  </Link>
+                </li>
+              ) : (
+                <button
+                  key={index}
+                  onClick={() =>
+                    option.hasDropdown && toggleDropdown(option.id)
+                  }
+                  className="flex items-center gap-2  cursor-pointer"
+                  aria-expanded={openDropdowns.has(option.id)}
+                  aria-controls={`${option.id}-submenu`}
+                >
+                  <span className={styles.linkName}>{option.label}</span>
+                  {option.hasDropdown && (
+                    <svg
+                      className={`w-4 h-4 transition-transform duration-200 ${
+                        openDropdowns.has(option.id) ? "rotate-180" : ""
+                      }`}
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                      aria-hidden="true"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2}
+                        d="M19 9l-7 7-7-7"
+                      />
+                    </svg>
+                  )}
+                </button>
+              )
+            )}
           </ul>
         </nav>
 
         <div className={clsx(styles.navButtons)}>
-          <button className={styles.searchCntr}>
-            <Search width={14} onClick={toggleSearchBar} color="white" />
+          <button className={styles.searchCntr} onClick={toggleSearchBar}>
+            <Search width={14} color="white" />
             <p>Search or jump to...</p>
           </button>
 

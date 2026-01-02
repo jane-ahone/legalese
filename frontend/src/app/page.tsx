@@ -8,7 +8,7 @@ import Header from "@/components/ui/layout/Header/HeaderLanding";
 export default function Home() {
   return (
     <>
-      <Header />
+      <Header isHeaderFixed={true} />
       <main>
         {/* Hero */}
 

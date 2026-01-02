@@ -9,15 +9,19 @@ interface NavItem {
   isLink?: boolean;
 }
 
-export default function HeaderMenu() {
+interface HeaderMenuProps{
+    navItems: NavItem[]
+}
+
+export default function HeaderMenu({navItems}:HeaderMenuProps) {
   const [openDropdowns, setOpenDropdowns] = useState<Set<string>>(new Set());
 
-  const navItems: NavItem[] = [
-    { id: "penal", label: "Penal Code", icon: "🎓", hasDropdown: true },
-    { id: "constitution", label: "Constitution", hasDropdown: true },
-    { id: "labour", label: "Labour Code", hasDropdown: true },
-    { id: "cybersecurity", label: "Cybersecurity Code", hasDropdown: true },
-  ];
+//   const navItems: NavItem[] = [
+//     { id: "penal", label: "Penal Code", icon: "🎓", hasDropdown: true },
+//     { id: "constitution", label: "Constitution", hasDropdown: true },
+//     { id: "labour", label: "Labour Code", hasDropdown: true },
+//     { id: "cybersecurity", label: "Cybersecurity Code", hasDropdown: true },
+//   ];
 
   const toggleDropdown = (id: string) => {
     const newOpenDropdowns = new Set(openDropdowns);

@@ -5,9 +5,9 @@ import styles from "./page.module.css";
 
 import { useState } from "react";
 import clsx from "clsx";
-import Header from "@/components/ui/layout/Header/CategoryHeader";
 import Sidebar from "@/components/ui/layout/Sidebar";
 import PenalTree from "@/components/features/penal/PenalTree";
+import Header from "@/components/ui/layout/Header/HeaderLanding";
 
 // interface SectionDataType {
 //   title: string;
@@ -115,12 +115,17 @@ const cardContent = [
   },
 ];
 
+const navItems = [
+  { id: "book-1", label: "Book 1", icon: "🎓", hasDropdown: true },
+  { id: "book-2", label: "Book 2", hasDropdown: true },
+];
+
 const Penal = () => {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
     <>
-      <Header />
+      <Header options={navItems} />
       <PenalTree />
       <main className={styles.penalContainer}>
         <div

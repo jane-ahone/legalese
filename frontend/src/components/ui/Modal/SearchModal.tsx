@@ -28,7 +28,16 @@ import {
 } from "lucide-react";
 import clsx from "clsx";
 import { useRouter } from "next/navigation";
-import { actions, books, categories, entities, initialFilterState, intentLevels, severities, types } from "@/data/constants";
+import {
+  actions,
+  books,
+  categories,
+  entities,
+  initialFilterState,
+  intentLevels,
+  severities,
+  types,
+} from "@/data/constants";
 
 // Types
 interface Props {
@@ -170,6 +179,9 @@ const SearchModal = ({ setIsSearchBarOpen }: Props) => {
 
           {/* Add a tiny dot when a filter is applied */}
         </div>
+        {!isFiltersVisible && (
+          <p>Tip: Apply filters to fine-tune your search</p>
+        )}
 
         {isFiltersVisible && (
           <>
@@ -479,7 +491,7 @@ const SearchModal = ({ setIsSearchBarOpen }: Props) => {
                 </button>
               </menu>
             </div>
-            <p>Tip: Apply filters to fine tune your search</p>
+            <p>Tip: Apply filters to fine-tune your search</p>
           </>
         )}
       </form>
