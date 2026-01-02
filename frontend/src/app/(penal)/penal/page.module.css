@@ -1,5 +1,7 @@
-.penalContainer .penalContainer {
-  padding: 2rem;
+/* Mobile-first base styles */
+
+.penalContainer {
+  padding: 1rem 1.25rem;
 }
 
 .lineBreak {
@@ -27,367 +29,294 @@
 }
 
 .penal {
-  /* max-width: 900px; */
   margin: 0 auto;
   color: #333;
+  padding: 20px;
 }
 
-.headerTitle {
-  text-align: center;
-  color: #000;
-  font-size: 6rem;
-  font-style: italic;
-  font-weight: 800;
-  margin: 3rem 0 1rem 0;
-}
+/* PenalSections - Mobile first */
 
-.headerDesc {
-  font-size: 1.45rem;
-  color: #555;
-  font-weight: 400;
-  line-height: 2;
-  text-align: justify;
-  margin-top: 4rem;
-  margin-bottom: 3.75rem;
-  white-space: pre-wrap;
-  /* line-break: anywhere; */
-}
-
-.section {
-  border-top: 1px solid #d9d9d9;
-  display: grid;
-  grid-template-columns: 50% 50%;
-  justify-items: center;
-  align-items: center;
-  margin-bottom: 2rem;
-  padding: 1.5rem;
-  background-color: #f9f9f9;
-  border-radius: 10px;
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 1rem;
 }
 
 .sectionTitle {
-  color: #000;
-  font-size: 4rem;
-  font-weight: 500;
-  color: #222;
-  text-decoration: underline;
+  font-size: 2rem;
+  font-weight: 700;
+  text-align: left;
+  margin-bottom: 2rem;
 }
 
-.sectionDesc {
-  /* line-break: anywhere; */
-  text-align: justify;
-  font-size: 1.25rem;
-  font-weight: 400;
-  text-transform: capitalize;
-  line-height: 2;
-  color: #444;
+.cardsGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
 }
 
-/* Hero Banner */
-.hero {
-  position: relative;
-  padding: 4rem 2.5rem 5rem;
-  background: linear-gradient(135deg, #1a1a1f 0%, #2a2a2f 50%, #1a1a1f 100%);
-  overflow: hidden;
+.tableWrapper {
+  overflow-x: auto;
+  margin-bottom: 1rem;
+  -webkit-overflow-scrolling: touch;
 }
 
-/* Background glow + noise */
-.hero::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(
-      ellipse 80% 50% at 50% 0%,
-      rgba(201, 169, 98, 0.08) 0%,
-      transparent 50%
-    ),
-    url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
-  opacity: 0.4;
-  pointer-events: none;
+.table {
+  width: 100%;
+  min-width: 500px;
+  border-collapse: collapse;
 }
 
-/* Decorative scales of justice */
-.scalesDecoration {
-  position: absolute;
-  right: 8%;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 280px;
-  height: 280px;
-  opacity: 0.04;
+.tableHeaderRow {
+  border-bottom: 2px solid #d1d5db;
 }
 
-/* Content wrapper */
-.heroContent {
-  position: relative;
-  max-width: 800px;
-  margin: 0 auto;
-  text-align: center;
-}
-
-/* Badge */
-.badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  background: rgba(201, 169, 98, 0.1);
-  border: 1px solid rgba(201, 169, 98, 0.2);
-  color: var(--gold);
-  font-size: 0.75rem;
+.tableHeader {
+  text-align: left;
+  padding: 0.75rem;
+  color: #374151;
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  padding: 0.5rem 1rem;
-  border-radius: 100px;
-  margin-bottom: 1.5rem;
-  animation: fadeInDown 0.6s ease-out;
+  font-size: 0.75rem;
 }
 
-.badge svg {
-  width: 14px;
-  height: 14px;
+.tableRow {
+  border-bottom: 1px solid #e5e7eb;
+  transition: background-color 0.2s ease;
 }
 
-/* Title */
-.heroTitle {
-  font-size: 4.5rem;
-  font-weight: 700;
-  color: var(--bg-card);
-  line-height: 1.1;
-  letter-spacing: -0.03em;
-  margin-bottom: 1.5rem;
-  animation: fadeInUp 0.6s ease-out 0.1s both;
+.tableRow:hover {
+  background-color: #f9fafb;
 }
 
-.heroTitle span {
+.tableCell {
+  padding: 0.75rem;
+  color: #374151;
+  font-size: 0.8125rem;
+  vertical-align: top;
+}
+
+.versionCell {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.versionBadge {
+  display: inline-block;
+  background-color: #0e0e0e;
+  color: white;
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.375rem;
+  font-size: 0.6875rem;
+}
+
+.currentBadge {
+  display: inline-block;
+  background-color: #c9a227;
+  color: white;
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.25rem;
+  font-size: 0.625rem;
+  font-weight: 600;
+}
+
+.changesCell {
+  word-break: keep-all;
+}
+
+.mobileEnacted {
+  font-size: 0.6875rem;
+  color: #6b7280;
+  margin-top: 0.375rem;
   display: block;
-  font-size: 1.25rem;
-  font-weight: 500;
-  color: var(--gold);
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  margin-bottom: 0.5rem;
 }
 
-/* Description */
-.heroDescription {
-  font-size: 1.125rem;
-  color: rgba(255, 255, 255, 0.6);
-  line-height: 1.7;
-  max-width: 620px;
-  margin: 0 auto 2rem;
-  animation: fadeInUp 0.6s ease-out 0.2s both;
+.enactedCell {
+  color: #4b5563;
 }
 
-/* Stats */
-.heroStats {
-  display: flex;
-  justify-content: center;
-  gap: 3rem;
-  animation: fadeInUp 0.6s ease-out 0.3s both;
+.hideOnMobile {
+  display: none;
 }
 
-.stat {
-  text-align: center;
+.note {
+  margin-top: 1rem;
+  padding: 0.875rem;
+  background-color: #f3f4f6;
+  border-left: 4px solid #9ca3af;
+  border-radius: 0.25rem;
 }
 
-.statValue {
-  font-size: 2.5rem;
-  font-weight: 700;
-  color: var(--bg-card);
-  line-height: 1;
+.noteText {
+  font-size: 0.8125rem;
+  color: #374151;
+  margin: 0;
+  line-height: 1.5;
 }
 
-.statLabel {
-  font-size: 0.8rem;
-  color: rgba(255, 255, 255, 0.4);
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  margin-top: 0.35rem;
+.noteBold {
+  font-weight: 600;
 }
 
-.statDivider {
-  width: 1px;
-  background: rgba(255, 255, 255, 0.1);
-}
-
-/* Cameroon flag accent */
-.flagAccent {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  height: 3px;
-  display: flex;
-}
-
-.flagGreen {
-  background: var(--green-cameroon);
-  flex: 1;
-}
-
-.flagRed {
-  background: var(--red-cameroon);
-  flex: 1;
-}
-
-.flagYellow {
-  background: var(--yellow-cameroon);
-  flex: 1;
-}
-
-/* Animations */
-@keyframes fadeInDown {
-  from {
-    opacity: 0;
-    transform: translateY(-10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/* Responsive */
-@media (max-width: 768px) {
-  .heroTitle {
-    font-size: 3rem;
-  }
-
-  .heroStats {
-    gap: 1.5rem;
-  }
-
-  .scalesDecoration {
-    display: none;
-  }
-}
-
-/* Desktop and below  */
-@media (max-width: 1024px) {
-  .headerTitle {
-    font-size: 4.5rem;
-    margin: 2rem 0 0.75rem 0;
-  }
-
-  .headerDesc {
-    font-size: 1.25rem;
-    margin-top: 3rem;
-    margin-bottom: 3rem;
-    line-height: 1.8;
-  }
-
-  .sectionTitle {
-    font-size: 3rem;
-  }
-
-  .sectionDesc {
-    font-size: 1.1rem;
-    line-height: 1.8;
-  }
-}
-
-/* Tablet and below */
-
-@media (max-width: 768px) {
+/* ========================================
+   BREAKPOINT: 640px (Small Tablets)
+   ======================================== */
+@media (min-width: 640px) {
   .penalContainer {
     padding: 1.5rem;
   }
 
-  .headerTitle {
-    font-size: 3.5rem;
-    margin: 2rem 0 0.5rem 0;
+  .penal {
+    padding: 30px;
   }
 
-  .headerDesc {
-    font-size: 1.1rem;
-    margin-top: 2rem;
-    margin-bottom: 2rem;
-    line-height: 1.6;
-    text-align: left;
+  /* PenalSections */
+  .popularSection {
+    padding: 3.5rem 0;
   }
 
-  .section {
-    grid-template-columns: 1fr;
-    gap: 1.5rem;
-    text-align: center;
+  .versionSection {
+    padding: 3.5rem 0;
+  }
+
+  .container {
+    padding: 0 1.5rem;
+  }
+
+  .cardsGrid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.75rem;
+  }
+
+  .hideOnMobile {
+    display: table-cell;
+  }
+
+  .mobileEnacted {
+    display: none;
+  }
+
+  .tableHeader {
+    padding: 0.875rem;
+    font-size: 0.875rem;
+  }
+
+  .tableCell {
+    padding: 0.875rem;
+    font-size: 0.875rem;
+  }
+
+  .versionBadge {
+    padding: 0.25rem 0.625rem;
+    font-size: 0.75rem;
+  }
+
+  .currentBadge {
+    font-size: 0.6875rem;
+  }
+
+  .note {
+    margin-top: 1.25rem;
     padding: 1rem;
-    margin-bottom: 1.5rem;
   }
 
-  .sectionTitle {
-    font-size: 2rem;
-    order: 1;
-  }
-
-  .sectionDesc {
-    font-size: 1rem;
-    line-height: 1.6;
-    order: 2;
+  .noteText {
+    font-size: 0.875rem;
   }
 }
 
-/* Mobile and below */
-
-@media (max-width: 480px) {
+/* ========================================
+   BREAKPOINT: 768px (Tablets)
+   ======================================== */
+@media (min-width: 768px) {
   .penalContainer {
-    padding: 1rem 1.25rem;
+    padding: 1.5rem;
   }
 
-  .headerTitle {
+  .penal {
+    padding: 35px;
+  }
+
+  /* PenalSections */
+  .popularSection {
+    padding: 4.5rem 0;
+  }
+
+  .versionSection {
+    padding: 4.5rem 0;
+  }
+
+  .sectionTitle {
     font-size: 2.5rem;
+    margin-bottom: 3rem;
   }
 
-  .headerDesc {
+  .cardsGrid {
+    gap: 2rem;
+  }
+
+  .tableHeader {
+    padding: 1rem;
     font-size: 1rem;
+  }
+
+  .tableCell {
+    padding: 1rem;
+    font-size: 1rem;
+  }
+
+  .versionBadge {
+    padding: 0.25rem 0.75rem;
+    font-size: 0.875rem;
+  }
+
+  .currentBadge {
+    padding: 0.25rem 0.5rem;
+    font-size: 0.75rem;
+  }
+
+  .enactedCell {
+    font-size: 1rem;
+  }
+
+  .note {
     margin-top: 1.5rem;
-    margin-bottom: 1.5rem;
-    line-height: 1.5;
   }
 
-  .section {
-    padding: 0.75rem;
-    margin-bottom: 1rem;
-    gap: 1rem;
-  }
-
-  .sectionTitle {
-    font-size: 2rem;
-  }
-
-  .sectionDesc {
-    font-size: 0.9rem;
-    line-height: 1.5;
-  }
-}
-
-/* Tablet landscape adjustments */
-@media (min-width: 769px) and (max-width: 1024px) and (orientation: landscape) {
-  .headerTitle {
-    font-size: 4rem;
-  }
-
-  .sectionTitle {
-    font-size: 2.75rem;
-  }
-}
-
-/* High-density screens */
-@media (min-width: 768px) and (max-resolution: 191dpi) {
   .headerDesc,
   .sectionDesc {
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
+  }
+}
+
+/* ========================================
+   BREAKPOINT: 1024px (Small Desktops)
+   ======================================== */
+@media (min-width: 1024px) {
+  .penalContainer {
+    padding: 2rem;
+  }
+
+  .penal {
+    padding: 40px;
+  }
+
+  /* PenalSections */
+  .popularSection {
+    padding: 5rem 0;
+  }
+
+  .versionSection {
+    padding: 5rem 0;
+  }
+
+  .sectionTitle {
+    font-size: 3rem;
+  }
+
+  .cardsGrid {
+    grid-template-columns: repeat(4, 1fr);
   }
 }

@@ -3,9 +3,7 @@
 import Card from "@/components/features/Card";
 import styles from "./page.module.css";
 
-import { useState } from "react";
 import clsx from "clsx";
-import Sidebar from "@/components/ui/layout/Sidebar";
 import PenalTree from "@/components/features/penal/PenalTree";
 import Header from "@/components/ui/layout/Header/HeaderLanding";
 
@@ -78,19 +76,6 @@ const versionHistory: VersionHistoryType[] = [
   },
 ];
 
-// const Section = ({ title, desc, href }: SectionDataType) => {
-//   return (
-//     <section className={styles.section} aria-labelledby="books-title">
-//       <Link href={href}>
-//         <h2 id="books-title" className={styles.sectionTitle}>
-//           {title}
-//         </h2>
-//       </Link>
-//       <p className={styles.sectionDesc}>{desc}</p>
-//     </section>
-//   );
-// };
-
 const cardContent = [
   {
     title: "Basic Law Concepts",
@@ -121,33 +106,17 @@ const navItems = [
 ];
 
 const Penal = () => {
-  const [isOpen, setIsOpen] = useState(false);
-
   return (
     <>
       <Header options={navItems} />
       <PenalTree />
       <main className={styles.penalContainer}>
-        <div
-          id="sidebar-modal"
-          className={clsx(styles.penalModal, {
-            [styles.finalPosition]: isOpen,
-          })}
-        >
-          <Sidebar
-            activateMobileNavStyling={true}
-            onClose={() => setIsOpen(false)}
-            isOpen={isOpen}
-          />
-        </div>
-
         <section className={styles.penal}>
-          <section className="py-20 bg-gray-100">
-            <div className="container mx-auto px-6">
-              <h2 className="text-4xl md:text-5xl font-serif font-bold text-left mb-12">
-                Popular Sections
-              </h2>
-              <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+          {/* Popular Sections */}
+          <section className={styles.popularSection}>
+            <div className={styles.container}>
+              <h2 className={styles.sectionTitlePop}>Popular Sections</h2>
+              <div className={styles.cardsGrid}>
                 {cardContent.map((content, index) => (
                   <Card
                     key={index}
@@ -158,57 +127,57 @@ const Penal = () => {
               </div>
             </div>
           </section>
+
           {/* Version History Section */}
-          <section className="py-20 bg-gray-50">
-            <div className="container mx-auto ">
-              <h2 className="text-4xl md:text-5xl font-serif font-bold text-gray-900 mb-12">
-                Version history
-              </h2>
-              <div className="overflow-x-scroll">
-                <table className="w-full ">
+          <section className={styles.versionSection}>
+            <div className={styles.container}>
+              <h2 className={styles.sectionTitle}>Version history</h2>
+              <div className={styles.tableWrapper}>
+                <table className={styles.table}>
                   <thead>
-                    <tr className="border-b border-gray-300">
-                      <th className="text-left py-4 px-4 text-gray-700 font-semibold text-sm md:text-base">
-                        Version
-                      </th>
-                      <th className="text-left py-4 px-4 text-gray-700 font-semibold text-sm md:text-base">
-                        Changes
-                      </th>
-                      <th className="text-left py-4 px-4 text-gray-700 font-semibold text-sm md:text-base hidden sm:table-cell">
+                    <tr className={styles.tableHeaderRow}>
+                      <th className={styles.tableHeader}>Version</th>
+                      <th className={styles.tableHeader}>Changes</th>
+                      <th
+                        className={clsx(
+                          styles.tableHeader,
+                          styles.hideOnMobile
+                        )}
+                      >
                         Enacted
                       </th>
                     </tr>
                   </thead>
                   <tbody>
                     {versionHistory.map((item, index) => (
-                      <tr
-                        key={index}
-                        className="border-b border-gray-200 transition-colors"
-                      >
-                        <td className="py-4 px-4">
-                          <div className="flex flex-col  items-start gap-2">
-                            <p className="inline-block bg-gray-800 text-white px-3 py-1 rounded-md text-xs md:text-sm font-mono">
+                      <tr key={index} className={styles.tableRow}>
+                        <td className={styles.tableCell}>
+                          <div className={styles.versionCell}>
+                            <span className={styles.versionBadge}>
                               {item.version}
-                            </p>
+                            </span>
                             {item.current && (
-                              <p className="inline-block bg-green-600 text-white px-2 py-1 rounded text-xs font-semibold">
+                              <span className={styles.currentBadge}>
                                 CURRENT
-                              </p>
+                              </span>
                             )}
                           </div>
                         </td>
                         <td
-                          className={clsx(
-                            "py-4 px-4 text-gray-700 text-xs  md:text-base break-keep ",
-                            styles.lineBreak
-                          )}
+                          className={clsx(styles.tableCell, styles.changesCell)}
                         >
                           {item.changes}
-                          <div className="text-xs text-gray-500 mt-1 sm:hidden">
+                          <div className={styles.mobileEnacted}>
                             {item.enacted}
                           </div>
                         </td>
-                        <td className="py-4 px-4 text-gray-600 text-sm md:text-base hidden sm:table-cell">
+                        <td
+                          className={clsx(
+                            styles.tableCell,
+                            styles.hideOnMobile,
+                            styles.enactedCell
+                          )}
+                        >
                           {item.enacted}
                         </td>
                       </tr>
@@ -216,9 +185,9 @@ const Penal = () => {
                   </tbody>
                 </table>
               </div>
-              <div className="mt-6 p-4 bg-gray-100 border-l-4 border-gray-400 rounded">
-                <p className="text-sm text-gray-700">
-                  <span className="font-semibold">Note:</span> The version
+              <div className={styles.note}>
+                <p className={styles.noteText}>
+                  <span className={styles.noteBold}>Note:</span> The version
                   marked as &quot;CURRENT&quot; represents the version of the
                   Penal Code currently reflected in this application.
                 </p>
