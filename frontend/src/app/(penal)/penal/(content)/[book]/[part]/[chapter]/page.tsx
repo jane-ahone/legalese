@@ -7,7 +7,7 @@ import styles from "./ChapterTemplate.module.css";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Chapter, ChaptersResponse, TocChapter } from "@/types/types";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight, Home } from "lucide-react";
 import { determineNavigationUrls, isUrlValid } from "@/utils/determineNextUrl";
 import Link from "next/link";
 import React from "react";
@@ -125,8 +125,8 @@ const ChapterTemplate = () => {
         <header className={styles.header}>
           <nav className={styles.breadcrumb}>
             <p>
-              Book {selectedBook} / Part {selectedPart} / Chapter{" "}
-              {selectedChapter}
+              <Home width={16} /> / Book {selectedBook} / Part {selectedPart} /
+              Chapter {selectedChapter}
             </p>
           </nav>
           <h1 className={styles.title}>
