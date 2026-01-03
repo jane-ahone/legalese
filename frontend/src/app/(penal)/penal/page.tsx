@@ -6,19 +6,9 @@ import styles from "./page.module.css";
 import clsx from "clsx";
 import PenalTree from "@/components/features/penal/PenalTree";
 import Header from "@/components/ui/layout/Header/HeaderLanding";
-
-// interface SectionDataType {
-//   title: string;
-//   desc: string;
-//   href: string;
-// }
-
-interface VersionHistoryType {
-  version: string;
-  changes: string;
-  enacted: string;
-  current: boolean;
-}
+import { useState } from "react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
+import VersionHistoryTable from "@/components/features/penal/VersionHistoryTable";
 
 // const data: SectionDataType[] = [
 //   {
@@ -37,44 +27,6 @@ interface VersionHistoryType {
 //     href: "/penal/book-1/part-1/chapter-1",
 //   },
 // ];
-
-const versionHistory: VersionHistoryType[] = [
-  {
-    version: "Post-2016: implementing provisions & smaller amendments",
-    changes:
-      "After 2016 there have been implementing decrees and various regulatory or sectoral measures referencing or operationalizing the reformed Penal Code (criminal procedure, enforcement, specialised offences).",
-    enacted: "2016-present",
-    current: false,
-  },
-  {
-    version: "Law No. 2016/007 (12 Jul 2016) — comprehensive reform",
-    changes:
-      "Major overhaul and codification: introduced alternative sanctions (e.g., community service/work of general interest), extended criminal liability of legal persons, strengthened protection for women, children and vulnerable persons (e.g., criminalisation of FGM and sexual harassment), added and updated offences (cybercrime, money-laundering, trafficking, IP offences), revised sentencing structure and juvenile responsibility rules.",
-    enacted: "2016-07-12",
-    current: true,
-  },
-  {
-    version: "Law No. 90-61 (19 Dec 1990) — selected amendments",
-    changes:
-      "1990 amendment package changed numerous sections (including higher penalties in certain cases, new/adjusted provisions on contempt of public bodies, and other substantive and procedural provisions). The 1990 laws are a notable modernization and expansion of criminal provisions.",
-    enacted: "1990-12-19",
-    current: false,
-  },
-  {
-    version: "Loi n°67/LF/1 (12 Jun 1967)",
-    changes:
-      "Promulgation/entry into force of the consolidated Penal Code (Code pénal n°67/LF/1) that became the principal source of criminal law for the Republic; early consolidation of the 1965 foundations into a full criminal code.",
-    enacted: "1967-06-12",
-    current: false,
-  },
-  {
-    version: "Loi n°65-LF-24 (12 Nov 1965)",
-    changes:
-      "Initial institution of a new national penal law framework (institution du Code pénal). This act began the process of unifying criminal law provisions in post-independence Cameroon.",
-    enacted: "1965-11-12",
-    current: false,
-  },
-];
 
 const cardContent = [
   {
@@ -105,97 +57,61 @@ const navItems = [
   { id: "book-2", label: "Book 2", hasDropdown: true },
 ];
 
+const VISIBLECARDS = 3;
+
+const maxIndex = cardContent.length - VISIBLECARDS;
+
 const Penal = () => {
+  const [index, setIndex] = useState(0);
+
+  const next = () => {
+    setIndex((prev) => Math.min(prev + 1, maxIndex));
+  };
+
+  const prev = () => {
+    setIndex((prev) => Math.max(prev - 1, 0));
+  };
+
+  console.log(index);
+
   return (
     <>
       <Header options={navItems} />
       <PenalTree />
-      <main className={styles.penalContainer}>
-        <section className={styles.penal}>
-          {/* Popular Sections */}
-          <section className={styles.popularSection}>
-            <div className={styles.container}>
-              <h2 className={styles.sectionTitlePop}>Popular Sections</h2>
-              <div className={styles.cardsGrid}>
-                {cardContent.map((content, index) => (
-                  <Card
-                    key={index}
-                    title={content.title}
-                    description={content.subtitle}
-                  />
-                ))}
-              </div>
-            </div>
-          </section>
+      {/* Popular Sections */}
+      <section className={styles.popularSection}>
+        <div className={styles.gridOverlay} />
+        <h2 className={styles.sectionTitlePop}>Need a Guide?</h2>
+        <h2 className={styles.sectionSubTitlePop}>
+          Get started with articles on specific topics
+        </h2>
+        <div className={styles.controls}>
+          <button onClick={prev} disabled={index === 0}>
+            <ArrowLeft width={32} color="white" />
+          </button>
+          <button onClick={next} disabled={index === maxIndex}>
+            <ArrowRight width={32} color="white" />
+          </button>
+        </div>
+        <div
+          className={clsx(styles.cardsGrid)}
+          style={{
+            transform: `translateX(-${index * (100 / VISIBLECARDS)}%)`,
+          }}
+        >
+          {cardContent.map((content, index) => (
+            <Card
+              className={styles.cardContent}
+              key={index}
+              title={content.title}
+              description={content.subtitle}
+            />
+          ))}
+        </div>
+      </section>
 
-          {/* Version History Section */}
-          <section className={styles.versionSection}>
-            <div className={styles.container}>
-              <h2 className={styles.sectionTitle}>Version history</h2>
-              <div className={styles.tableWrapper}>
-                <table className={styles.table}>
-                  <thead>
-                    <tr className={styles.tableHeaderRow}>
-                      <th className={styles.tableHeader}>Version</th>
-                      <th className={styles.tableHeader}>Changes</th>
-                      <th
-                        className={clsx(
-                          styles.tableHeader,
-                          styles.hideOnMobile
-                        )}
-                      >
-                        Enacted
-                      </th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {versionHistory.map((item, index) => (
-                      <tr key={index} className={styles.tableRow}>
-                        <td className={styles.tableCell}>
-                          <div className={styles.versionCell}>
-                            <span className={styles.versionBadge}>
-                              {item.version}
-                            </span>
-                            {item.current && (
-                              <span className={styles.currentBadge}>
-                                CURRENT
-                              </span>
-                            )}
-                          </div>
-                        </td>
-                        <td
-                          className={clsx(styles.tableCell, styles.changesCell)}
-                        >
-                          {item.changes}
-                          <div className={styles.mobileEnacted}>
-                            {item.enacted}
-                          </div>
-                        </td>
-                        <td
-                          className={clsx(
-                            styles.tableCell,
-                            styles.hideOnMobile,
-                            styles.enactedCell
-                          )}
-                        >
-                          {item.enacted}
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-              <div className={styles.note}>
-                <p className={styles.noteText}>
-                  <span className={styles.noteBold}>Note:</span> The version
-                  marked as &quot;CURRENT&quot; represents the version of the
-                  Penal Code currently reflected in this application.
-                </p>
-              </div>
-            </div>
-          </section>
-        </section>
-      </main>
+      {/* Version History Section */}
+      <VersionHistoryTable />
     </>
   );
 };
