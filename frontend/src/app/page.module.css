@@ -105,6 +105,23 @@
   grid-row: 10/11;
 }
 
+.outroText {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 100vh;
+  display: none;
+}
+
+.outroText p {
+  vertical-align: middle;
+  font-size: 5rem;
+  font-weight: 600;
+  text-wrap: balance;
+
+  text-align: center;
+}
+
 /* Tablet - 482px and up */
 @media (min-width: 482px) {
   .heroTitle {

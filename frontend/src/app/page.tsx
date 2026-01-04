@@ -188,10 +188,13 @@ export default function Home() {
 
         {/* Frequently asked questions */}
 
-        <h2 id={`card-title`} className={styles.title}>
-          &quot;Neither ignorance of the law nor motive shall be material to
-          criminal responsibility.&#34; - Section 75, Cameroon Penal Code
-        </h2>
+        <section className={styles.outroText}>
+          <p id={`card-title`} className={styles.title}>
+            &quot;Neither ignorance of the law nor motive shall be material to
+            criminal responsibility.&#34;
+          </p>
+          <p>Section 75, Cameroon Penal Code</p>
+        </section>
       </main>
     </>
   );

@@ -1,3 +1,4 @@
+import clsx from "clsx";
 import Link from "next/link";
 import React, { useState } from "react";
 
@@ -9,19 +10,23 @@ interface NavItem {
   isLink?: boolean;
 }
 
-interface HeaderMenuProps{
-    navItems: NavItem[]
+interface HeaderMenuProps {
+  navItems: NavItem[];
+  className: string;
 }
 
-export default function HeaderMenu({navItems}:HeaderMenuProps) {
+export default function HeaderSidebar({
+  navItems,
+  className,
+}: HeaderMenuProps) {
   const [openDropdowns, setOpenDropdowns] = useState<Set<string>>(new Set());
 
-//   const navItems: NavItem[] = [
-//     { id: "penal", label: "Penal Code", icon: "🎓", hasDropdown: true },
-//     { id: "constitution", label: "Constitution", hasDropdown: true },
-//     { id: "labour", label: "Labour Code", hasDropdown: true },
-//     { id: "cybersecurity", label: "Cybersecurity Code", hasDropdown: true },
-//   ];
+  //   const navItems: NavItem[] = [
+  //     { id: "penal", label: "Penal Code", icon: "🎓", hasDropdown: true },
+  //     { id: "constitution", label: "Constitution", hasDropdown: true },
+  //     { id: "labour", label: "Labour Code", hasDropdown: true },
+  //     { id: "cybersecurity", label: "Cybersecurity Code", hasDropdown: true },
+  //   ];
 
   const toggleDropdown = (id: string) => {
     const newOpenDropdowns = new Set(openDropdowns);
@@ -35,7 +40,10 @@ export default function HeaderMenu({navItems}:HeaderMenuProps) {
 
   return (
     <nav
-      className="w-full absolute top-full h-screen left-0 bg-[#1b1b1b] text-white"
+      className={clsx(
+        "w-full absolute top-full h-screen left-0 bg-[#1b1b1b] text-white transition-all duration-500 ease-in-out",
+        className
+      )}
       role="navigation"
       aria-label="Side navigation"
     >

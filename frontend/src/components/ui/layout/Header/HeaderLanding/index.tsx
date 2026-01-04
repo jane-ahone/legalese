@@ -6,7 +6,7 @@ import styles from "./style.module.css";
 import SearchModal from "@/components/ui/Modal/SearchModal";
 import { BotMessageSquareIcon, Search, X } from "lucide-react";
 import { Menu } from "@/components/ui/Icon";
-import HeaderMenu from "./sidebar";
+import HeaderSidebar from "./sidebar";
 
 interface NavItem {
   id: string;
@@ -21,9 +21,9 @@ interface HeaderProps {
 }
 
 const defaultHeaderOptions: NavItem[] = [
-  { id: "", label: "Penal Code", isLink: true },
-  { id: "", label: "Labour Code", isLink: true },
-  { id: "", label: "Constitution ", isLink: true },
+  { id: "/penal", label: "Penal Code", isLink: true },
+  { id: "/labour", label: "Labour Code", isLink: true },
+  { id: "/constitution", label: "Constitution ", isLink: true },
 ];
 
 export default function Header({
@@ -32,7 +32,7 @@ export default function Header({
 }: HeaderProps) {
   const [scrolled, setScrolled] = useState(false);
   const [isSearchBarOpen, setIsSearchBarOpen] = useState(false);
-  const [isHeaderMenuOpen, setIsHeaderMenuOpen] = useState(false);
+  const [isHeaderSidebarOpen, setIsHeaderSidebarOpen] = useState(false);
   const [openDropdowns, setOpenDropdowns] = useState<Set<string>>(new Set());
 
   const toggleDropdown = (id: string) => {
@@ -73,7 +73,7 @@ export default function Header({
   return (
     <header
       className={clsx(styles.header, {
-        [styles.scrolled]: scrolled || isHeaderMenuOpen,
+        [styles.scrolled]: scrolled || isHeaderSidebarOpen,
         "!relative !bg-[#0e0b0b]": !isHeaderFixed,
       })}
     >
@@ -93,14 +93,14 @@ export default function Header({
           </ul>
 
           <span className="flex items-center">
-            {!isHeaderMenuOpen ? (
+            {!isHeaderSidebarOpen ? (
               // Menu Butoon
-              <div onClick={() => setIsHeaderMenuOpen(true)}>
+              <div onClick={() => setIsHeaderSidebarOpen(true)}>
                 <Menu width={20} className={styles.menuButton} />
               </div>
             ) : (
               // Exit button
-              <div onClick={() => setIsHeaderMenuOpen(false)}>
+              <div onClick={() => setIsHeaderSidebarOpen(false)}>
                 <X width={20} className={styles.menuButton} />
               </div>
             )}
@@ -111,7 +111,13 @@ export default function Header({
           <SearchModal setIsSearchBarOpen={setIsSearchBarOpen} />
         )}
       </div>
-      {isHeaderMenuOpen && <HeaderMenu navItems={options} />}
+
+      {/* Sidebar */}
+
+      <HeaderSidebar
+        navItems={options}
+        className={clsx("left-full", { "!left-0": isHeaderSidebarOpen })}
+      />
 
       {/* Tablet */}
 
