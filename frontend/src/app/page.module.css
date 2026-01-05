@@ -186,7 +186,7 @@
 }
 
 /* Tablet - 482px and up */
-@media (min-width: 482px) {
+@media (min-width: 475px) {
   .heroTitle {
     font-size: 3rem;
     line-height: 1.6;
@@ -200,14 +200,23 @@
   .heroDisclaimer {
     font-size: 1.25rem;
   }
+  .featureItem {
+    max-width: 400px;
+    margin: auto;
+  }
 }
 
 @media (min-width: 768px) {
-  .hero,
-  .heroBlur {
-    height: 100vh;
+  .featureSectionHeaderText {
+    font-size: 3rem;
   }
 
+  .featureSectionDescription {
+    font-size: 1.5rem;
+  }
+  .featureItem {
+    max-width: 600px;
+  }
   .heroTitle,
   .heroDescription,
   .ctaCntr {
