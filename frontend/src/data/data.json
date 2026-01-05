@@ -1,5 +1,7 @@
 [
   {
+    "title": "Criminal Law and Application of Criminal Law",
+    "desc": "",
     "parts": [
       {
         "part_num": 1,
@@ -7,93 +9,124 @@
         "chapters": [
           {
             "chap_num": 1,
-            "title": "PRELIMINARY PROVISIONS"
+            "title": "Preliminary Provisions"
           },
           {
             "chap_num": 2,
-            "title": "APPLICATION OF CRIMINAL LAW IN TIME"
+            "title": "Application of Criminal Law in Time"
           },
           {
             "chap_num": 3,
-            "title": "APPLICATION IN SPACE"
+            "title": "Application in Space"
           },
           {
             "chap_num": 4,
-            "title": "FOREIGN CRIMINAL LAW AND JUDGMENTS"
+            "title": "Foreign Criminal Law and Judgments"
           }
         ]
       },
       {
         "part_num": 2,
-        "title": "punishment and prevention",
+        "title": "Punishment and Prevention",
         "chapters": [
           {
             "chap_num": 1,
-            "title": "PRELIMINARY PROVISIONS"
+            "title": "Preliminary Provisions",
+            "subchapters": [
+              { "num": "A", "title": "Death" },
+              { "num": "B", "title": "Imprisonment" },
+              { "num": "C", "title": "Fine" },
+              { "num": "D", "title": "Dissolution" },
+              { "num": "E", "title": "Closure of an Establishment" },
+              { "num": "F", "title": "Alternative Penalties" },
+              { "num": "G", "title": "Loss of Liberty, Common Provisions" }
+            ]
           },
           {
             "chap_num": 2,
-            "title": "PRINCIPAL PENALTIES"
+            "title": "Principal Penalties"
           },
           {
             "chap_num": 3,
-            "title": "ACCESSORY PENALTIES"
+            "title": "Accessory Penalties",
+            "subchapters": [
+              { "num": "A", "title": "Forfeitures" },
+              { "num": "B", "title": "Other Accessory Penalties" }
+            ]
           },
           {
             "chap_num": 4,
-            "title": "PREVENTIVE MEASURES"
+            "title": "Preventive Measures",
+            "subchapters": [
+              { "num": "A", "title": "Banned Occupation" },
+              { "num": "B", "title": "Preventive Confinement" },
+              { "num": "C", "title": "Post Penal Supervision and Assistance" },
+              { "num": "D", "title": "Health Institutions" },
+              { "num": "E", "title": "Confiscation" }
+            ]
           },
           {
             "chap_num": 5,
-            "title": "RECOGNIZANCE"
+            "title": "Recognizance"
           },
           {
             "chap_num": 6,
-            "title": "CONCURRENT AND CONSECUTIVE SENTENCES"
+            "title": "Concurrent and Consecutive Sentences"
           },
           {
             "chap_num": 7,
-            "title": "SUSPENSION AND REMISSION OF SENTENCE"
+            "title": "Suspension and Remission of Sentence",
+            "subchapters": [
+              { "num": "A", "title": "Suspended Sentence" },
+              { "num": "B", "title": "Probation" },
+              { "num": "C", "title": "Release on License" },
+              { "num": "D", "title": "Suspension of Post-Penal Measures" },
+              { "num": "E", "title": "Pardon - Prescription - Death" }
+            ]
           },
           {
             "chap_num": 8,
-            "title": "EXPUNGEMENT OF THE CONVICTION"
+            "title": "Expungement of the Conviction",
+            "subchapters": [
+              { "num": "A", "title": "Rehabilitation" },
+              { "num": "B", "title": "Amnesty" }
+            ]
           }
         ]
       },
       {
         "part_num": 3,
-        "title": "criminal responsibilities of natural persons and corporate bodies",
+        "title": "Criminal Responsibilities of Natural Persons and Corporate Bodies",
         "chapters": [
           {
             "chap_num": 1,
-            "title": "GENERAL PROVISIONS"
+            "title": "General Provisions"
           },
           {
             "chap_num": 2,
-            "title": "IRRESPONSIBILITY AND DIMINISHED RESPONSIBILITY"
+            "title": "Irresponsibility and Diminished Responsibility"
           },
           {
             "chap_num": 3,
-            "title": "AGGRAVATION OF CRIMINAL RESPONSIBILITY OF NATURAL PERSONS AND CORPORATE BODIES"
+            "title": "Aggravation of Criminal Responsibility of Natural Persons and Corporate Bodies"
           },
           {
             "chap_num": 4,
-            "title": "MITIGATION AND SELECTION OF SENTENCE"
+            "title": "Mitigation and Selection of Sentence"
           },
           {
             "chap_num": 5,
-            "title": "ATTEMPT AND CONSPIRACY"
+            "title": "Attempt and Conspiracy"
           },
           {
             "chap_num": 6,
-            "title": "PARTICIPATION"
+            "title": "Participation"
           }
         ]
       },
       {
         "part_num": 4,
-        "title": "state laws",
+        "title": "State Laws",
         "chapters": [
           {
             "chap_num": -1,
@@ -104,92 +137,143 @@
     ]
   },
   {
+    "title": "Particular Crimes",
+    "desc": "",
     "parts": [
       {
         "part_num": 1,
-        "title": "felonies and misdemeanours against the state",
+        "title": "Felonies and Misdemeanours Against the State",
         "chapters": [
           {
             "chap_num": 1,
-            "title": "THE SECURITY OF THE STATE"
+            "title": "The Security of the State",
+            "subchapters": [
+              { "num": "A", "title": "External Security" },
+              { "num": "B", "title": "Internal Security of the State" },
+              { "num": "C", "title": "Accessory Penalties" }
+            ]
           },
           {
             "chap_num": 2,
-            "title": "OFFENCES AGAINST THE CONSTITUTION"
+            "title": "Offences Against the Constitution",
+            "subchapters": [
+              { "num": "A", "title": "Electoral Offences" },
+              { "num": "B", "title": "Concert" },
+              { "num": "C", "title": "Trespass" },
+              { "num": "D", "title": "Misuse of Public Force" },
+              { "num": "E", "title": "Accessory Penalties" }
+            ]
           },
           {
             "chap_num": 3,
-            "title": "OFFENCES COMMITTED BY PUBLIC SERVANTS."
+            "title": "Offences Committed by Public Servants",
+            "subchapters": [
+              { "num": "A", "title": "Preliminary" },
+              { "num": "B", "title": "Undue Advantage" },
+              { "num": "C", "title": "Offences Against the Public Interest" },
+              { "num": "D", "title": "Offences Against the Private Interest" },
+              { "num": "E", "title": "Culpable Abstention" }
+            ]
           },
           {
             "chap_num": 4,
-            "title": "OFFENCES AGAINST PUBLIC AUTHORITY"
+            "title": "Offences Against Public Authority",
+            "subchapters": [
+              { "num": "A", "title": "Contempt and Assault" },
+              { "num": "B", "title": "Resistance" },
+              { "num": "C", "title": "Influence and Fraud" },
+              { "num": "D", "title": "Perversion of Justice" },
+              { "num": "E", "title": "Refusal to Assist Justice" },
+              { "num": "F", "title": "Disobedience to Judicial Orders" },
+              { "num": "G", "title": "Obstruction of Public Service" }
+            ]
           },
           {
             "chap_num": 5,
-            "title": "OFFENCES AGAINST STATE GUARANTEES"
+            "title": "Offences Against State Guarantees",
+            "subchapters": [
+              { "num": "A", "title": "Forgery and Counterfeiting" },
+              { "num": "B", "title": "Usurpation" },
+              { "num": "C", "title": "Guarantees to the National Economy" }
+            ]
           }
         ]
       },
       {
         "part_num": 2,
-        "title": "felonies and misdemeanours against the general interest",
+        "title": "Felonies and Misdemeanours Against the General Interest",
         "chapters": [
           {
             "chap_num": 1,
-            "title": "PUBLIC SAFETY"
+            "title": "Public Safety"
           },
           {
             "chap_num": 2,
-            "title": "OFFENCES AGAINST PUBLIC PEACE"
+            "title": "Offences Against Public Peace"
           },
           {
             "chap_num": 3,
-            "title": "PUBLIC ECONOMY"
+            "title": "Public Economy"
           },
           {
             "chap_num": 4,
-            "title": "PUBLIC HEALTH"
+            "title": "Public Health"
           },
           {
             "chap_num": 5,
-            "title": "PUBLIC DECENCY"
+            "title": "Public Decency"
           },
           {
             "chap_num": 6,
-            "title": "PUBLIC WORSHIP"
+            "title": "Public Worship"
           }
         ]
       },
       {
         "part_num": 3,
-        "title": "felonies and misdemeanours against private interest",
+        "title": "Felonies and Misdemeanours Against Private Interest",
         "chapters": [
           {
             "chap_num": 1,
-            "title": "THE PERSON"
+            "title": "The Person",
+            "subchapters": [
+              { "num": "A", "title": "Intentional Killing and Harm" },
+              { "num": "B", "title": "Intentional Force and Interference" },
+              { "num": "C", "title": "Common Provisions" },
+              { "num": "D", "title": "Unintentional Killing and Harm" }
+            ]
           },
           {
             "chap_num": 2,
-            "title": "PRIVATE LIBERTY AND TRANQUILITY"
+            "title": "Private Liberty and Tranquility",
+            "subchapters": [
+              { "num": "A", "title": "Liberty" },
+              { "num": "B", "title": "Sexual Offences" },
+              { "num": "C", "title": "Personal Tranquility" }
+            ]
           },
           {
             "chap_num": 3,
-            "title": "CONFIDENCE"
+            "title": "Confidence"
           },
           {
             "chap_num": 4,
-            "title": "PROPERTY"
+            "title": "Property",
+            "subchapters": [
+              { "num": "A", "title": "Destruction" },
+              { "num": "B", "title": "Against Proprietary Interest" },
+              { "num": "C", "title": "Insolvency" }
+            ]
           },
           {
             "chap_num": 4,
-            "title": "CHILDREN AND THE FAMILY RIGHTS"
+            "title": "Children and the Family Rights"
           }
         ]
       },
       {
         "part_num": 4,
-        "title": "simple offences",
+        "title": "Simple Offences",
         "chapters": [
           {
             "chap_num": -1,
@@ -199,7 +283,7 @@
       },
       {
         "part_num": 5,
-        "title": "transitional and final provisions",
+        "title": "Transitional and Final Provisions",
         "chapters": [
           {
             "chap_num": -1,

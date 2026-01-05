@@ -1,14 +1,20 @@
 import React, { useState } from "react";
 import styles from "./penalTreeStyle.module.css";
+import Link from "next/link";
 
 type BookOptions = "book1" | "book2";
 type PartOptionsBook1 = "part1" | "part2" | "part3" | "part4";
 type PartOptionsBook2 = "part1" | "part2" | "part3" | "part4" | "part5";
 
+interface ChaptersObjectType {
+  title: string;
+  link: string;
+}
+
 interface PartContentType {
   title: string;
   subtitle?: string;
-  chapters: string[];
+  chapters: ChaptersObjectType[];
 }
 
 type Book1PartsType = Record<PartOptionsBook1, PartContentType>;
@@ -36,40 +42,100 @@ const data: BookType = {
       part1: {
         title: "Part 1: Criminal Law",
         chapters: [
-          "Chapter 1: Preliminary Provisions",
-          "Chapter 2: Application of Criminal Law In Time",
-          "Chapter 3: Application of Space",
-          "Chapter 4: Foreign Criminal Law and Judgements",
+          {
+            title: "Chapter 1: Preliminary Provisions",
+            link: "/book-1/part-1/chapter-1",
+          },
+          {
+            title: "Chapter 2: Application of Criminal Law In Time",
+            link: "/book-1/part-1/chapter-2",
+          },
+          {
+            title: "Chapter 3: Application of Space",
+            link: "/book-1/part-1/chapter-3",
+          },
+          {
+            title: "Chapter 4: Foreign Criminal Law and Judgements",
+            link: "/book-1/part-1/chapter-4",
+          },
         ],
       },
       part2: {
         title: "Part 2: Punishment and Preventions",
         chapters: [
-          "Chapter 1: Preliminary Provisions",
-          "Chapter 2: Principal Penalties",
-          "Chapter 3: Accessory Penalties",
-          "Chapter 4: Preventive Measures",
-          "Chapter 5: Recognizance",
-          "Chapter 6: Concurrent and Consecutive Sentences",
-          "Chapter 7: Suspension and Remission of Sentence",
-          "Chapter 8: Expungement of Conviction",
+          {
+            title: "Chapter 1: Preliminary Provisions",
+            link: "/book-1/part-2/chapter-1",
+          },
+          {
+            title: "Chapter 2: Principal Penalties",
+            link: "/book-1/part-2/chapter-2",
+          },
+          {
+            title: "Chapter 3: Accessory Penalties",
+            link: "/book-1/part-2/chapter-3",
+          },
+          {
+            title: "Chapter 4: Preventive Measures",
+            link: "/book-1/part-2/chapter-4",
+          },
+          {
+            title: "Chapter 5: Recognizance",
+            link: "/book-1/part-2/chapter-5",
+          },
+          {
+            title: "Chapter 6: Concurrent and Consecutive Sentences",
+            link: "/book-1/part-2/chapter-6",
+          },
+          {
+            title: "Chapter 7: Suspension and Remission of Sentence",
+            link: "/book-1/part-2/chapter-7",
+          },
+          {
+            title: "Chapter 8: Expungement of Conviction",
+            link: "/book-1/part-2/chapter-8",
+          },
         ],
       },
       part3: {
         title: "Part 3: Criminal Responsibilities",
         subtitle: "of Natural Persons and Corporate Bodies",
         chapters: [
-          "Chapter 1: General Provisions",
-          "Chapter 2: Irresponsibility and Diminished Responsibility",
-          "Chapter 3: Aggravation of Criminal Responsibility of Natural Persons and Corporate Bodies",
-          "Chapter 4: Mitigation and Selection of Sentence",
-          "Chapter 5: Attempt and Conspiracy",
-          "Chapter 6: Participation",
+          {
+            title: "Chapter 1: General Provisions",
+            link: "/book-1/part-3/chapter-1",
+          },
+          {
+            title: "Chapter 2: Irresponsibility and Diminished Responsibility",
+            link: "/book-1/part-3/chapter-2",
+          },
+          {
+            title:
+              "Chapter 3: Aggravation of Criminal Responsibility of Natural Persons and Corporate Bodies",
+            link: "/book-1/part-3/chapter-3",
+          },
+          {
+            title: "Chapter 4: Mitigation and Selection of Sentence",
+            link: "/book-1/part-3/chapter-4",
+          },
+          {
+            title: "Chapter 5: Attempt and Conspiracy",
+            link: "/book-1/part-3/chapter-5",
+          },
+          {
+            title: "Chapter 6: Participation",
+            link: "/book-1/part-3/chapter-6",
+          },
         ],
       },
       part4: {
         title: "Part 4: State Laws",
-        chapters: ["Chapter 1: Jurisdictional Matters"],
+        chapters: [
+          {
+            title: "Chapter 1: Jurisdictional Matters",
+            link: "/book-1/part-4/chapter-1",
+          },
+        ],
       },
     },
   },
@@ -80,43 +146,101 @@ const data: BookType = {
         title: "Part 1: Felonies and Misdeameanours ",
         subtitle: "against the State",
         chapters: [
-          "Chapter 1: The Security of the State",
-          "Chapter 2: Offences Against the Constitution",
-          "Chapter 3: Offences Committed By Public Servants",
-          "Chapter 4: Offences Against Public Authority",
-          "Chapter 3: Offences Against State Guarantees",
+          {
+            title: "Chapter 1: The Security of the State",
+            link: "/book-2/part-1/chapter-1",
+          },
+          {
+            title: "Chapter 2: Offences Against the Constitution",
+            link: "/book-2/part-1/chapter-2",
+          },
+          {
+            title: "Chapter 3: Offences Committed By Public Servants",
+            link: "/book-2/part-1/chapter-3",
+          },
+          {
+            title: "Chapter 4: Offences Against Public Authority",
+            link: "/book-2/part-1/chapter-4",
+          },
+          {
+            title: "Chapter 5: Offences Against State Guarantees",
+            link: "/book-2/part-1/chapter-5",
+          },
         ],
       },
       part2: {
         title: "Part 2: Felonies and Misdeameanours ",
         subtitle: "against the General Interest",
         chapters: [
-          "Chapter 1: Public Safety",
-          "Chapter 2: Offences Against Public Peace",
-          "Chapter 3: Public Economy",
-          "Chapter 4: Public Health",
-          "Chapter 5: Public Decency",
-          "Chapter 6: Public Worship",
+          {
+            title: "Chapter 1: Public Safety",
+            link: "/book-2/part-2/chapter-1",
+          },
+          {
+            title: "Chapter 2: Offences Against Public Peace",
+            link: "/book-2/part-2/chapter-2",
+          },
+          {
+            title: "Chapter 3: Public Economy",
+            link: "/book-2/part-2/chapter-3",
+          },
+          {
+            title: "Chapter 4: Public Health",
+            link: "/book-2/part-2/chapter-4",
+          },
+          {
+            title: "Chapter 5: Public Decency",
+            link: "/book-2/part-2/chapter-5",
+          },
+          {
+            title: "Chapter 6: Public Worship",
+            link: "/book-2/part-2/chapter-6",
+          },
         ],
       },
       part3: {
         title: "Part 3: Felonies and Misdeameanours ",
         subtitle: "against Private Interest",
         chapters: [
-          "Chapter 1: The Person",
-          "Chapter 2: Private Liberty and Tranquility",
-          "Chapter 3: Confidence",
-          "Chapter 4: Property",
-          "Chapter 5: Children and Family Rights",
+          {
+            title: "Chapter 1: The Person",
+            link: "/book-2/part-3/chapter-1",
+          },
+          {
+            title: "Chapter 2: Private Liberty and Tranquility",
+            link: "/book-2/part-3/chapter-2",
+          },
+          {
+            title: "Chapter 3: Confidence",
+            link: "/book-2/part-3/chapter-3",
+          },
+          {
+            title: "Chapter 4: Property",
+            link: "/book-2/part-3/chapter-4",
+          },
+          {
+            title: "Chapter 5: Children and Family Rights",
+            link: "/book-2/part-3/chapter-5",
+          },
         ],
       },
       part4: {
         title: "Part 4: Simple Offences",
-        chapters: ["Chapter 1: Theft and Larceny"],
+        chapters: [
+          {
+            title: "Chapter 1: Theft and Larceny",
+            link: "/book-2/part-4/chapter-1",
+          },
+        ],
       },
       part5: {
         title: "Part 5: Transitional and Final Provisions",
-        chapters: ["Chapter 1: Theft and Larceny"],
+        chapters: [
+          {
+            title: "Chapter 1: Theft and Larceny",
+            link: "/book-2/part-5/chapter-1",
+          },
+        ],
       },
     },
   },
@@ -338,13 +462,15 @@ const PenalTree = () => {
                 >
                   {String(index + 1).padStart(2, "0")}
                 </span>
-                <span
-                  className={`${styles.chapterTitle} ${
-                    hoveredChapter === index ? styles.chapterTitleHovered : ""
-                  }`}
-                >
-                  {chapter.split(": ")[1]}
-                </span>
+                <Link href={chapter.link}>
+                  <span
+                    className={`${styles.chapterTitle} ${
+                      hoveredChapter === index ? styles.chapterTitleHovered : ""
+                    }`}
+                  >
+                    {chapter.title.split(": ")[1]}
+                  </span>
+                </Link>
               </span>
             </div>
           ))}

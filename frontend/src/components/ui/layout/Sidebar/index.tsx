@@ -151,7 +151,6 @@ const Sidebar = ({
   activateMobileNavStyling = false,
 }: SidebarMainProps) => {
   const pathname = usePathname();
-
   const [openMap, setOpenMap] = useState<Record<string, boolean>>({});
 
   // Open current section in sidebar when navigated to

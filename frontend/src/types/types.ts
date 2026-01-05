@@ -3,6 +3,30 @@ export enum ContentCategories {
   CHAP = "Chapter",
 }
 
+export type NavigationDataType = {
+  title: string;
+  desc: string;
+  parts: {
+    part_num: number;
+    title: string;
+    chapters: (
+      | {
+          chap_num: number;
+          title: string;
+          subchapters: {
+            num: string;
+            title: string;
+          }[];
+        }
+      | {
+          chap_num: number;
+          title: string;
+          subchapters?: undefined;
+        }
+    )[];
+  }[];
+}[];
+
 export interface LinkType {
   num: number | string;
   title: string;

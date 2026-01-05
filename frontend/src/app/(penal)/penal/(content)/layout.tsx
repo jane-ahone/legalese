@@ -1,6 +1,6 @@
 "use client";
 import Header from "@/components/ui/layout/Header/CategoryHeader";
-import SidebarMain from "@/components/ui/layout/Sidebar";
+import NavigationSidebar from "@/components/ui/layout/Sidebar";
 import { useState, useEffect } from "react";
 
 export default function SidebarLayout({
@@ -22,20 +22,6 @@ export default function SidebarLayout({
     return () => window.removeEventListener("resize", handleResize);
   }, []);
 
-  // // Prevent body scroll when sidebar is open on mobile
-  // useEffect(() => {
-  //   if (isSidebarOpen) {
-  //     document.body.style.overflow = "hidden";
-  //   } else {
-  //     document.body.style.overflow = "unset";
-  //   }
-
-  //   // Cleanup on unmount
-  //   return () => {
-  //     document.body.style.overflow = "unset";
-  //   };
-  // }, [isSidebarOpen]);
-
   return (
     <div>
       <Header />
@@ -49,7 +35,7 @@ export default function SidebarLayout({
       )}
 
       <main className="md:grid grid-cols-[0.4fr_1fr] md:min-h-screen">
-        <SidebarMain
+        <NavigationSidebar
           isOpen={isSidebarOpen}
           onClose={() => setIsSidebarOpen(false)}
         />
