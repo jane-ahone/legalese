@@ -14,14 +14,25 @@ export default function Home() {
 
         <section className={styles.hero}>
           <div className={styles.heroBlur}>
-            <h2 className={styles.heroTitle}>
+            <h2 className={clsx("lg:hidden", styles.heroTitle)}>
               Explore Cameroon&apos;s Penal Code Effortlessly
             </h2>
 
-            <p className={styles.heroDescription}>
+            <p className={clsx("lg:hidden", styles.heroDescription)}>
               Search through the complete penal code quickly and easily. No more
               flipping through thick books or hundred page PDFs
             </p>
+
+            <div className={clsx("hidden lg:flex", styles.heroDiv)}>
+              <h2 className={styles.heroTitle}>
+                Explore Cameroon&apos;s Penal Code Effortlessly
+              </h2>
+
+              <p className={styles.heroDescription}>
+                Search through the complete penal code quickly and easily. No
+                more flipping through thick books or hundred page PDFs
+              </p>
+            </div>
             <div className={styles.ctaCntr}>
               <Link href="/penal" className={styles.cta}>
                 Get Started
