@@ -99,7 +99,7 @@
 }
 .featureSection {
   text-align: center;
-  padding: 2rem;
+  padding: 0 2rem 2rem 2rem;
   color: white;
   backdrop-filter: blur(3.5px);
   background: rgb(14, 11, 11);
@@ -122,7 +122,7 @@
 .featureSectionHeaderText {
   text-align: center;
   font-family: "Poppins";
-  font-size: 1.5rem;
+  font-size: 2.5rem;
   font-weight: 600;
   letter-spacing: -0.0325rem;
 }
@@ -130,7 +130,7 @@
 .featureSectionDescription {
   font-family: "Poppins";
   text-wrap: balance;
-  font-size: 0.75rem;
+  font-size: 0.895rem;
   line-height: 2;
 }
 
@@ -148,7 +148,6 @@
   justify-content: space-around;
   border-radius: 30px;
   width: 90%;
-  height: 200px;
   border: 1px solid white;
   background-color: rgba(128, 128, 128, 0.303);
   z-index: 1000;
@@ -168,8 +167,13 @@
   font-size: 5rem;
   font-weight: 600;
   text-wrap: balance;
-
   text-align: center;
+}
+
+@media (min-width: 375px) {
+  .featureItem {
+    width: 100%;
+  }
 }
 
 @media (min-width: 425px) {
@@ -178,9 +182,6 @@
   }
   .featureSectionDescription {
     font-size: 1rem;
-  }
-  .featureItem {
-    width: 100%;
   }
 }
 
