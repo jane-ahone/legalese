@@ -14,6 +14,7 @@
   color: white;
   transition: all 0.3s ease;
   z-index: 1000;
+  will-change: background-color, box-shadow;
 }
 
 .scrolled {
@@ -31,9 +32,6 @@
   vertical-align: middle;
   cursor: pointer;
   transition: all 0.3s ease-in;
-}
-.menuButton:hover {
-  transform: scale(1.15);
 }
 
 /* Search bar - Mobile */
@@ -60,7 +58,7 @@
 
 .searchCntr:active,
 .askAICntr:active {
-  transform: scale(0.98)
+  transform: scale(0.98);
 }
 
 .askAICntr {
@@ -172,7 +170,7 @@
     transition: color 0.2s ease;
   }
   .linkName:hover {
-    color: #edece7;
+    color: #8d8d8d;
   }
 
   .linkItems {

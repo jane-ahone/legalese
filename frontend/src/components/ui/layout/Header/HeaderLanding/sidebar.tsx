@@ -44,6 +44,7 @@ export default function HeaderSidebar({
         "w-full absolute top-full h-screen left-0 bg-[#1b1b1b] text-white transition-all duration-500 ease-in-out",
         className
       )}
+      id="headerSidebar"
       role="navigation"
       aria-label="Side navigation"
     >

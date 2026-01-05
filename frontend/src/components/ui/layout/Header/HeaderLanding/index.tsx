@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import clsx from "clsx";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import styles from "./style.module.css";
 import SearchModal from "@/components/ui/Modal/SearchModal";
 import { BotMessageSquareIcon, Search, X } from "lucide-react";
@@ -34,6 +34,56 @@ export default function Header({
   const [isSearchBarOpen, setIsSearchBarOpen] = useState(false);
   const [isHeaderSidebarOpen, setIsHeaderSidebarOpen] = useState(false);
   const [openDropdowns, setOpenDropdowns] = useState<Set<string>>(new Set());
+  const headerRef = useRef<HTMLElement>(null);
+  const searchButtonRef = useRef<HTMLButtonElement>(null);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    const sentinel = document.createElement("div");
+    sentinel.style.position = "absolute";
+    sentinel.style.top = "50px";
+    sentinel.style.height = "1px";
+    document.body.prepend(sentinel);
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setScrolled(!entry.isIntersecting);
+      },
+      { threshold: 0 }
+    );
+
+    observer.observe(sentinel);
+    return () => {
+      observer.disconnect();
+      sentinel.remove();
+    };
+  }, []);
+
+  // Keyboard support
+
+  useEffect(() => {
+    const handleEscape = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        if (isSearchBarOpen) setIsSearchBarOpen(false);
+        if (isHeaderSidebarOpen) setIsHeaderSidebarOpen(false);
+        setOpenDropdowns(new Set());
+      }
+    };
+
+    window.addEventListener("keydown", handleEscape);
+    return () => window.removeEventListener("keydown", handleEscape);
+  }, [isSearchBarOpen, isHeaderSidebarOpen]);
+
+  // Toggle Functions
+
+  const toggleSearchBar = () => {
+    if (isSearchBarOpen) {
+      setIsSearchBarOpen(false);
+      searchButtonRef.current?.focus();
+    } else {
+      setIsSearchBarOpen(true);
+    }
+  };
 
   const toggleDropdown = (id: string) => {
     const newOpenDropdowns = new Set(openDropdowns);
@@ -45,33 +95,9 @@ export default function Header({
     setOpenDropdowns(newOpenDropdowns);
   };
 
-  // useEffect(() => {
-  //   const body = document.querySelector("body");
-  //   if (body) {
-  //     if (isSearchBarOpen) {
-  //       body.style.overflowY = "hidden";
-  //     } else {
-  //       body.style.overflowY = "none";
-  //     }
-  //   }
-  // }, [isSearchBarOpen]);
-
-  // Monitor page position - could be performance issue
-
-  useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 50);
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  // Toggle Functions
-
-  const toggleSearchBar = () => {
-    setIsSearchBarOpen(true);
-  };
-
   return (
     <header
+      ref={headerRef}
       className={clsx(styles.header, {
         [styles.scrolled]: scrolled || isHeaderSidebarOpen,
         "!relative !bg-[#0e0b0b]": !isHeaderFixed,
@@ -84,25 +110,41 @@ export default function Header({
           <Link href="/">Legalese</Link>
         </h1>
         <span className="flex items-center gap-3 sm:gap-4">
-          <ul className={styles.searchCntr}>
-            <Search width={14} onClick={toggleSearchBar} color="white" />
-          </ul>
+          <button
+            className={styles.searchCntr}
+            onClick={toggleSearchBar}
+            aria-label="Open search"
+            ref={searchButtonRef}
+          >
+            <Search width={14} color="white" />
+          </button>
 
-          <ul className={clsx(styles.askAICntr)}>
+          <button className={clsx(styles.askAICntr)} aria-label="Open AI chat">
             <BotMessageSquareIcon width={14} />
-          </ul>
+          </button>
 
           <span className="flex items-center">
             {!isHeaderSidebarOpen ? (
               // Menu Butoon
-              <div onClick={() => setIsHeaderSidebarOpen(true)}>
+              <button
+                onClick={() => setIsHeaderSidebarOpen(true)}
+                aria-label="Open navigation menu"
+                aria-controls="headerSidebar"
+                aria-expanded="false"
+                ref={menuButtonRef}
+              >
                 <Menu width={20} className={styles.menuButton} />
-              </div>
+              </button>
             ) : (
               // Exit button
-              <div onClick={() => setIsHeaderSidebarOpen(false)}>
+              <button
+                onClick={() => setIsHeaderSidebarOpen(false)}
+                aria-label="Close navigation menu"
+                aria-controls="headerSidebar"
+                aria-expanded="true"
+              >
                 <X width={20} className={styles.menuButton} />
-              </div>
+              </button>
             )}
           </span>
         </span>
@@ -122,24 +164,33 @@ export default function Header({
       {/* Tablet */}
 
       <div className="hidden md:flex justify-between w-full items-center lg:hidden">
-        <span className="flex items-center">
-          <Menu width={20} className={styles.menuButton} />
+        <button
+          onClick={() => setIsHeaderSidebarOpen(!isHeaderSidebarOpen)}
+          className="cursor-pointer hover:bg-gray-500 px-1 rounded-sm"
+        >
+          {!isHeaderSidebarOpen ? (
+            <Menu width={20} className={styles.menuButton} />
+          ) : (
+            <X width={20} className={styles.menuButton} />
+          )}
+
           <span className={clsx("ml-4 hidden sm:inline", styles.menuText)}>
-            Menu
+            {!isHeaderSidebarOpen ? "Menu" : "Exit"}
           </span>
-        </span>
+        </button>
+
         <h1 className={styles.logo}>
           <Link href="/">Legalese</Link>
         </h1>
         <span className="flex items-center gap-4">
-          <ul className={styles.searchCntr}>
+          <button className={styles.searchCntr}>
             <Search width={14} onClick={toggleSearchBar} color="white" />
-          </ul>
+          </button>
 
-          <ul className={clsx("!hidden sm:!flex", styles.askAICntr)}>
+          <button className={clsx("!hidden sm:!flex", styles.askAICntr)}>
             <span>Ask AI</span>
             <BotMessageSquareIcon width={14} />
-          </ul>
+          </button>
         </span>
 
         {isSearchBarOpen && (
@@ -212,6 +263,11 @@ export default function Header({
             <SearchModal setIsSearchBarOpen={setIsSearchBarOpen} />
           )}
         </div>
+      </div>
+
+      <div role="status" aria-live="polite" className="sr-only">
+        {isHeaderSidebarOpen && "Navigation menu opened"}
+        {isSearchBarOpen && "Search opened"}
       </div>
     </header>
   );
