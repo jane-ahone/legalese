@@ -38,6 +38,8 @@ export default function Header({
   const searchButtonRef = useRef<HTMLButtonElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
 
+  console.log(isHeaderSidebarOpen);
+
   useEffect(() => {
     const sentinel = document.createElement("div");
     sentinel.style.position = "absolute";
@@ -158,7 +160,9 @@ export default function Header({
 
       <HeaderSidebar
         navItems={options}
-        className={clsx("left-full", { "!left-0": isHeaderSidebarOpen })}
+        className={clsx("left-full opacity-0 invisible pointer-events-none", {
+          "!left-0 ": isHeaderSidebarOpen,
+        })}
       />
 
       {/* Tablet */}

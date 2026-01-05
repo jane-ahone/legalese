@@ -13,7 +13,7 @@ const Card = ({ title, description, className }: CardProps) => {
     <Link
       href=""
       className={clsx(
-        "group relative max-h-72 rounded-lg overflow-hidden shadow-lg",
+        "group relative h-96 rounded-lg overflow-hidden shadow-lg",
         className
       )}
     >
