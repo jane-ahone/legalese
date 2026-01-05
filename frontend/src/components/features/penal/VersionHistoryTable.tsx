@@ -67,16 +67,6 @@ const VersionHistoryTable = () => {
                 </td>
                 <td className={clsx(styles.tableCell, styles.changesCell)}>
                   {item.changes}
-                  <div className={styles.mobileEnacted}>{item.enacted}</div>
-                </td>
-                <td
-                  className={clsx(
-                    styles.tableCell,
-                    styles.hideOnMobile,
-                    styles.enactedCell
-                  )}
-                >
-                  {item.enacted}
                 </td>
               </tr>
             ))}
