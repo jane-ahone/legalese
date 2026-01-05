@@ -14,16 +14,14 @@ export default function Home() {
 
         <section className={styles.hero}>
           <div className={styles.heroBlur}>
-            <h2 className={styles.heroSubtitle}>
+            <h2 className={styles.heroTitle}>
               Explore Cameroon&apos;s Penal Code Effortlessly
             </h2>
 
-            <div className={styles.heroDiv}>
-              <p className={styles.heroDescription}>
-                Search through the complete penal code quickly and easily. No
-                more flipping through thick books or hundred page PDFs
-              </p>
-            </div>
+            <p className={styles.heroDescription}>
+              Search through the complete penal code quickly and easily. No more
+              flipping through thick books or hundred page PDFs
+            </p>
             <div className={styles.ctaCntr}>
               <Link href="/penal" className={styles.cta}>
                 Get Started

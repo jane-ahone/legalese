@@ -23,7 +23,6 @@
 
   background-blend-mode: overlay;
   color: white;
-  padding: 2rem;
   text-align: center;
   display: grid;
   align-items: end;
@@ -39,36 +38,31 @@
   object-position: center;
 }
 
-.heroSubtitle {
-  font-size: 2rem;
+.heroTitle {
+  font-size: 2.25rem;
   text-align: center;
   line-height: 1.2;
   grid-row: 4;
   color: transparent;
   background: linear-gradient(180deg, #ffffff, #d4d4d4, #a8a8a8, #7a7a7a);
   background-clip: text;
-}
-
-.heroDiv {
-  justify-self: center;
-  grid-row: 5;
+  text-wrap: balance;
 }
 
 .heroDescription {
-  text-align: center;
+  padding: 0 0.5rem;
+  grid-row: 5;
+  text-wrap: balance;
   font-size: 1rem;
-  font-weight: 400;
   line-height: 1.8;
-  max-width: 100%;
-  margin-bottom: 0.15rem;
 }
 
 .ctaCntr {
   grid-row: 7;
+  padding: 0 2rem;
 }
 
 .cta {
-  margin-top: 2.5rem;
   border-radius: 0.5rem;
   background: #fff;
   cursor: pointer;
@@ -81,7 +75,6 @@
   font-size: 1rem;
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
   border: none;
-  text-decoration: none;
 }
 
 .cta:hover {
@@ -95,6 +88,7 @@
 }
 
 .heroDisclaimer {
+  margin-top: 1.5rem;
   align-self: flex-end;
   text-align: center;
   font-size: 0.875rem;
