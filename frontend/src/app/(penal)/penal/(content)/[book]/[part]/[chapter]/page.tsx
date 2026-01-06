@@ -5,12 +5,11 @@
 import clsx from "clsx";
 import styles from "./ChapterTemplate.module.css";
 import { usePathname, useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Chapter, ChaptersResponse, TocChapter } from "@/types/types";
 import { ChevronLeft, ChevronRight, Home } from "lucide-react";
 import { determineNavigationUrls, isUrlValid } from "@/utils/determineNextUrl";
 import Link from "next/link";
-import React from "react";
 
 const routeProcessing = (route: string) => {
   const match = route.match(/book-(\d+)\/part-(\d+)\/chapter-(\d+)/);
@@ -24,7 +23,6 @@ const routeProcessing = (route: string) => {
 
 const ChapterTemplate = () => {
   const pathname = usePathname();
-
   const router = useRouter();
 
   const [selectedBook, selectedPart, selectedChapter] =
@@ -39,6 +37,7 @@ const ChapterTemplate = () => {
 
   if (isValid.status == false) {
     router.push("/not-found");
+    return null;
   }
 
   // Fetch next route
@@ -70,7 +69,6 @@ const ChapterTemplate = () => {
         }
 
         const result: ChaptersResponse = await response.json();
-        console.log(result);
         setChapter(result.chapter);
         setToc(result.toc);
       } catch (error) {
@@ -82,7 +80,7 @@ const ChapterTemplate = () => {
         setIsLoading(false);
       }
     })();
-  }, [selectedBook, selectedPart, selectedChapter]); // Refetches when route changes
+  }, [selectedBook, selectedPart, selectedChapter]);
 
   // Sample tags data
   const tags = [

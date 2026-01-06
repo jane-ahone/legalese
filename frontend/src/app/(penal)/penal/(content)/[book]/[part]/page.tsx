@@ -40,7 +40,11 @@ const page = () => {
     router.push("/not-found");
     return null;
   }
-
+  if (selectedBook == 1 && selectedPart > 4) {
+    console.error(result.error);
+    router.push("/not-found");
+    return null;
+  }
   return (
     <section className={styles.section}>
       <p className={styles.bookTitle}>

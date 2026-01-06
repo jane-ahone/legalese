@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import styles from "./penalTreeStyle.module.css";
 import Link from "next/link";
+import { ArrowUpRightFromSquare } from "lucide-react";
 
 type BookOptions = "book1" | "book2";
 type PartOptionsBook1 = "part1" | "part2" | "part3" | "part4";
@@ -44,19 +45,19 @@ const data: BookType = {
         chapters: [
           {
             title: "Chapter 1: Preliminary Provisions",
-            link: "/book-1/part-1/chapter-1",
+            link: "/penal/book-1/part-1/chapter-1",
           },
           {
             title: "Chapter 2: Application of Criminal Law In Time",
-            link: "/book-1/part-1/chapter-2",
+            link: "/penal/book-1/part-1/chapter-2",
           },
           {
             title: "Chapter 3: Application of Space",
-            link: "/book-1/part-1/chapter-3",
+            link: "/penal/book-1/part-1/chapter-3",
           },
           {
             title: "Chapter 4: Foreign Criminal Law and Judgements",
-            link: "/book-1/part-1/chapter-4",
+            link: "/penal/book-1/part-1/chapter-4",
           },
         ],
       },
@@ -65,35 +66,35 @@ const data: BookType = {
         chapters: [
           {
             title: "Chapter 1: Preliminary Provisions",
-            link: "/book-1/part-2/chapter-1",
+            link: "/penal/book-1/part-2/chapter-1",
           },
           {
             title: "Chapter 2: Principal Penalties",
-            link: "/book-1/part-2/chapter-2",
+            link: "/penal/book-1/part-2/chapter-2",
           },
           {
             title: "Chapter 3: Accessory Penalties",
-            link: "/book-1/part-2/chapter-3",
+            link: "/penal/book-1/part-2/chapter-3",
           },
           {
             title: "Chapter 4: Preventive Measures",
-            link: "/book-1/part-2/chapter-4",
+            link: "/penal/book-1/part-2/chapter-4",
           },
           {
             title: "Chapter 5: Recognizance",
-            link: "/book-1/part-2/chapter-5",
+            link: "/penal/book-1/part-2/chapter-5",
           },
           {
             title: "Chapter 6: Concurrent and Consecutive Sentences",
-            link: "/book-1/part-2/chapter-6",
+            link: "/penal/book-1/part-2/chapter-6",
           },
           {
             title: "Chapter 7: Suspension and Remission of Sentence",
-            link: "/book-1/part-2/chapter-7",
+            link: "/penal/book-1/part-2/chapter-7",
           },
           {
             title: "Chapter 8: Expungement of Conviction",
-            link: "/book-1/part-2/chapter-8",
+            link: "/penal/book-1/part-2/chapter-8",
           },
         ],
       },
@@ -103,28 +104,28 @@ const data: BookType = {
         chapters: [
           {
             title: "Chapter 1: General Provisions",
-            link: "/book-1/part-3/chapter-1",
+            link: "/penal/book-1/part-3/chapter-1",
           },
           {
             title: "Chapter 2: Irresponsibility and Diminished Responsibility",
-            link: "/book-1/part-3/chapter-2",
+            link: "/penal/book-1/part-3/chapter-2",
           },
           {
             title:
               "Chapter 3: Aggravation of Criminal Responsibility of Natural Persons and Corporate Bodies",
-            link: "/book-1/part-3/chapter-3",
+            link: "/penal/book-1/part-3/chapter-3",
           },
           {
             title: "Chapter 4: Mitigation and Selection of Sentence",
-            link: "/book-1/part-3/chapter-4",
+            link: "/penal/book-1/part-3/chapter-4",
           },
           {
             title: "Chapter 5: Attempt and Conspiracy",
-            link: "/book-1/part-3/chapter-5",
+            link: "/penal/book-1/part-3/chapter-5",
           },
           {
             title: "Chapter 6: Participation",
-            link: "/book-1/part-3/chapter-6",
+            link: "/penal/book-1/part-3/chapter-6",
           },
         ],
       },
@@ -133,7 +134,7 @@ const data: BookType = {
         chapters: [
           {
             title: "Chapter 1: Jurisdictional Matters",
-            link: "/book-1/part-4/chapter-1",
+            link: "/penal/book-1/part-4/chapter-1",
           },
         ],
       },
@@ -148,23 +149,23 @@ const data: BookType = {
         chapters: [
           {
             title: "Chapter 1: The Security of the State",
-            link: "/book-2/part-1/chapter-1",
+            link: "/penal/book-2/part-1/chapter-1",
           },
           {
             title: "Chapter 2: Offences Against the Constitution",
-            link: "/book-2/part-1/chapter-2",
+            link: "/penal/book-2/part-1/chapter-2",
           },
           {
             title: "Chapter 3: Offences Committed By Public Servants",
-            link: "/book-2/part-1/chapter-3",
+            link: "/penal/book-2/part-1/chapter-3",
           },
           {
             title: "Chapter 4: Offences Against Public Authority",
-            link: "/book-2/part-1/chapter-4",
+            link: "/penal/book-2/part-1/chapter-4",
           },
           {
             title: "Chapter 5: Offences Against State Guarantees",
-            link: "/book-2/part-1/chapter-5",
+            link: "/penal/book-2/part-1/chapter-5",
           },
         ],
       },
@@ -174,27 +175,27 @@ const data: BookType = {
         chapters: [
           {
             title: "Chapter 1: Public Safety",
-            link: "/book-2/part-2/chapter-1",
+            link: "/penal/book-2/part-2/chapter-1",
           },
           {
             title: "Chapter 2: Offences Against Public Peace",
-            link: "/book-2/part-2/chapter-2",
+            link: "/penal/book-2/part-2/chapter-2",
           },
           {
             title: "Chapter 3: Public Economy",
-            link: "/book-2/part-2/chapter-3",
+            link: "/penal/book-2/part-2/chapter-3",
           },
           {
             title: "Chapter 4: Public Health",
-            link: "/book-2/part-2/chapter-4",
+            link: "/penal/book-2/part-2/chapter-4",
           },
           {
             title: "Chapter 5: Public Decency",
-            link: "/book-2/part-2/chapter-5",
+            link: "/penal/book-2/part-2/chapter-5",
           },
           {
             title: "Chapter 6: Public Worship",
-            link: "/book-2/part-2/chapter-6",
+            link: "/penal/book-2/part-2/chapter-6",
           },
         ],
       },
@@ -204,23 +205,23 @@ const data: BookType = {
         chapters: [
           {
             title: "Chapter 1: The Person",
-            link: "/book-2/part-3/chapter-1",
+            link: "/penal/book-2/part-3/chapter-1",
           },
           {
             title: "Chapter 2: Private Liberty and Tranquility",
-            link: "/book-2/part-3/chapter-2",
+            link: "/penal/book-2/part-3/chapter-2",
           },
           {
             title: "Chapter 3: Confidence",
-            link: "/book-2/part-3/chapter-3",
+            link: "/penal/book-2/part-3/chapter-3",
           },
           {
             title: "Chapter 4: Property",
-            link: "/book-2/part-3/chapter-4",
+            link: "/penal/book-2/part-3/chapter-4",
           },
           {
             title: "Chapter 5: Children and Family Rights",
-            link: "/book-2/part-3/chapter-5",
+            link: "/penal/book-2/part-3/chapter-5",
           },
         ],
       },
@@ -229,7 +230,7 @@ const data: BookType = {
         chapters: [
           {
             title: "Chapter 1: Theft and Larceny",
-            link: "/book-2/part-4/chapter-1",
+            link: "/penal/book-2/part-4/chapter-1",
           },
         ],
       },
@@ -238,7 +239,7 @@ const data: BookType = {
         chapters: [
           {
             title: "Chapter 1: Theft and Larceny",
-            link: "/book-2/part-5/chapter-1",
+            link: "./penal/book-2/part-5/chapter-1",
           },
         ],
       },
@@ -298,7 +299,7 @@ const PenalTree = () => {
       <div className={styles.treeContainer}>
         {/* Books Column */}
         <div className={styles.booksColumn}>
-          {Object.entries(data).map(([bookKey, book]) => (
+          {Object.entries(data).map(([bookKey, book], index) => (
             <button
               key={bookKey}
               onClick={() => {
@@ -315,6 +316,9 @@ const PenalTree = () => {
                 }`}
               >
                 {bookKey === "book1" ? "Book One" : "Book Two"}
+                <Link href={`/penal/book-${index + 1}`}>
+                  <ArrowUpRightFromSquare width={18} />
+                </Link>
               </span>
               <span
                 className={`${styles.bookTitle} ${
@@ -323,6 +327,7 @@ const PenalTree = () => {
               >
                 {book.title.split(": ")[1]}
               </span>
+
               {selectedBook === bookKey && (
                 <div className={styles.bookIndicator} />
               )}
@@ -377,6 +382,9 @@ const PenalTree = () => {
                 }`}
               >
                 Part {index + 1}
+                <Link href={`/penal/book-1/part-${index + 1}`}>
+                  <ArrowUpRightFromSquare width={18} />
+                </Link>
               </span>
               <span
                 className={`${styles.partTitle} ${
@@ -443,8 +451,9 @@ const PenalTree = () => {
         {/* Chapters Column */}
         <div className={styles.chaptersColumn}>
           {currentPart.chapters.map((chapter, index) => (
-            <div
+            <Link
               key={index}
+              href={chapter.link}
               onMouseEnter={() => setHoveredChapter(index)}
               onMouseLeave={() => setHoveredChapter(null)}
               className={`${styles.chapterItem} ${
@@ -462,17 +471,15 @@ const PenalTree = () => {
                 >
                   {String(index + 1).padStart(2, "0")}
                 </span>
-                <Link href={chapter.link}>
-                  <span
-                    className={`${styles.chapterTitle} ${
-                      hoveredChapter === index ? styles.chapterTitleHovered : ""
-                    }`}
-                  >
-                    {chapter.title.split(": ")[1]}
-                  </span>
-                </Link>
+                <span
+                  className={`${styles.chapterTitle} ${
+                    hoveredChapter === index ? styles.chapterTitleHovered : ""
+                  }`}
+                >
+                  {chapter.title.split(": ")[1]}
+                </span>
               </span>
-            </div>
+            </Link>
           ))}
         </div>
       </div>

@@ -4,7 +4,6 @@ import { ChevronRight, X } from "@/components/ui/Icon";
 import styles from "./style.module.css";
 import data from "@/data/data.json";
 import { Dispatch, JSX, SetStateAction, useEffect, useState } from "react";
-import { toSentenceCase } from "@/utils/toSentenceCase";
 import clsx from "clsx";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -130,7 +129,7 @@ const Options = ({
           <span className={styles.optionNum}>
             {prefix.toUpperCase()} {num}:
           </span>{" "}
-          <span className={styles.optionTitle}>{toSentenceCase(title)}</span>
+          <span className={styles.optionTitle}>{title}</span>
         </p>
       </Link>
       {icon && (

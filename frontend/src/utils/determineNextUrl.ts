@@ -9,6 +9,7 @@ interface ValidityReturns {
 
 const navigationMap = rawPenalNavigationMap as NavigationMap;
 
+// Can be optimised
 export function isUrlValid(currentNavData: number[]): ValidityReturns {
   // If we can return the values; last partNum and last chapter Num, then the url is valid
   try {
