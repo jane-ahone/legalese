@@ -92,7 +92,6 @@
 }
 
 .tocList {
-  list-style: none;
   padding: 0;
   margin: 0;
 }
@@ -396,7 +395,6 @@
 
 /* Main list styling */
 .tocList {
-  list-style: none;
   padding: 0;
   margin: 0;
 }
@@ -445,7 +443,6 @@
 
 /* Nested sections list */
 .tocList > li > ul {
-  list-style: none;
   padding: 0;
   margin: 0.5rem 0 0 0;
   padding-left: 1rem;

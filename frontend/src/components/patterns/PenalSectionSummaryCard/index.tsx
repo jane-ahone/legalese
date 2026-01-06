@@ -8,8 +8,9 @@ import Link from "next/link";
 
 interface LinkCardProps {
   type: ContentCategories;
-  title: string | number;
-  content: string;
+  partNumber: string | number;
+  title: string;
+  description: string;
 }
 
 const constructUrl = (
@@ -31,18 +32,19 @@ const constructUrl = (
   return url;
 };
 
-const LinkCard = ({ type, title, content }: LinkCardProps) => {
+const LinkCard = ({ type, title, partNumber, description }: LinkCardProps) => {
   const pathname = usePathname();
-  const destinationUrl = constructUrl(type, pathname, title);
+  const destinationUrl = constructUrl(type, pathname, partNumber);
 
   return (
     <Link href={destinationUrl} className={styles.sectionCntr}>
       <section className={styles.section}>
-        <ExternalLink className={styles.externalLink} />
-        <p className={styles.chapterTitle}>
-          {type} {title}
+        <p className={styles.chapterNum}>
+          {type} {partNumber}
+          <ExternalLink className={styles.externalLink} />
         </p>
-        <p className={styles.chapterContent}>{content}</p>
+        <p className={styles.chapterTitle}>{title}</p>
+        <p className={styles.chapterDescription}>{description}</p>
       </section>
     </Link>
   );

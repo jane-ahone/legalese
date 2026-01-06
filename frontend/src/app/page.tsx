@@ -4,11 +4,18 @@ import Link from "next/link";
 import { ChevronRight, ChevronRightCircle, Plus } from "lucide-react";
 import clsx from "clsx";
 import Header from "@/components/ui/layout/Header/HeaderLanding";
+import { NavItem } from "@/types/types";
+
+const defaultHeaderOptions: NavItem[] = [
+  { id: "/penal", label: "Penal Code", isLink: true },
+  { id: "/labour", label: "Labour Code", isLink: true },
+  { id: "/constitution", label: "Constitution ", isLink: true },
+];
 
 export default function Home() {
   return (
     <>
-      <Header isHeaderFixed={true} />
+      <Header isHeaderFixed={true} options={defaultHeaderOptions} />
       <main>
         {/* Hero */}
 

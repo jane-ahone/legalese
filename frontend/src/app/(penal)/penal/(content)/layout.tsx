@@ -1,5 +1,5 @@
 "use client";
-import Header from "@/components/ui/layout/Header/CategoryHeader";
+import Header from "@/components/ui/layout/Header/HeaderLanding";
 import NavigationSidebar from "@/components/ui/layout/Sidebar";
 import { useState, useEffect } from "react";
 
@@ -8,7 +8,7 @@ export default function SidebarLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+  const [isSidebarOpen, setIsSidebarOpen] = useState(true);
 
   // Close sidebar when clicking outside on mobile
   useEffect(() => {
@@ -24,21 +24,40 @@ export default function SidebarLayout({
 
   return (
     <div>
-      <Header />
+      <Header
+        options={undefined}
+        isHeaderFixed={true}
+        addCustomSidebar={true}
+        isCustomSidebarOpen={isSidebarOpen}
+        setIsCustomSidebarOpen={setIsSidebarOpen}
+      />
 
       {/* Mobile Overlay */}
       {isSidebarOpen && (
         <div
-          className="fixed inset-0 bg-[#000000cf] bg-opacity-50 z-40 md:hidden"
+          className="fixed inset-0 bg-[#000000dc] backdrop-blur-xs bg-opacity-50 z-40 lg:hidden"
           onClick={() => setIsSidebarOpen(false)}
         />
       )}
 
-      <main className="md:grid grid-cols-[0.4fr_1fr] md:min-h-screen">
-        <NavigationSidebar
-          isOpen={isSidebarOpen}
-          onClose={() => setIsSidebarOpen(false)}
-        />
+      <main className="lg:flex lg:min-h-screen">
+        {/* Closed on mobile and tablet */}
+
+        <div className="lg:hidden">
+          <NavigationSidebar
+            isOpen={isSidebarOpen}
+            closeSidebar={() => setIsSidebarOpen(false)}
+          />
+        </div>
+
+        {/* Always open on desktop */}
+        <div className="hidden lg:block">
+          <NavigationSidebar
+            isOpen={true}
+            closeSidebar={() => setIsSidebarOpen(false)}
+          />
+        </div>
+
         <div className="md:ml-0">{children}</div>
       </main>
     </div>

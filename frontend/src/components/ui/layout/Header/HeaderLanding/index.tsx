@@ -1,34 +1,29 @@
 "use client";
 import Link from "next/link";
 import clsx from "clsx";
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, Dispatch, SetStateAction } from "react";
 import styles from "./style.module.css";
 import SearchModal from "@/components/ui/Modal/SearchModal";
 import { BotMessageSquareIcon, Search, X } from "lucide-react";
 import { Menu } from "@/components/ui/Icon";
 import HeaderSidebar from "./sidebar";
+import { NavItem } from "@/types/types";
 
-interface NavItem {
-  id: string;
-  label: string;
-  icon?: string;
-  hasDropdown?: boolean;
-  isLink?: boolean;
-}
 interface HeaderProps {
-  options?: NavItem[];
+  options?: NavItem[] | undefined;
+  noOptions?: boolean;
   isHeaderFixed?: boolean;
+  addCustomSidebar?: boolean;
+  isCustomSidebarOpen?: boolean;
+  setIsCustomSidebarOpen?: Dispatch<SetStateAction<boolean>>;
 }
-
-const defaultHeaderOptions: NavItem[] = [
-  { id: "/penal", label: "Penal Code", isLink: true },
-  { id: "/labour", label: "Labour Code", isLink: true },
-  { id: "/constitution", label: "Constitution ", isLink: true },
-];
 
 export default function Header({
-  options = defaultHeaderOptions,
+  options,
   isHeaderFixed = false,
+  addCustomSidebar,
+  isCustomSidebarOpen,
+  setIsCustomSidebarOpen,
 }: HeaderProps) {
   const [scrolled, setScrolled] = useState(false);
   const [isSearchBarOpen, setIsSearchBarOpen] = useState(false);
@@ -101,7 +96,7 @@ export default function Header({
     <header
       ref={headerRef}
       className={clsx(styles.header, {
-        [styles.scrolled]: scrolled || isHeaderSidebarOpen,
+        [styles.scrolled]: scrolled || isHeaderSidebarOpen || isHeaderFixed,
         "!relative !bg-[#0e0b0b]": !isHeaderFixed,
       })}
     >
@@ -125,6 +120,91 @@ export default function Header({
             <BotMessageSquareIcon width={14} />
           </button>
 
+          {/* Header Sidebar Controls */}
+          {!addCustomSidebar && (
+            <span className="flex items-center">
+              {!isHeaderSidebarOpen ? (
+                // Menu Butoon
+                <button
+                  onClick={() => setIsHeaderSidebarOpen(true)}
+                  aria-label="Open navigation menu"
+                  aria-controls="headerSidebar"
+                  aria-expanded="false"
+                  ref={menuButtonRef}
+                >
+                  <Menu width={20} className={styles.menuButton} />
+                </button>
+              ) : (
+                // Exit button
+                <button
+                  onClick={() => setIsHeaderSidebarOpen(false)}
+                  aria-label="Close navigation menu"
+                  aria-controls="headerSidebar"
+                  aria-expanded="true"
+                >
+                  <X width={20} className={styles.menuButton} />
+                </button>
+              )}
+            </span>
+          )}
+
+          {/* Custom Sidebar Controls */}
+
+          {addCustomSidebar && setIsCustomSidebarOpen && (
+            <span className="flex items-center">
+              {!isCustomSidebarOpen ? (
+                // Menu Butoon
+                <button
+                  onClick={() => setIsCustomSidebarOpen(true)}
+                  aria-label="Open navigation menu"
+                  aria-controls="headerSidebar"
+                  aria-expanded="false"
+                  ref={menuButtonRef}
+                >
+                  <Menu width={20} className={styles.menuButton} />
+                </button>
+              ) : (
+                // Exit button
+                <button
+                  onClick={() => setIsCustomSidebarOpen(false)}
+                  aria-label="Close navigation menu"
+                  aria-controls="headerSidebar"
+                  aria-expanded="true"
+                >
+                  <X width={20} height={32} className={styles.menuButton} />
+                </button>
+              )}
+            </span>
+          )}
+        </span>
+
+        {isSearchBarOpen && (
+          <SearchModal setIsSearchBarOpen={setIsSearchBarOpen} />
+        )}
+      </div>
+
+      {/* Options view on mobile/tablet */}
+      {/* Hide when custom sidebar is added */}
+
+      {!addCustomSidebar && options && (
+        <HeaderSidebar
+          navItems={options}
+          className={clsx("left-full opacity-0 invisible pointer-events-none", {
+            "!left-0 ": isHeaderSidebarOpen || isCustomSidebarOpen,
+          })}
+        />
+      )}
+
+      {/* Tablet */}
+
+      <div
+        className={clsx(
+          "hidden md:flex lg:!hidden justify-between w-full items-center ",
+          {}
+        )}
+      >
+        {/* Header Sidebar Controls */}
+        {!addCustomSidebar && (
           <span className="flex items-center">
             {!isHeaderSidebarOpen ? (
               // Menu Butoon
@@ -145,43 +225,46 @@ export default function Header({
                 aria-controls="headerSidebar"
                 aria-expanded="true"
               >
+                <X width={20} height={32} className={styles.menuButton} />
+              </button>
+            )}
+            <span className={clsx("ml-4 hidden sm:inline", styles.menuText)}>
+              {!isHeaderSidebarOpen ? "Menu" : "Exit"}
+            </span>
+          </span>
+        )}
+
+        {/* Custom Sidebar Controls */}
+
+        {addCustomSidebar && setIsCustomSidebarOpen && (
+          <span className="flex items-center">
+            {!isCustomSidebarOpen ? (
+              // Menu Butoon
+              <button
+                onClick={() => setIsCustomSidebarOpen(true)}
+                aria-label="Open navigation menu"
+                aria-controls="headerSidebar"
+                aria-expanded="false"
+                ref={menuButtonRef}
+              >
+                <Menu width={20} className={styles.menuButton} />
+              </button>
+            ) : (
+              // Exit button
+              <button
+                onClick={() => setIsCustomSidebarOpen(false)}
+                aria-label="Close navigation menu"
+                aria-controls="headerSidebar"
+                aria-expanded="true"
+              >
                 <X width={20} className={styles.menuButton} />
               </button>
             )}
+            <span className={clsx("ml-4 hidden sm:inline", styles.menuText)}>
+              {!isCustomSidebarOpen ? "Menu" : "Exit"}
+            </span>
           </span>
-        </span>
-
-        {isSearchBarOpen && (
-          <SearchModal setIsSearchBarOpen={setIsSearchBarOpen} />
         )}
-      </div>
-
-      {/* Sidebar */}
-
-      <HeaderSidebar
-        navItems={options}
-        className={clsx("left-full opacity-0 invisible pointer-events-none", {
-          "!left-0 ": isHeaderSidebarOpen,
-        })}
-      />
-
-      {/* Tablet */}
-
-      <div className="hidden md:flex justify-between w-full items-center lg:hidden">
-        <button
-          onClick={() => setIsHeaderSidebarOpen(!isHeaderSidebarOpen)}
-          className="cursor-pointer hover:bg-gray-500 px-1 rounded-sm"
-        >
-          {!isHeaderSidebarOpen ? (
-            <Menu width={20} className={styles.menuButton} />
-          ) : (
-            <X width={20} className={styles.menuButton} />
-          )}
-
-          <span className={clsx("ml-4 hidden sm:inline", styles.menuText)}>
-            {!isHeaderSidebarOpen ? "Menu" : "Exit"}
-          </span>
-        </button>
 
         <h1 className={styles.logo}>
           <Link href="/">Legalese</Link>
@@ -202,53 +285,59 @@ export default function Header({
         )}
       </div>
 
-      {/* Desktop */}
-      <div className="hidden lg:flex justify-between w-full items-center">
+      {/* Desktop - Hidden when custom sidebar is added*/}
+      <div
+        className={clsx(
+          "hidden lg:flex justify-between w-full items-center",
+          {}
+        )}
+      >
         <nav className="flex items-center gap-16">
           <h1 className={styles.logo}>
             <Link href="/">Legalese</Link>
           </h1>
 
           <ul className="flex items-center gap-10">
-            {options.map((option, index) =>
-              option.isLink ? (
-                <li className={styles.linkItems} key={index}>
-                  <Link href={option.id}>
+            {options &&
+              options.map((option, index) =>
+                option.isLink ? (
+                  <li className={styles.linkItems} key={index}>
+                    <Link href={option.id}>
+                      <span className={styles.linkName}>{option.label}</span>
+                    </Link>
+                  </li>
+                ) : (
+                  <button
+                    key={index}
+                    onClick={() =>
+                      option.hasDropdown && toggleDropdown(option.id)
+                    }
+                    className="flex items-center gap-2  cursor-pointer"
+                    aria-expanded={openDropdowns.has(option.id)}
+                    aria-controls={`${option.id}-submenu`}
+                  >
                     <span className={styles.linkName}>{option.label}</span>
-                  </Link>
-                </li>
-              ) : (
-                <button
-                  key={index}
-                  onClick={() =>
-                    option.hasDropdown && toggleDropdown(option.id)
-                  }
-                  className="flex items-center gap-2  cursor-pointer"
-                  aria-expanded={openDropdowns.has(option.id)}
-                  aria-controls={`${option.id}-submenu`}
-                >
-                  <span className={styles.linkName}>{option.label}</span>
-                  {option.hasDropdown && (
-                    <svg
-                      className={`w-4 h-4 transition-transform duration-200 ${
-                        openDropdowns.has(option.id) ? "rotate-180" : ""
-                      }`}
-                      fill="none"
-                      stroke="currentColor"
-                      viewBox="0 0 24 24"
-                      aria-hidden="true"
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth={2}
-                        d="M19 9l-7 7-7-7"
-                      />
-                    </svg>
-                  )}
-                </button>
-              )
-            )}
+                    {option.hasDropdown && (
+                      <svg
+                        className={`w-4 h-4 transition-transform duration-200 ${
+                          openDropdowns.has(option.id) ? "rotate-180" : ""
+                        }`}
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                        aria-hidden="true"
+                      >
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeWidth={2}
+                          d="M19 9l-7 7-7-7"
+                        />
+                      </svg>
+                    )}
+                  </button>
+                )
+              )}
           </ul>
         </nav>
 

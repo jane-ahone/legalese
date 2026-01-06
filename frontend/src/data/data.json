@@ -6,6 +6,7 @@
       {
         "part_num": 1,
         "title": "null",
+        "description": "Explains the scope and application of criminal law, including when and where it applies and how foreign judgments are treated.",
         "chapters": [
           {
             "chap_num": 1,
@@ -28,6 +29,7 @@
       {
         "part_num": 2,
         "title": "Punishment and Prevention",
+        "description": "Describes the types of punishments and preventive measures, sentencing rules, and how convictions may be reduced or erased.",
         "chapters": [
           {
             "chap_num": 1,
@@ -97,6 +99,7 @@
       {
         "part_num": 3,
         "title": "Criminal Responsibilities of Natural Persons and Corporate Bodies",
+        "description": "Defines criminal responsibility, participation in crime, attempts, recidivism, and factors that increase or reduce liability.",
         "chapters": [
           {
             "chap_num": 1,
@@ -127,6 +130,7 @@
       {
         "part_num": 4,
         "title": "State Laws",
+        "description": "Outlines the application of criminal law in relation to State authority and public institutions.",
         "chapters": [
           {
             "chap_num": -1,
@@ -143,6 +147,7 @@
       {
         "part_num": 1,
         "title": "Felonies and Misdemeanours Against the State",
+        "description": "Covers serious offences against the State, including threats to security, public authority, and official institutions.",
         "chapters": [
           {
             "chap_num": 1,
@@ -202,6 +207,7 @@
       {
         "part_num": 2,
         "title": "Felonies and Misdemeanours Against the General Interest",
+        "description": "Addresses offences that harm public safety, health, morality, the economy, and social order.",
         "chapters": [
           {
             "chap_num": 1,
@@ -232,6 +238,7 @@
       {
         "part_num": 3,
         "title": "Felonies and Misdemeanours Against Private Interest",
+        "description": "Deals with crimes against individuals, including violence, fraud, property offences, and violations of personal rights.",
         "chapters": [
           {
             "chap_num": 1,
@@ -274,6 +281,7 @@
       {
         "part_num": 4,
         "title": "Simple Offences",
+        "description": "Defines minor offences and their penalties, focusing on maintaining public order.",
         "chapters": [
           {
             "chap_num": -1,
@@ -284,6 +292,7 @@
       {
         "part_num": 5,
         "title": "Transitional and Final Provisions",
+        "description": "Provides rules for applying the code over time, including transitional and final legal provisions.",
         "chapters": [
           {
             "chap_num": -1,

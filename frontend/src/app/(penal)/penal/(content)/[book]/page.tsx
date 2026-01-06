@@ -43,8 +43,9 @@ const page = ({ params }: { params: Promise<{ book: string }> }) => {
           <LinkCard
             key={index}
             type={ContentCategories.PARTS}
-            title={index + 1}
-            content={data.title}
+            partNumber={index + 1}
+            title={data.title}
+            description={data.description!}
           />
         ))}
       </section>

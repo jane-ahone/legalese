@@ -4,10 +4,8 @@ import styles from "../../[book]/page.module.css";
 import LinkCard from "@/components/patterns/PenalSectionSummaryCard";
 import navigationData from "@/data/data.json";
 import { usePathname, useRouter } from "next/navigation";
-import { ContentCategories, NavigationDataType } from "@/types/types";
+import { ContentCategories } from "@/types/types";
 import z from "zod";
-
-const bookChapter: NavigationDataType = navigationData;
 
 const PathNum = z.object({
   bookNum: z.number().int().min(1).max(2),
@@ -52,17 +50,17 @@ const page = () => {
         {navigationData[selectedBook - 1].parts[selectedPart - 1].title}
       </p>
       <p className={styles.bookContent}>
-        {navigationData[selectedBook - 1].desc}
+        {navigationData[selectedBook - 1].parts[selectedPart - 1].description}
       </p>
 
       <section className={styles.cardSection}>
-        {bookChapter[selectedBook - 1].parts[selectedPart - 1].chapters.map(
+        {navigationData[selectedBook - 1].parts[selectedPart - 1].chapters.map(
           (data, index) => (
             <LinkCard
               key={index}
               type={ContentCategories.CHAP}
-              title={index + 1}
-              content={data.title}
+              partNumber={index + 1}
+              title={data.title}
             />
           )
         )}

@@ -1,39 +1,85 @@
-.sectionCntr {
-  width: 100%;
-  height: 175px;
-}
-
 .section {
   display: flex;
   flex-direction: column;
-  gap: 0.25rem;
+  gap: 0.5rem;
   padding: 1.5rem;
   border-radius: 1rem;
   border: 1px solid rgba(0, 0, 0, 0.2);
-  width: 100%;
-  height: 100%;
 }
 
 .externalLink {
   flex-shrink: 0;
-  align-self: self-end;
+  align-self: flex-end;
   cursor: pointer;
-  transition: fill 0.2s ease;
+  transition: all 0.2s ease;
+  color: #6b7280;
+  opacity: 0.8;
 }
 
 .externalLink:hover {
-  /* fill: #0051a3; */
+  color: #1f2937;
+  opacity: 1;
+  transform: translateX(2px);
+}
+
+.externalLink:active {
+  transform: translateX(4px);
+}
+
+.chapterNum {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+  color: #6b7280;
 }
 
 .chapterTitle {
-  font-size: 1.1rem;
-  font-weight: bold;
-  margin-bottom: 0.5rem;
-  color: #222;
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.4;
+  margin-bottom: 0.75rem;
+  color: #1f2937;
 }
 
-.chapterContent {
-  font-size: 0.95rem;
-  line-height: 1.5;
-  color: #555;
+.chapterDescription {
+  font-size: 0.9375rem;
+  line-height: 1.7;
+  color: #6b7280;
+}
+
+/* Tablet and above (min-width: 769px) */
+@media (min-width: 769px) {
+  .chapterNum {
+    font-size: 0.8125rem;
+  }
+
+  .chapterTitle {
+    font-size: 1.25rem;
+    line-height: 1.5;
+    margin-bottom: 1rem;
+  }
+
+  .chapterDescription {
+    font-size: 1rem;
+    line-height: 1.8;
+  }
+
+  .section {
+    height: 300px;
+    justify-content: center;
+  }
+}
+
+/* Desktop and above (min-width: 1025px) */
+@media (min-width: 1025px) {
+  .chapterTitle {
+    font-size: 1.375rem;
+  }
+  .section {
+    height: 400px;
+  }
 }

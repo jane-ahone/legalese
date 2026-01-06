@@ -3,12 +3,21 @@ export enum ContentCategories {
   CHAP = "Chapter",
 }
 
+export interface NavItem {
+  id: string;
+  label: string;
+  icon?: string;
+  hasDropdown?: boolean;
+  isLink?: boolean;
+}
+
 export type NavigationDataType = {
   title: string;
   desc: string;
   parts: {
     part_num: number;
     title: string;
+    description: string;
     chapters: (
       | {
           chap_num: number;
