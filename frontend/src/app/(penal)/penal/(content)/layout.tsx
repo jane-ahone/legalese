@@ -26,7 +26,7 @@ export default function SidebarLayout({
     <div>
       <Header
         options={undefined}
-        isHeaderFixed={true}
+        isHeaderFixed={false}
         addCustomSidebar={true}
         isCustomSidebarOpen={isSidebarOpen}
         setIsCustomSidebarOpen={setIsSidebarOpen}
