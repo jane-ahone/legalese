@@ -1,7 +1,14 @@
 "use client";
 import Link from "next/link";
 import clsx from "clsx";
-import { useState, useEffect, useRef, Dispatch, SetStateAction } from "react";
+import {
+  useState,
+  useEffect,
+  useRef,
+  Dispatch,
+  SetStateAction,
+  RefObject,
+} from "react";
 import styles from "./style.module.css";
 import SearchModal from "@/components/ui/Modal/SearchModal";
 import { BotMessageSquareIcon, Search, X } from "lucide-react";
@@ -27,6 +34,48 @@ interface HeaderProps {
   setIsCustomSidebarOpen?: Dispatch<SetStateAction<boolean>>;
 }
 
+interface MenuToggleProps {
+  isHeaderSidebarOpen: boolean;
+  setIsHeaderSidebarOpen: Dispatch<SetStateAction<boolean>>;
+  ref: RefObject<HTMLButtonElement | null>;
+}
+
+const MenuToggle = ({
+  isHeaderSidebarOpen,
+  setIsHeaderSidebarOpen,
+  ref,
+}: MenuToggleProps) => {
+  return (
+    <span className="flex items-center">
+      {!isHeaderSidebarOpen ? (
+        // Menu Butoon
+        <button
+          onClick={() => setIsHeaderSidebarOpen(true)}
+          aria-label="Open navigation menu"
+          aria-controls="headerSidebar"
+          aria-expanded="false"
+          ref={ref}
+        >
+          <Menu width={20} className={styles.menuButton} />
+        </button>
+      ) : (
+        // Exit button
+        <button
+          onClick={() => setIsHeaderSidebarOpen(false)}
+          aria-label="Close navigation menu"
+          aria-controls="headerSidebar"
+          aria-expanded="true"
+        >
+          <X width={20} className={styles.menuButton} />
+        </button>
+      )}
+      <span className={clsx("ml-4 hidden sm:inline", styles.menuText)}>
+        {!isHeaderSidebarOpen ? "Menu" : "Exit"}
+      </span>
+    </span>
+  );
+};
+
 export default function Header({
   options,
   isHeaderFixed = false,
@@ -42,8 +91,7 @@ export default function Header({
   const searchButtonRef = useRef<HTMLButtonElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
 
-  console.log(isHeaderSidebarOpen);
-
+  // Observer - Run only when fixed
   useEffect(() => {
     const sentinel = document.createElement("div");
     sentinel.style.position = "absolute";
@@ -131,59 +179,21 @@ export default function Header({
 
           {/* Header Sidebar Controls */}
           {!addCustomSidebar && (
-            <span className="flex items-center">
-              {!isHeaderSidebarOpen ? (
-                // Menu Butoon
-                <button
-                  onClick={() => setIsHeaderSidebarOpen(true)}
-                  aria-label="Open navigation menu"
-                  aria-controls="headerSidebar"
-                  aria-expanded="false"
-                  ref={menuButtonRef}
-                >
-                  <Menu width={20} className={styles.menuButton} />
-                </button>
-              ) : (
-                // Exit button
-                <button
-                  onClick={() => setIsHeaderSidebarOpen(false)}
-                  aria-label="Close navigation menu"
-                  aria-controls="headerSidebar"
-                  aria-expanded="true"
-                >
-                  <X width={20} className={styles.menuButton} />
-                </button>
-              )}
-            </span>
+            <MenuToggle
+              isHeaderSidebarOpen={isHeaderSidebarOpen}
+              setIsHeaderSidebarOpen={setIsHeaderSidebarOpen}
+              ref={menuButtonRef}
+            />
           )}
 
           {/* Custom Sidebar Controls */}
 
           {addCustomSidebar && setIsCustomSidebarOpen && (
-            <span className="flex items-center">
-              {!isCustomSidebarOpen ? (
-                // Menu Butoon
-                <button
-                  onClick={() => setIsCustomSidebarOpen(true)}
-                  aria-label="Open navigation menu"
-                  aria-controls="headerSidebar"
-                  aria-expanded="false"
-                  ref={menuButtonRef}
-                >
-                  <Menu width={20} className={styles.menuButton} />
-                </button>
-              ) : (
-                // Exit button
-                <button
-                  onClick={() => setIsCustomSidebarOpen(false)}
-                  aria-label="Close navigation menu"
-                  aria-controls="headerSidebar"
-                  aria-expanded="true"
-                >
-                  <X width={20} height={32} className={styles.menuButton} />
-                </button>
-              )}
-            </span>
+            <MenuToggle
+              isHeaderSidebarOpen={isCustomSidebarOpen!}
+              setIsHeaderSidebarOpen={setIsCustomSidebarOpen}
+              ref={menuButtonRef}
+            />
           )}
         </span>
 
@@ -199,8 +209,7 @@ export default function Header({
         <HeaderSidebar
           navItems={options}
           className={clsx("left-full opacity-0 invisible pointer-events-none", {
-            "!left-0 visible pointer-events-auto opacity-100 ":
-              isHeaderSidebarOpen,
+            [styles.mobileSidebarVisibility]: isHeaderSidebarOpen,
           })}
         />
       )}
@@ -215,65 +224,21 @@ export default function Header({
       >
         {/* Header Sidebar Controls */}
         {!addCustomSidebar && (
-          <span className="flex items-center">
-            {!isHeaderSidebarOpen ? (
-              // Menu Butoon
-              <button
-                onClick={() => setIsHeaderSidebarOpen(true)}
-                aria-label="Open navigation menu"
-                aria-controls="headerSidebar"
-                aria-expanded="false"
-                ref={menuButtonRef}
-              >
-                <Menu width={20} className={styles.menuButton} />
-              </button>
-            ) : (
-              // Exit button
-              <button
-                onClick={() => setIsHeaderSidebarOpen(false)}
-                aria-label="Close navigation menu"
-                aria-controls="headerSidebar"
-                aria-expanded="true"
-              >
-                <X width={20} height={32} className={styles.menuButton} />
-              </button>
-            )}
-            <span className={clsx("ml-4 hidden sm:inline", styles.menuText)}>
-              {!isHeaderSidebarOpen ? "Menu" : "Exit"}
-            </span>
-          </span>
+          <MenuToggle
+            isHeaderSidebarOpen={isHeaderSidebarOpen}
+            setIsHeaderSidebarOpen={setIsHeaderSidebarOpen}
+            ref={menuButtonRef}
+          />
         )}
 
         {/* Custom Sidebar Controls */}
 
         {addCustomSidebar && setIsCustomSidebarOpen && (
-          <span className="flex items-center">
-            {!isCustomSidebarOpen ? (
-              // Menu Butoon
-              <button
-                onClick={() => setIsCustomSidebarOpen(true)}
-                aria-label="Open navigation menu"
-                aria-controls="headerSidebar"
-                aria-expanded="false"
-                ref={menuButtonRef}
-              >
-                <Menu width={20} className={styles.menuButton} />
-              </button>
-            ) : (
-              // Exit button
-              <button
-                onClick={() => setIsCustomSidebarOpen(false)}
-                aria-label="Close navigation menu"
-                aria-controls="headerSidebar"
-                aria-expanded="true"
-              >
-                <X width={20} className={styles.menuButton} />
-              </button>
-            )}
-            <span className={clsx("ml-4 hidden sm:inline", styles.menuText)}>
-              {!isCustomSidebarOpen ? "Menu" : "Exit"}
-            </span>
-          </span>
+          <MenuToggle
+            isHeaderSidebarOpen={isCustomSidebarOpen!}
+            setIsHeaderSidebarOpen={setIsCustomSidebarOpen}
+            ref={menuButtonRef}
+          />
         )}
 
         <h1 className={styles.logo}>
