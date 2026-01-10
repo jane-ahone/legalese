@@ -28,6 +28,7 @@ isCustomSidebarOpen - Controls the custom sidebar
 interface HeaderProps {
   options?: NavItem[] | undefined;
   noOptions?: boolean;
+  isHeaderSticky?: boolean;
   isHeaderFixed?: boolean;
   addCustomSidebar?: boolean;
   isCustomSidebarOpen?: boolean;
@@ -79,6 +80,7 @@ const MenuToggle = ({
 export default function Header({
   options,
   isHeaderFixed = false,
+  isHeaderSticky,
   addCustomSidebar,
   isCustomSidebarOpen,
   setIsCustomSidebarOpen,
@@ -154,7 +156,8 @@ export default function Header({
       ref={headerRef}
       className={clsx(styles.header, {
         [styles.scrolled]: scrolled || isHeaderSidebarOpen,
-        [styles.stickyHeader]: isHeaderFixed,
+        [styles.fixedHeader]: isHeaderFixed,
+        [styles.stickyHeader]: isHeaderSticky,
       })}
     >
       {/* Mobile */}

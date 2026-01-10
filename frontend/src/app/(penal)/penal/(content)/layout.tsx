@@ -27,6 +27,7 @@ export default function SidebarLayout({
       <Header
         options={undefined}
         isHeaderFixed={false}
+        isHeaderSticky={true}
         addCustomSidebar={true}
         isCustomSidebarOpen={isSidebarOpen}
         setIsCustomSidebarOpen={setIsSidebarOpen}
@@ -41,8 +42,7 @@ export default function SidebarLayout({
       )}
 
       <main className="lg:flex lg:min-h-screen">
-        {/* Closed on mobile and tablet */}
-
+        {/*Sidebar - Closed on mobile and tablet */}
         <div className="lg:hidden">
           <NavigationSidebar
             isOpen={isSidebarOpen}
@@ -50,7 +50,7 @@ export default function SidebarLayout({
           />
         </div>
 
-        {/* Always open on desktop */}
+        {/*Sidebar - Always open on desktop */}
         <div className="hidden lg:block">
           <NavigationSidebar
             isOpen={true}

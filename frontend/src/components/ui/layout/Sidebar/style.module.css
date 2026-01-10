@@ -9,7 +9,6 @@
   z-index: 50;
   background-color: #ffffff;
   border-right: 1px solid #ddd;
-
   box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1),
     0 10px 10px -5px rgba(0, 0, 0, 0.04);
   transform: translateX(-100%);
@@ -103,7 +102,7 @@
 .optionItem {
   padding: 1.5rem;
   margin: 0 0.25rem;
-  transition: background 0.2s ease;
+  transition: all 0.2s ease;
 }
 
 .optionItemBorder {
@@ -214,14 +213,14 @@
 @media (min-width: 1024px) {
   .sidebar {
     position: sticky;
-    min-width: 320px;
+    min-width: 420px;
   }
 }
 
 /* Large desktop (min-width: 1280px) */
 @media (min-width: 1280px) {
   .sidebar {
-    min-width: 350px;
+    min-width: 450px;
   }
 }
 

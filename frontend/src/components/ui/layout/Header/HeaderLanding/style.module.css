@@ -14,12 +14,17 @@
   will-change: background-color, box-shadow;
 }
 
-.stickyHeader {
+.fixedHeader {
   background-color: transparent;
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
+}
+
+.stickyHeader {
+  position: sticky;
+  top: 0;
 }
 
 .scrolled {
@@ -157,7 +162,7 @@
   }
 }
 
-/* Desktop (1025px+) */
+/* Desktop  */
 @media (min-width: 1024px) {
   .header {
     gap: 3rem;

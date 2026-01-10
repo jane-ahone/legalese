@@ -41,7 +41,11 @@ const LinkCard = ({ type, title, partNumber, description }: LinkCardProps) => {
       <section className={styles.section}>
         <p className={styles.chapterNum}>
           {type} {partNumber}
-          <ExternalLink className={styles.externalLink} />
+          <ExternalLink
+            width={20}
+            height={20}
+            className={styles.externalLink}
+          />
         </p>
         <p className={styles.chapterTitle}>{title}</p>
         <p className={styles.chapterDescription}>{description}</p>

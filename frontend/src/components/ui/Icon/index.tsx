@@ -59,12 +59,12 @@ const ChevronLeft = ({
   );
 };
 
-const ExternalLink = ({ className }: IconProps) => {
+const ExternalLink = ({ className, width, height }: IconProps) => {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
-      width="24"
-      height="22"
+      width={width}
+      height={height}
       viewBox="0 0 24 22"
       fill="none"
       className={className}
