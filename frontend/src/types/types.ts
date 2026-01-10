@@ -22,14 +22,17 @@ export type NavigationDataType = {
       | {
           chap_num: number;
           title: string;
+          description: string;
           subchapters: {
             num: string;
             title: string;
+            description: string;
           }[];
         }
       | {
           chap_num: number;
           title: string;
+          description: string;
           subchapters?: undefined;
         }
     )[];
