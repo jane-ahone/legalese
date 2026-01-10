@@ -15,7 +15,11 @@ const defaultHeaderOptions: NavItem[] = [
 export default function Home() {
   return (
     <>
-      <Header isHeaderFixed={true} options={defaultHeaderOptions} />
+      <Header
+        isHeaderFixed={true}
+        options={defaultHeaderOptions}
+        addCustomSidebar={false}
+      />
       <main>
         {/* Hero */}
 

@@ -61,6 +61,7 @@ const page = () => {
               type={ContentCategories.CHAP}
               partNumber={index + 1}
               title={data.title}
+              description={data.description}
             />
           )
         )}

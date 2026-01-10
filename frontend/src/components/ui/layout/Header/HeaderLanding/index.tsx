@@ -9,6 +9,15 @@ import { Menu } from "@/components/ui/Icon";
 import HeaderSidebar from "./sidebar";
 import { NavItem } from "@/types/types";
 
+/*
+
+options - Subcategories to go in the navbar
+noOptions - triggers the layout without any rendred options
+isHeaderFixed - makes the header fixed when true
+addCustomSidebar - Are we using the default header sidebar or a different one
+isCustomSidebarOpen - Controls the custom sidebar
+*/
+
 interface HeaderProps {
   options?: NavItem[] | undefined;
   noOptions?: boolean;
@@ -96,8 +105,8 @@ export default function Header({
     <header
       ref={headerRef}
       className={clsx(styles.header, {
-        [styles.scrolled]: scrolled || isHeaderSidebarOpen || isHeaderFixed,
-        "!relative !bg-[#0e0b0b]": !isHeaderFixed,
+        [styles.scrolled]: scrolled || isHeaderSidebarOpen,
+        [styles.stickyHeader]: isHeaderFixed,
       })}
     >
       {/* Mobile */}
@@ -190,7 +199,8 @@ export default function Header({
         <HeaderSidebar
           navItems={options}
           className={clsx("left-full opacity-0 invisible pointer-events-none", {
-            "!left-0 ": isHeaderSidebarOpen || isCustomSidebarOpen,
+            "!left-0 visible pointer-events-auto opacity-100 ":
+              isHeaderSidebarOpen,
           })}
         />
       )}
