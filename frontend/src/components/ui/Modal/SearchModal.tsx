@@ -46,6 +46,7 @@ import {
   severities,
   types,
 } from "@/data/constants";
+import z from "zod";
 
 // Types
 interface Props {
@@ -53,21 +54,20 @@ interface Props {
   setIsSearchModalOpen: Dispatch<SetStateAction<boolean>>;
 }
 
-// Function
-
-// Compares if 2 objects are equal
+// Compares if shallow copy of object are equal
 
 const isShallowEqual = (a: Record<any, any>, b: Record<any, any>) =>
   Object.keys(a).length === Object.keys(b).length &&
   Object.keys(a).every((key) => a[key] === b[key]);
 
-const SearchModal = ({ isSearchModalOpen, setIsSearchModalOpen }: Props) => {
+const SearchModal = ({ isSearchModalOpen }: Props) => {
   const router = useRouter();
 
   const [searchQuery, setSearchQuery] = useState("");
   const [isFiltersVisible, setIsFiltersVisible] = useState(false);
   const [filters, setFilters] = useState(initialFilterState);
   const [appliedFilters, setAppliedFilters] = useState({});
+  const [searchError, setSearchError] = useState<string | null>(null);
   const searchModalDialog = useRef<HTMLDialogElement | null>(null);
 
   const activeFilterCount = useMemo(() => {
@@ -89,10 +89,20 @@ const SearchModal = ({ isSearchModalOpen, setIsSearchModalOpen }: Props) => {
     }
   }, [isSearchModalOpen]);
 
+  const closeDialog = () => {
+    const dialog = searchModalDialog.current;
+    if (!dialog) {
+      return;
+    }
+
+    dialog.close();
+  };
+
   // Keyboard support
 
-  // Function
+  //Functions
 
+  // Update state when value changes
   const onFilterValueChange = (
     e: ChangeEvent<HTMLInputElement | HTMLSelectElement>
   ) => {
@@ -126,8 +136,30 @@ const SearchModal = ({ isSearchModalOpen, setIsSearchModalOpen }: Props) => {
     setIsFiltersVisible(false);
   };
 
+  const searchQuerySchema = z.object({
+    query: z
+      .string()
+      .min(1, "Search query cannot be empty")
+      .max(100, "Search query is too long")
+      .trim(),
+  });
+
   const onFormSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+
+    // Clear any previous errors
+    setSearchError(null);
+
+    // Validate with Zod
+    const validation = searchQuerySchema.safeParse({
+      query: searchQuery,
+    });
+
+    if (!validation.success) {
+      const errors = validation.error.issues.map((issue) => issue.message);
+      setSearchError(errors.join(", "));
+      return;
+    }
 
     const baseRoute = `/search?q=`;
     const query = searchQuery.toLowerCase().replaceAll(" ", "+");
@@ -146,12 +178,7 @@ const SearchModal = ({ isSearchModalOpen, setIsSearchModalOpen }: Props) => {
 
   return (
     <dialog ref={searchModalDialog} className={styles.modalContainer}>
-      <form
-        method="dialog"
-        className={styles.formContainer}
-        onClick={(e) => e.stopPropagation()}
-        onSubmit={onFormSubmit}
-      >
+      <form className={styles.formContainer} onSubmit={onFormSubmit}>
         {/* Header */}
         <header className={styles.header}>
           <input
@@ -161,17 +188,19 @@ const SearchModal = ({ isSearchModalOpen, setIsSearchModalOpen }: Props) => {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search documentation..."
-            className={styles.searchInput}
+            className={clsx(styles.searchInput, {
+              [styles.inputError]: searchError,
+            })}
           />
 
           <X
             size={44}
             className={clsx("lg:!hidden cursor-pointer", styles.exitIcon)}
-            onClick={() => {
-              setIsSearchModalOpen(false);
-            }}
+            onClick={closeDialog}
           />
         </header>
+
+        {searchError && <p className={styles.errorMessage}>{searchError}</p>}
 
         {/* Form Controls */}
 

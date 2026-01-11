@@ -107,10 +107,6 @@ export default function Header({
             <BotMessageSquareIcon width={14} />
           </button>
         </div>
-        <SearchModal
-          isSearchModalOpen={isSearchBarOpen}
-          setIsSearchModalOpen={setIsSearchBarOpen}
-        />
       </>
     );
   };
@@ -316,6 +312,11 @@ export default function Header({
 
         <HeaderActions />
       </div>
+
+      <SearchModal
+        isSearchModalOpen={isSearchBarOpen}
+        setIsSearchModalOpen={setIsSearchBarOpen}
+      />
 
       <div role="status" aria-live="polite" className="sr-only">
         {isHeaderSidebarOpen && "Navigation menu opened"}

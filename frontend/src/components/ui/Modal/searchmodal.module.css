@@ -3,8 +3,6 @@
   width: 100%;
   max-height: 100%;
   max-width: 100%;
-  background-color: transparent;
-  padding: 0;
 }
 
 .modalContainer::backdrop {
@@ -300,7 +298,31 @@
   width: 100%;
 }
 
-/* Medium screens (769px+) */
+.inputError {
+  border: 1px solid #f87171; /* Lighter red */
+  background-color: #fff;
+}
+
+.inputError:focus {
+  border-color: #dc2626;
+  box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.1);
+}
+
+.errorMessage {
+  text-align: end;
+  padding: 0.5rem 2.5rem 0;
+  color: #b91c1c; /* Dark red */
+  font-size: 0.813rem; /* 13px */
+  margin-top: 0.375rem;
+  line-height: 1.4;
+}
+
+.errorMessage::before {
+  content: "⚠";
+  font-size: 1rem;
+}
+
+/* Medium screens (768px+) */
 @media (min-width: 768px) {
   .main {
     padding: 1.5rem 1.75rem;
@@ -342,7 +364,7 @@
 
   .searchInput {
     border-radius: 8px;
-    padding: 0.875rem 1rem 0.875rem 3rem;
+    padding: 0.875rem 1rem 0.875rem 1.25rem;
   }
 
   .main {
@@ -381,7 +403,7 @@
     padding: 1rem 2.5rem;
   }
 
-  .exit-icon:hover {
+  .exitIcon:hover {
     background-color: transparent;
   }
 }
