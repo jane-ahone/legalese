@@ -41,7 +41,10 @@ const Header = () => {
           </span>
 
           {isSearchBarOpen && (
-            <SearchModal setIsSearchBarOpen={setIsSearchBarOpen} />
+            <SearchModal
+              isSearchModalOpen={isSearchBarOpen}
+              setIsSearchModalOpen={setIsSearchBarOpen}
+            />
           )}
         </div>
 
@@ -76,7 +79,10 @@ const Header = () => {
             </button>
 
             {isSearchBarOpen && (
-              <SearchModal setIsSearchBarOpen={setIsSearchBarOpen} />
+              <SearchModal
+                isSearchModalOpen={isSearchBarOpen}
+                setIsSearchModalOpen={setIsSearchBarOpen}
+              />
             )}
           </div>
         </div>

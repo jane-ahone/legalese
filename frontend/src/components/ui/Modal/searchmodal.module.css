@@ -300,33 +300,8 @@
   width: 100%;
 }
 
-/* Tip Text - Mobile base */
-.container > p:last-of-type {
-}
-
-/* Tablet and up (481px+) */
-@media (min-width: 481px) {
-  .searchIcon {
-    left: 1.25rem;
-    width: 20px;
-    height: 20px;
-  }
-
-  .searchInput {
-    padding: 0.75rem 1rem 0.75rem 3rem;
-  }
-
-  .container > p:last-of-type {
-    font-size: 0.75rem;
-  }
-}
-
 /* Medium screens (769px+) */
-@media (min-width: 769px) {
-  .header {
-    padding: 1.5rem 1.75rem 1.25rem;
-  }
-
+@media (min-width: 768px) {
   .main {
     padding: 1.5rem 1.75rem;
   }
@@ -341,9 +316,16 @@
 }
 
 /* Large screens (1025px+) - Desktop */
-@media (min-width: 1025px) {
+@media (min-width: 1024px) {
   .modalContainer {
     padding-top: 3rem;
+  }
+  .formContainer {
+    height: fit-content;
+    border-radius: 12px;
+  }
+  .searchInput {
+    margin: 0;
   }
 
   .container {
@@ -356,10 +338,10 @@
   .header {
     padding: 2rem 2.5rem 0;
     display: block;
-    gap: 0;
   }
 
   .searchInput {
+    border-radius: 8px;
     padding: 0.875rem 1rem 0.875rem 3rem;
   }
 
