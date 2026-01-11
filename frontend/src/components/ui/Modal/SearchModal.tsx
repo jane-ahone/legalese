@@ -195,7 +195,7 @@ const SearchModal = ({ isSearchModalOpen }: Props) => {
 
           <X
             size={44}
-            className={clsx("lg:!hidden cursor-pointer", styles.exitIcon)}
+            className={clsx("md:!hidden cursor-pointer", styles.exitIcon)}
             onClick={closeDialog}
           />
         </header>

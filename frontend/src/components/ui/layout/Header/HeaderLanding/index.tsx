@@ -102,7 +102,7 @@ export default function Header({
             <p className="hidden lg:block">Search or jump to...</p>
           </button>
 
-          <button className={clsx("!hidden sm:!flex", styles.askAICntr)}>
+          <button className={clsx(styles.askAICntr)}>
             <span className="hidden lg:block">Ask AI</span>
             <BotMessageSquareIcon width={14} />
           </button>
