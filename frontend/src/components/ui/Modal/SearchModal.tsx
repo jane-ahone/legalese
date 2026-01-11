@@ -1,12 +1,5 @@
 "use client";
 
-/*
-
-Consider changing to dialog
-Add Form validation
-
-*/
-
 import {
   useState,
   Dispatch,
@@ -60,7 +53,7 @@ const isShallowEqual = (a: Record<any, any>, b: Record<any, any>) =>
   Object.keys(a).length === Object.keys(b).length &&
   Object.keys(a).every((key) => a[key] === b[key]);
 
-const SearchModal = ({ isSearchModalOpen }: Props) => {
+const SearchModal = ({ isSearchModalOpen, setIsSearchModalOpen }: Props) => {
   const router = useRouter();
 
   const [searchQuery, setSearchQuery] = useState("");
@@ -69,13 +62,6 @@ const SearchModal = ({ isSearchModalOpen }: Props) => {
   const [appliedFilters, setAppliedFilters] = useState({});
   const [searchError, setSearchError] = useState<string | null>(null);
   const searchModalDialog = useRef<HTMLDialogElement | null>(null);
-
-  const activeFilterCount = useMemo(() => {
-    return Object.entries(filters).filter(
-      // eslint-disable-next-line @typescript-eslint/no-unused-vars
-      ([_, value]) => value !== "" && value !== 0
-    ).length;
-  }, [filters]);
 
   useEffect(() => {
     const dialog = searchModalDialog.current;
@@ -86,6 +72,7 @@ const SearchModal = ({ isSearchModalOpen }: Props) => {
       dialog.showModal();
     } else {
       dialog.close();
+      setIsSearchModalOpen(false);
     }
   }, [isSearchModalOpen]);
 
@@ -96,9 +83,26 @@ const SearchModal = ({ isSearchModalOpen }: Props) => {
     }
 
     dialog.close();
+    setIsSearchModalOpen(false);
   };
 
-  // Keyboard support
+  const closeDialogViaBackdrop = (e: React.MouseEvent<HTMLDialogElement>) => {
+    const dialog = searchModalDialog.current;
+    if (!dialog) {
+      return;
+    }
+    if (e.target === dialog) {
+      dialog.close();
+      setIsSearchModalOpen(false);
+    }
+  };
+
+  const activeFilterCount = useMemo(() => {
+    return Object.entries(filters).filter(
+      // eslint-disable-next-line @typescript-eslint/no-unused-vars
+      ([_, value]) => value !== "" && value !== 0
+    ).length;
+  }, [filters]);
 
   //Functions
 
@@ -177,7 +181,11 @@ const SearchModal = ({ isSearchModalOpen }: Props) => {
   };
 
   return (
-    <dialog ref={searchModalDialog} className={styles.modalContainer}>
+    <dialog
+      ref={searchModalDialog}
+      className={styles.modalContainer}
+      onClick={closeDialogViaBackdrop}
+    >
       <form className={styles.formContainer} onSubmit={onFormSubmit}>
         {/* Header */}
         <header className={styles.header}>
@@ -238,7 +246,7 @@ const SearchModal = ({ isSearchModalOpen }: Props) => {
 
         {isFiltersVisible && (
           <>
-            <div className={styles.main}>
+            <div className={styles.filters}>
               <header className={styles.filterHeader}>
                 <p className={styles.filterDescription}>Filter by :</p>
                 <button
@@ -544,7 +552,9 @@ const SearchModal = ({ isSearchModalOpen }: Props) => {
                 </button>
               </menu>
             </div>
-            <p>Tip: Apply filters to fine-tune your search</p>
+            <p className={styles.advice}>
+              Tip: Apply filters to fine-tune your search
+            </p>
           </>
         )}
       </form>

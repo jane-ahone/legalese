@@ -107,7 +107,7 @@
   color: #332d2d;
   max-height: 36px;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all 0.4s ease-out;
   order: 1;
 }
 
@@ -169,7 +169,8 @@
 }
 
 /*Form controls*/
-.main {
+
+.filters {
   background: #1c1616;
   margin-top: 0.5rem;
   padding: 1.25rem 1.5rem;
@@ -253,6 +254,7 @@
 
 .filterSelect,
 .filterInput {
+  width: 100%;
   padding: 0.625rem 0.875rem;
   font-size: 0.875rem;
   border: 1px solid #ffffff1a;
@@ -333,13 +335,6 @@
     font-size: 0.9375rem;
   }
 
-  .container > p:last-of-type {
-    padding: 0.875rem 1.75rem;
-  }
-}
-
-/* Large screens (1025px+) - Desktop */
-@media (min-width: 768px) {
   .modalContainer {
     padding-top: 3rem;
   }
@@ -400,7 +395,7 @@
     gap: 1rem 1.25rem;
   }
 
-  .container > p:last-of-type {
+  .advice {
     padding: 1rem 2.5rem;
   }
 
