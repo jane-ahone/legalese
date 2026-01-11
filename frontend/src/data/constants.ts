@@ -5,10 +5,10 @@ export const initialFilterState: FilterTypes = {
   chapter: "",
   part: "",
   offense: "",
-  has_fine: "",
+  has_fine: false,
   minimum_fine: 0,
   maximum_fine: 0,
-  has_imprisonment: "",
+  has_imprisonment: false,
   min_imprisonment: 0,
   max_imprisonment: 0,
   entity_involved: "",
@@ -28,28 +28,7 @@ export const parts = [
   "Part 2 : Particular Crimes",
 ];
 
-export const severities = [
-  "Capital Offense",
-  "Felony",
-  "Misdemeanor",
-  "Constitutional",
-];
-export const types = [
-  "Statute",
-  "Constitutional Article",
-  "Regulation",
-  "Amendment",
-];
-
-export const categories: string[] = [
-  "Violence",
-  "Property Offence",
-  "Public Order",
-  "Financial Crimes",
-  "Civil Rights",
-  "Procedural Rules",
-  "Miscellaneous",
-];
+export const severities = ["Felony", "Misdemeanor", "Simple Offense"];
 
 export const entities: string[] = [
   "Person",
@@ -58,22 +37,53 @@ export const entities: string[] = [
   "Minor",
   "Government Agency",
   "Foreign National",
+  "Offender/Accused",
+  "Family Member ",
+  "Victim",
+  "Citizen",
+  "Property Owner",
+  "Employer/Employee",
+  "Medical Professiona",
+  "Religious Figure",
 ];
 
 export const actions: string[] = [
-  "Assault",
-  "Forgery",
-  "Theft",
+  "Procedural/Administrative",
+  "Treason/Sedition",
+  "Corruption",
+  "Corporate Offence",
+  "General Offence",
+  "Public Order Offence",
   "Fraud",
   "Obstruction",
-  "Harassment",
-  "Negligence",
+  "Assault",
   "Misappropriation",
+  "Theft",
+  "Electoral Offence",
+  "Abuse of Authority",
+  "Official Misconduct",
+  "Forgery",
+  "Negligence",
+  "Harassment",
+  "Sexual Offence",
+  "Perjury/False Statement",
+  "Drug/Substance Offence",
+  "Kidnapping/Unlawful Detention",
+  "Property Damage",
+  "Gaming Offence",
+  "Money Laundering",
+  "Public Morals Offence",
+  "Human Trafficking",
 ];
 
 export const intentLevels: string[] = [
   "Intentional",
+  "Strict Liability",
+  "Omission",
   "Reckless",
   "Negligent",
-  "Strict Liability",
+  "Knowledge-Based",
+  "Mixed Intent",
+  "Presumed Intent",
+  "Transferred Intent",
 ];

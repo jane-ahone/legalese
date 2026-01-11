@@ -169,8 +169,6 @@ export default function Header({
     setOpenDropdowns(newOpenDropdowns);
   };
 
-  console.log("Is modal open?", isSearchBarOpen);
-
   return (
     <header
       ref={headerRef}

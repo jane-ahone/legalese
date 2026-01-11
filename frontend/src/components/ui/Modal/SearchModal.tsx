@@ -32,23 +32,19 @@ import { useRouter } from "next/navigation";
 import {
   actions,
   books,
-  categories,
   entities,
   initialFilterState,
   intentLevels,
   severities,
-  types,
 } from "@/data/constants";
 import z from "zod";
 
-// Types
 interface Props {
   isSearchModalOpen: boolean;
   setIsSearchModalOpen: Dispatch<SetStateAction<boolean>>;
 }
 
 // Compares if shallow copy of object are equal
-
 const isShallowEqual = (a: Record<any, any>, b: Record<any, any>) =>
   Object.keys(a).length === Object.keys(b).length &&
   Object.keys(a).every((key) => a[key] === b[key]);
@@ -81,7 +77,6 @@ const SearchModal = ({ isSearchModalOpen, setIsSearchModalOpen }: Props) => {
     if (!dialog) {
       return;
     }
-
     dialog.close();
     setIsSearchModalOpen(false);
   };
@@ -98,13 +93,9 @@ const SearchModal = ({ isSearchModalOpen, setIsSearchModalOpen }: Props) => {
   };
 
   const activeFilterCount = useMemo(() => {
-    return Object.entries(filters).filter(
-      // eslint-disable-next-line @typescript-eslint/no-unused-vars
-      ([_, value]) => value !== "" && value !== 0
-    ).length;
+    return Object.values(filters).filter((value) => value !== "" && value !== 0)
+      .length;
   }, [filters]);
-
-  //Functions
 
   // Update state when value changes
   const onFilterValueChange = (
@@ -150,8 +141,6 @@ const SearchModal = ({ isSearchModalOpen, setIsSearchModalOpen }: Props) => {
 
   const onFormSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-
-    // Clear any previous errors
     setSearchError(null);
 
     // Validate with Zod
@@ -169,12 +158,15 @@ const SearchModal = ({ isSearchModalOpen, setIsSearchModalOpen }: Props) => {
     const query = searchQuery.toLowerCase().replaceAll(" ", "+");
     let searchParams = "";
 
-    if (appliedFilters) {
+    console.log(appliedFilters);
+
+    if (Object.entries(appliedFilters).length > 0) {
       searchParams =
         "&" + new URLSearchParams(appliedFilters).toString().toLowerCase();
     }
 
     const fullRoute = baseRoute + query + searchParams;
+    console.log(fullRoute, baseRoute, query, searchParams);
 
     router.push(fullRoute);
     return;
@@ -325,7 +317,7 @@ const SearchModal = ({ isSearchModalOpen, setIsSearchModalOpen }: Props) => {
                   >
                     <option value="">All</option>
 
-                    {types.map((type) => (
+                    {books.map((type) => (
                       <option key={type} value={type}>
                         {type}
                       </option>
@@ -333,14 +325,14 @@ const SearchModal = ({ isSearchModalOpen, setIsSearchModalOpen }: Props) => {
                   </select>
                 </div>
 
-                {/* Offence Category / Tags */}
+                {/* Offence Category  */}
                 <div className={styles.filterGroup}>
                   <label
                     className={styles.filterLabel}
                     htmlFor="filter-offense"
                   >
                     <Tag className={styles.filterLabelIcon} />
-                    Offence Category
+                    Offense Category
                   </label>
                   <select
                     name="offense"
@@ -350,7 +342,7 @@ const SearchModal = ({ isSearchModalOpen, setIsSearchModalOpen }: Props) => {
                     className={styles.filterSelect}
                   >
                     <option value="">All</option>
-                    {categories.map((cat) => (
+                    {severities.map((cat) => (
                       <option key={cat} value={cat}>
                         {cat}
                       </option>
@@ -370,7 +362,7 @@ const SearchModal = ({ isSearchModalOpen, setIsSearchModalOpen }: Props) => {
                   <select
                     name="has_fine"
                     id="filter-has-fine"
-                    value={filters.has_fine}
+                    value={filters.has_fine as unknown as string}
                     onChange={onFilterValueChange}
                     className={styles.filterSelect}
                   >
@@ -424,7 +416,7 @@ const SearchModal = ({ isSearchModalOpen, setIsSearchModalOpen }: Props) => {
                   <select
                     name="has_imprisonment"
                     id="filter-has-imprisonment"
-                    value={filters.has_imprisonment}
+                    value={filters.has_imprisonment as unknown as string}
                     onChange={onFilterValueChange}
                     className={styles.filterSelect}
                   >

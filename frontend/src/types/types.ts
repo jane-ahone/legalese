@@ -98,10 +98,10 @@ export interface FilterTypes {
   chapter: string;
   part: string;
   offense: string;
-  has_fine: string;
+  has_fine: boolean;
   minimum_fine: number;
   maximum_fine: number;
-  has_imprisonment: string;
+  has_imprisonment: boolean;
   min_imprisonment: number;
   max_imprisonment: number;
   entity_involved: string;
