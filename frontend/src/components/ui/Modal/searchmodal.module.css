@@ -42,6 +42,10 @@
   height: 24px;
 }
 
+.exitIcon:hover {
+  background-color: #8a8a8a;
+}
+
 .searchIcon {
   width: 16px;
   height: 16px;
@@ -53,7 +57,7 @@
   width: 100%;
   margin: 0 1rem;
   padding: 0.75rem 0.875rem 0.75rem 0.875rem;
-  font-size: 0.875rem;
+  font-size: 0.75rem;
   order: 1;
   position: relative;
   width: 100%;
@@ -74,7 +78,98 @@
   box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.05);
 }
 
-/* Main Content - Mobile base */
+/* Form controls - Mobile base */
+.formControlCntr {
+  padding: 1rem 0rem;
+  gap: 1rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.formControlCntr > *,
+.filterControlCntr > * {
+  padding: 0.5rem 1rem;
+  border-radius: 0px;
+  width: 100%;
+}
+
+.toggleFilterBtn,
+.dismissFilter,
+.searchButton,
+.applyButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  font-weight: 600;
+  gap: 0.5rem;
+  flex-grow: 0.5;
+  background-color: white;
+  color: #332d2d;
+  max-height: 36px;
+  cursor: pointer;
+  transition: all 0.2s;
+  order: 1;
+}
+
+.toggleFilterBtn:hover,
+.dismissFilter:hover {
+  background-color: #8a8a8a;
+}
+
+.searchButton,
+.applyButton {
+  color: white;
+  flex-grow: 2;
+  background-color: #302929;
+  order: 0;
+  position: relative;
+}
+
+.searchButton:hover,
+.applyButton:hover {
+  background-color: #2a2424;
+}
+
+/* Filter controls */
+.filterControlCntr {
+  gap: 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.filterCount {
+  background-color: #6f240c;
+  color: white;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+
+  min-width: 20px;
+  height: 20px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dismissFilter,
+.applyButton {
+  flex-grow: 1;
+}
+
+.advice {
+  padding: 0.75rem 1.5rem;
+  text-align: center;
+  font-size: 0.6875rem;
+  color: #8a8a8a;
+  background: #1c1616;
+  border-top: 1px solid #ffffff0d;
+  flex-shrink: 0;
+}
+
+/*Form controls*/
 .main {
   background: #1c1616;
   margin-top: 0.5rem;
@@ -116,96 +211,6 @@
 
 .resetFilters:hover {
   box-shadow: 0px 0px 2px #8a8a8a;
-}
-
-/* Form controls - Mobile base */
-.formControlCntr {
-  padding: 0.75rem 0rem;
-  gap: 1rem;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.formControlCntr > *,
-.filterControlCntr > * {
-  padding: 0.5rem 1rem;
-  border-radius: 0px;
-  width: 100%;
-}
-
-.toggleFilterBtn,
-.dismissFilter {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  flex-grow: 0.5;
-  background-color: white;
-  color: #332d2d;
-  max-height: 36px;
-  cursor: pointer;
-  transition: all 0.2s;
-  order: 1;
-}
-
-.exitIcon:hover {
-  background-color: #8a8a8a;
-}
-
-.toggleFilterBtn:hover,
-.dismissFilter:hover {
-  background-color: #8a8a8a;
-}
-
-.searchButton,
-.applyButton {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  font-size: 0.85rem;
-  font-weight: 600;
-  flex-grow: 2;
-  background-color: #302929;
-  color: white;
-  cursor: pointer;
-  max-height: 36px;
-  order: 0;
-  position: relative;
-}
-
-.searchButton:hover,
-.applyButton:hover {
-  background-color: #2a2424;
-}
-
-/* Filter controls */
-.filterControlCntr {
-  gap: 1rem;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.filterCount {
-  background-color: #6f240c;
-  color: white;
-  padding: 6px 6px;
-  border-radius: 100%;
-  font-size: 11px;
-  font-weight: 600;
-  width: 20px;
-  text-align: center;
-  vertical-align: middle;
-}
-
-.dismissFilter {
-  flex-grow: 1;
-}
-
-.applyButton {
-  flex-grow: 1;
 }
 
 /* Advanced Filters - Mobile base */
@@ -297,13 +302,6 @@
 
 /* Tip Text - Mobile base */
 .container > p:last-of-type {
-  padding: 0.75rem 1.5rem;
-  text-align: center;
-  font-size: 0.6875rem;
-  color: #8a8a8a;
-  background: #1c1616;
-  border-top: 1px solid #ffffff0d;
-  flex-shrink: 0;
 }
 
 /* Tablet and up (481px+) */

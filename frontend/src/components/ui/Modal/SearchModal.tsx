@@ -14,6 +14,7 @@ import {
   ChangeEvent,
   useRef,
   useEffect,
+  useMemo,
 } from "react";
 import styles from "./searchmodal.module.css";
 import {
@@ -68,6 +69,13 @@ const SearchModal = ({ isSearchModalOpen, setIsSearchModalOpen }: Props) => {
   const [filters, setFilters] = useState(initialFilterState);
   const [appliedFilters, setAppliedFilters] = useState({});
   const searchModalDialog = useRef<HTMLDialogElement | null>(null);
+
+  const activeFilterCount = useMemo(() => {
+    return Object.entries(filters).filter(
+      // eslint-disable-next-line @typescript-eslint/no-unused-vars
+      ([_, value]) => value !== "" && value !== 0
+    ).length;
+  }, [filters]);
 
   useEffect(() => {
     const dialog = searchModalDialog.current;
@@ -183,11 +191,7 @@ const SearchModal = ({ isSearchModalOpen, setIsSearchModalOpen }: Props) => {
                 "bg-white text-[#6f240c]": isFiltersVisible,
               })}
             >
-              {
-                Object.entries(filters).filter(
-                  (value) => value[1] !== "" && value[1] !== 0
-                ).length
-              }
+              {activeFilterCount}
             </span>
           </button>
           <button role="submit" className={styles.searchButton}>
@@ -198,7 +202,9 @@ const SearchModal = ({ isSearchModalOpen, setIsSearchModalOpen }: Props) => {
           {/* Add a tiny dot when a filter is applied */}
         </div>
         {!isFiltersVisible && (
-          <p>Tip: Apply filters to fine-tune your search</p>
+          <p className={styles.advice}>
+            Tip: Apply filters to fine-tune your search
+          </p>
         )}
 
         {isFiltersVisible && (
