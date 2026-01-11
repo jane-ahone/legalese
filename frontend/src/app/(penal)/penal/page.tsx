@@ -72,8 +72,6 @@ const Penal = () => {
     setIndex((prev) => Math.max(prev - 1, 0));
   };
 
-  console.log(index);
-
   return (
     <>
       <Header options={navItems} />
@@ -109,8 +107,6 @@ const Penal = () => {
           ))}
         </div>
       </section>
-
-      {/* Version History Section */}
       <VersionHistoryTable />
     </>
   );

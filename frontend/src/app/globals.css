@@ -39,6 +39,10 @@ body {
   color: var(--foreground);
 }
 
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+
 a {
   text-decoration: none;
 }

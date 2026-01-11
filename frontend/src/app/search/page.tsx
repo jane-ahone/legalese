@@ -13,7 +13,7 @@ import {
   legislation,
   parts,
 } from "@/data/constants";
-import Header from "@/components/ui/layout/Header/CategoryHeader";
+import Header from "@/components/ui/layout/Header/HeaderLanding";
 
 const mockResults = [
   {
@@ -147,8 +147,13 @@ export default function LegalSearchPage() {
   ).length;
 
   return (
-    <div style={{ padding: "2rem" }}>
-      <Header />
+    <div>
+      <Header
+        options={undefined}
+        addCustomSidebar={true}
+        isCustomSidebarOpen={isSidebarVisible}
+        setIsCustomSidebarOpen={setIsSidebarVisible}
+      />
       <div className={styles.container}>
         {/* Sidebar with Filters */}
 

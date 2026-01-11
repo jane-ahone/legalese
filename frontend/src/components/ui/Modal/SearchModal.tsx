@@ -7,7 +7,14 @@ Add Form validation
 
 */
 
-import { useState, Dispatch, SetStateAction, ChangeEvent } from "react";
+import {
+  useState,
+  Dispatch,
+  SetStateAction,
+  ChangeEvent,
+  useRef,
+  useEffect,
+} from "react";
 import styles from "./searchmodal.module.css";
 import {
   Search,
@@ -41,7 +48,8 @@ import {
 
 // Types
 interface Props {
-  setIsSearchBarOpen: Dispatch<SetStateAction<boolean>>;
+  isSearchModalOpen: boolean;
+  setIsSearchModalOpen: Dispatch<SetStateAction<boolean>>;
 }
 
 // Function
@@ -52,13 +60,28 @@ const isShallowEqual = (a: Record<any, any>, b: Record<any, any>) =>
   Object.keys(a).length === Object.keys(b).length &&
   Object.keys(a).every((key) => a[key] === b[key]);
 
-const SearchModal = ({ setIsSearchBarOpen }: Props) => {
+const SearchModal = ({ isSearchModalOpen, setIsSearchModalOpen }: Props) => {
   const router = useRouter();
 
   const [searchQuery, setSearchQuery] = useState("");
   const [isFiltersVisible, setIsFiltersVisible] = useState(false);
   const [filters, setFilters] = useState(initialFilterState);
   const [appliedFilters, setAppliedFilters] = useState({});
+  const searchModalDialog = useRef<HTMLDialogElement | null>(null);
+
+  useEffect(() => {
+    const dialog = searchModalDialog.current;
+    if (!dialog) {
+      return;
+    }
+    if (isSearchModalOpen) {
+      dialog.showModal();
+    } else {
+      dialog.close();
+    }
+  }, [isSearchModalOpen]);
+
+  // Keyboard support
 
   // Function
 
@@ -85,10 +108,10 @@ const SearchModal = ({ setIsSearchBarOpen }: Props) => {
       )
     );
 
+    // Only update when filter values have changed
     const results = isShallowEqual(nonNullFilters, appliedFilters);
 
     if (!results) {
-      // Only update when filter values have changed
       setAppliedFilters(nonNullFilters);
     }
 
@@ -110,40 +133,34 @@ const SearchModal = ({ setIsSearchBarOpen }: Props) => {
     const fullRoute = baseRoute + query + searchParams;
 
     router.push(fullRoute);
+    return;
   };
 
   return (
-    <div
-      className={styles.modalContainer}
-      onClick={() => {
-        setIsSearchBarOpen(false);
-      }}
-    >
+    <dialog ref={searchModalDialog} className={styles.modalContainer}>
       <form
-        className={styles.container}
+        method="dialog"
+        className={styles.formContainer}
         onClick={(e) => e.stopPropagation()}
         onSubmit={onFormSubmit}
       >
         {/* Header */}
         <header className={styles.header}>
-          <div className={styles.searchContainer}>
-            <button type="submit">
-              <Search className={styles.searchIcon} />
-            </button>
-            <input
-              type="text"
-              name="search-query"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search articles, chapters, or keywords..."
-              className={styles.searchInput}
-            />
-          </div>
+          <input
+            type="text"
+            name="search-query"
+            autoFocus={true}
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            placeholder="Search documentation..."
+            className={styles.searchInput}
+          />
+
           <X
             size={44}
-            className="lg:!hidden cursor-pointer exit-icon"
+            className={clsx("lg:!hidden cursor-pointer", styles.exitIcon)}
             onClick={() => {
-              setIsSearchBarOpen(false);
+              setIsSearchModalOpen(false);
             }}
           />
         </header>
@@ -153,7 +170,7 @@ const SearchModal = ({ setIsSearchBarOpen }: Props) => {
         <div role="menu" className={styles.formControlCntr}>
           <button
             type="button"
-            className={clsx(styles.toggleFilterVisibility, {
+            className={clsx(styles.toggleFilterBtn, {
               "!bg-amber-900 !text-white": isFiltersVisible,
             })}
             onClick={() => setIsFiltersVisible((prev) => !prev)}
@@ -174,7 +191,8 @@ const SearchModal = ({ setIsSearchBarOpen }: Props) => {
             </span>
           </button>
           <button role="submit" className={styles.searchButton}>
-            Search
+            <Search size={16} className={styles.searchIcon} />
+            Find
           </button>
 
           {/* Add a tiny dot when a filter is applied */}
@@ -495,7 +513,7 @@ const SearchModal = ({ setIsSearchBarOpen }: Props) => {
           </>
         )}
       </form>
-    </div>
+    </dialog>
   );
 };
 

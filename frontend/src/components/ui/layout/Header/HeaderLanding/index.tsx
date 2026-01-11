@@ -93,6 +93,28 @@ export default function Header({
   const searchButtonRef = useRef<HTMLButtonElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
 
+  const HeaderActions = () => {
+    return (
+      <>
+        <div className={clsx(styles.navButtons)}>
+          <button className={styles.searchCntr} onClick={toggleSearchBar}>
+            <Search width={14} color="white" />
+            <p className="hidden lg:block">Search or jump to...</p>
+          </button>
+
+          <button className={clsx("!hidden sm:!flex", styles.askAICntr)}>
+            <span className="hidden lg:block">Ask AI</span>
+            <BotMessageSquareIcon width={14} />
+          </button>
+        </div>
+        <SearchModal
+          isSearchModalOpen={isSearchBarOpen}
+          setIsSearchModalOpen={setIsSearchBarOpen}
+        />
+      </>
+    );
+  };
+
   // Observer - Run only when fixed
   useEffect(() => {
     const sentinel = document.createElement("div");
@@ -166,19 +188,8 @@ export default function Header({
         <h1 className={styles.logo}>
           <Link href="/">Legalese</Link>
         </h1>
-        <span className="flex items-center gap-3 sm:gap-4">
-          <button
-            className={styles.searchCntr}
-            onClick={toggleSearchBar}
-            aria-label="Open search"
-            ref={searchButtonRef}
-          >
-            <Search width={14} color="white" />
-          </button>
-
-          <button className={clsx(styles.askAICntr)} aria-label="Open AI chat">
-            <BotMessageSquareIcon width={14} />
-          </button>
+        <span className="flex items-center gap-3 sm:gap-4 relative">
+          <HeaderActions />
 
           {/* Header Sidebar Controls */}
           {!addCustomSidebar && (
@@ -199,10 +210,6 @@ export default function Header({
             />
           )}
         </span>
-
-        {isSearchBarOpen && (
-          <SearchModal setIsSearchBarOpen={setIsSearchBarOpen} />
-        )}
       </div>
 
       {/* Options view on mobile/tablet */}
@@ -247,20 +254,8 @@ export default function Header({
         <h1 className={styles.logo}>
           <Link href="/">Legalese</Link>
         </h1>
-        <span className="flex items-center gap-4">
-          <button className={styles.searchCntr}>
-            <Search width={14} onClick={toggleSearchBar} color="white" />
-          </button>
 
-          <button className={clsx("!hidden sm:!flex", styles.askAICntr)}>
-            <span>Ask AI</span>
-            <BotMessageSquareIcon width={14} />
-          </button>
-        </span>
-
-        {isSearchBarOpen && (
-          <SearchModal setIsSearchBarOpen={setIsSearchBarOpen} />
-        )}
+        <HeaderActions />
       </div>
 
       {/* Desktop - Hidden when custom sidebar is added*/}
@@ -319,21 +314,7 @@ export default function Header({
           </ul>
         </nav>
 
-        <div className={clsx(styles.navButtons)}>
-          <button className={styles.searchCntr} onClick={toggleSearchBar}>
-            <Search width={14} color="white" />
-            <p>Search or jump to...</p>
-          </button>
-
-          <button className={clsx("!hidden sm:!flex", styles.askAICntr)}>
-            <span>Ask AI</span>
-            <BotMessageSquareIcon width={14} />
-          </button>
-
-          {isSearchBarOpen && (
-            <SearchModal setIsSearchBarOpen={setIsSearchBarOpen} />
-          )}
-        </div>
+        <HeaderActions />
       </div>
 
       <div role="status" aria-live="polite" className="sr-only">
