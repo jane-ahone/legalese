@@ -1,0 +1,534 @@
+/* Sidebar */
+
+.sidebar {
+  width: 300px;
+  background: var(--background);
+  border-right: 1px solid #e5e5e5;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  overflow-y: auto;
+  position: sticky;
+  top: 1rem;
+  max-height: 110vh;
+  padding: 1rem 1.5rem;
+}
+
+.sidebarControls {
+  display: flex;
+  gap: 1rem;
+}
+
+.resetButton {
+  width: 100%;
+  padding: 8px;
+  font-size: 12px;
+  color: var(--app-grey);
+  background-color: transparent;
+  border: 1px solid #e5e5e5;
+  border-radius: 6px;
+  cursor: pointer;
+  text-align: center;
+  transition: background-color 0.2s;
+}
+
+.resetButton:hover {
+  background-color: var(--app-cream);
+}
+
+.filterGroup {
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.filterHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 20px;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 0.2s;
+}
+
+.filterHeader:hover {
+  background-color: rgba(0, 0, 0, 0.02);
+}
+
+.filterLabel {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--foreground);
+}
+
+.filterCount {
+  font-size: 11px;
+  color: var(--app-grey);
+  margin-left: 6px;
+  font-weight: 400;
+}
+
+.filterChevron {
+  color: var(--app-grey);
+  transition: transform 0.2s;
+}
+
+.filterChevronOpen {
+  transform: rotate(180deg);
+}
+
+.filterContent {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease-out;
+}
+
+.filterContentOpen {
+  max-height: 500px;
+  overflow-y: auto;
+}
+
+.filterOptions {
+  padding: 8px 20px 16px;
+}
+
+.filterOption {
+  display: flex;
+  align-items: center;
+  padding: 8px 0;
+  cursor: pointer;
+  user-select: none;
+}
+
+.filterOption:hover .filterOptionLabel {
+  color: var(--app-brown);
+}
+
+.filterCheckbox {
+  width: 16px;
+  height: 16px;
+  border: 1.5px solid #d1d5db;
+  border-radius: 3px;
+  margin-right: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+  flex-shrink: 0;
+}
+
+.filterCheckboxChecked {
+  background-color: var(--app-brown);
+  border-color: var(--app-brown);
+}
+
+.filterCheckmark {
+  color: white;
+  font-size: 12px;
+}
+
+.filterOptionLabel {
+  font-size: 13px;
+  color: var(--foreground);
+  transition: color 0.2s;
+}
+
+.filterInput {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid #e5e5e5;
+  border-radius: 6px;
+  background-color: var(--background);
+  font-size: 13px;
+  color: var(--foreground);
+  margin-bottom: 8px;
+}
+
+.filterInput:focus {
+  outline: none;
+  border-color: var(--app-brown);
+}
+
+.rangeInputs {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.rangeLabel {
+  font-size: 12px;
+  color: var(--app-grey);
+  margin-bottom: 8px;
+  display: block;
+}
+
+/* Main content */
+.mainContent {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.header {
+  border-bottom: 1px solid #e5e5e5;
+  padding: 20px;
+}
+
+.headerTop {
+  margin-bottom: 16px;
+}
+
+.headerTitle,
+.headerTitleSidebar {
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--app-brown);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.headerSubtitle {
+  text-align: right;
+  font-size: 14px;
+  color: var(--app-grey);
+}
+
+.searchWrapper {
+  position: relative;
+}
+
+.searchIcon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--app-grey);
+}
+
+.searchInput {
+  width: 100%;
+  padding: 10px 40px 10px 44px;
+  border: 1px solid #e5e5e5;
+  border-radius: 8px;
+  font-size: 14px;
+  background-color: var(--background);
+}
+
+.searchInput:focus {
+  outline: none;
+  border-color: var(--app-brown);
+}
+
+.clearButton {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--app-grey);
+  padding: 4px;
+}
+
+.categoryBar {
+  background-color: #fff;
+  border-bottom: 1px solid #e5e5e5;
+  padding: 16px 40px;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+.categoryPills {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.categoryPill {
+  padding: 6px 16px;
+  font-size: 13px;
+  font-weight: 500;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+  background-color: #1c1616;
+  color: white;
+  transition: all 0.2s;
+}
+
+.categoryPill:hover {
+  background-color: var(--app-cream);
+}
+
+.categoryPillActive {
+  background-color: var(--app-brown);
+  color: #fff;
+}
+
+.resultsSection {
+  flex: 1;
+  padding: 32px 40px;
+  overflow-y: auto;
+}
+
+.resultsHeader {
+  margin-bottom: 20px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--foreground);
+}
+
+.resultsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 20px;
+}
+
+.resultCard {
+  background-color: #fff;
+  border: 1px solid #e5e5e5;
+  border-radius: 12px;
+  padding: 20px;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  flex-direction: column;
+  height: 400px;
+}
+
+.resultCard:hover {
+  border-color: var(--app-brown);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.resultHeader {
+  margin-bottom: 16px;
+}
+
+.resultBadge {
+  display: inline-block;
+  padding: 4px 10px;
+  background-color: var(--app-cream);
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--app-brown);
+  margin-bottom: 12px;
+}
+
+.resultTitle {
+  margin: 0 0 4px 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--foreground);
+}
+
+.resultSubtitle {
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--foreground);
+  margin-bottom: 8px;
+}
+
+.resultDescription {
+  margin: 0 0 16px 0;
+  color: var(--app-grey);
+  font-size: 13px;
+  line-height: 1.5;
+  flex: 1;
+}
+
+.resultDetails {
+  padding-top: 16px;
+  border-top: 1px solid #f5f5f5;
+}
+
+.detailRow {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.detailRow:last-child {
+  margin-bottom: 0;
+}
+
+.detailLabel {
+  font-size: 12px;
+  color: var(--app-grey);
+}
+
+.detailValue {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--foreground);
+}
+
+.resultActions {
+  margin-top: 16px;
+  display: flex;
+  gap: 8px;
+}
+
+.actionButton {
+  flex: 1;
+  padding: 8px 16px;
+  font-size: 13px;
+  font-weight: 500;
+  border: 1px solid #e5e5e5;
+  border-radius: 6px;
+  background-color: #fff;
+  cursor: pointer;
+  color: var(--foreground);
+}
+
+.actionButton:hover {
+  background-color: var(--app-cream);
+}
+
+.actionButtonPrimary {
+  padding: 8px 16px;
+  font-size: 13px;
+  font-weight: 500;
+  border: none;
+  border-radius: 6px;
+  background-color: var(--app-brown);
+  color: #fff;
+  cursor: pointer;
+}
+
+.actionButtonPrimary:hover {
+  background-color: #2a2020;
+}
+
+/* Tablet */
+@media (max-width: 1024px) {
+  .categoryBar {
+    padding: 16px 20px;
+  }
+
+  .resultsSection {
+    padding: 24px 20px;
+  }
+
+  .resultsGrid {
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    height: 100vh;
+    z-index: 100;
+    transform: translateX(-100%);
+  }
+
+  .sidebarVisible {
+    transform: translateX(0);
+  }
+
+  .menuButton {
+    display: block;
+  }
+
+  .header {
+    padding: 16px;
+  }
+
+  .headerTitle {
+    font-size: 20px;
+  }
+
+  .headerSubtitle {
+    font-size: 13px;
+  }
+
+  .categoryBar {
+    padding: 12px 16px;
+  }
+
+  .categoryPills {
+    justify-content: flex-start;
+  }
+
+  .categoryPill {
+    font-size: 12px;
+    padding: 5px 12px;
+  }
+
+  .resultsSection {
+    padding: 20px 16px;
+  }
+
+  .resultsGrid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .resultCard {
+    height: auto;
+    min-height: 300px;
+  }
+
+  .filterHeader {
+    padding: 12px 16px;
+  }
+
+  .filterOptions {
+    padding: 8px 16px 12px;
+  }
+
+  .filterContentOpen {
+    max-height: 400px;
+  }
+}
+
+/* Small Mobile */
+@media (max-width: 480px) {
+  .header {
+    padding: 12px;
+  }
+
+  .headerTitle {
+    font-size: 18px;
+    gap: 0.5rem;
+  }
+
+  .searchInput {
+    padding: 8px 36px 8px 40px;
+    font-size: 13px;
+  }
+
+  .categoryBar {
+    padding: 10px 12px;
+  }
+
+  .resultsSection {
+    padding: 16px 12px;
+  }
+
+  .resultCard {
+    padding: 16px;
+  }
+
+  .resultTitle {
+    font-size: 15px;
+  }
+
+  .resultSubtitle {
+    font-size: 14px;
+  }
+
+  .actionButton,
+  .actionButtonPrimary {
+    font-size: 12px;
+    padding: 6px 12px;
+  }
+}

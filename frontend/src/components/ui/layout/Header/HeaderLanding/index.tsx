@@ -10,7 +10,7 @@ import {
   RefObject,
 } from "react";
 import styles from "./style.module.css";
-import SearchModal from "@/components/ui/Modal/SearchModal";
+import SearchModal from "@/components/ui/Modal/search.modal";
 import { BotMessageSquareIcon, Search, X } from "lucide-react";
 import { Menu } from "@/components/ui/Icon";
 import HeaderSidebar from "./sidebar";
@@ -123,7 +123,7 @@ export default function Header({
       ([entry]) => {
         setScrolled(!entry.isIntersecting);
       },
-      { threshold: 0 }
+      { threshold: 0 },
     );
 
     observer.observe(sentinel);
@@ -225,7 +225,7 @@ export default function Header({
       <div
         className={clsx(
           "hidden md:flex lg:!hidden justify-between w-full items-center ",
-          {}
+          {},
         )}
       >
         {/* Header Sidebar Controls */}
@@ -258,7 +258,7 @@ export default function Header({
       <div
         className={clsx(
           "hidden lg:flex justify-between w-full items-center",
-          {}
+          {},
         )}
       >
         <nav className="flex items-center gap-16">
@@ -305,7 +305,7 @@ export default function Header({
                       </svg>
                     )}
                   </button>
-                )
+                ),
               )}
           </ul>
         </nav>

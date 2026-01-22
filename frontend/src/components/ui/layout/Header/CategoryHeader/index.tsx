@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import clsx from "clsx";
 import { BotMessageSquareIcon, Search } from "lucide-react";
-import SearchModal from "@/components/ui/Modal/SearchModal";
+import SearchModal from "@/components/ui/Modal/search.modal";
 
 const Header = () => {
   const [isSearchBarOpen, setIsSearchBarOpen] = useState(false);

@@ -1,0 +1,133 @@
+"use client";
+
+import { useState, Dispatch, SetStateAction, useRef, useEffect } from "react";
+import styles from "./searchmodal.module.css";
+import { X } from "lucide-react";
+import clsx from "clsx";
+import { useRouter } from "next/navigation";
+import z from "zod";
+
+interface Props {
+  isSearchModalOpen: boolean;
+  setIsSearchModalOpen: Dispatch<SetStateAction<boolean>>;
+}
+
+const searchQuerySchema = z.object({
+  query: z
+    .string()
+    .min(1, "Search query cannot be empty")
+    .max(100, "Search query is too long")
+    .trim(),
+});
+
+const SearchModal = ({ isSearchModalOpen, setIsSearchModalOpen }: Props) => {
+  const router = useRouter();
+  const searchModalDialog = useRef<HTMLDialogElement | null>(null);
+
+  const [searchQuery, setSearchQuery] = useState("");
+  // const [appliedFilters, setAppliedFilters] = useState({});
+  const [appliedFilters] = useState({});
+  const [searchError, setSearchError] = useState<string | null>(null);
+
+  useEffect(() => {
+    const dialog = searchModalDialog.current;
+    if (!dialog) {
+      return;
+    }
+    if (isSearchModalOpen) {
+      dialog.showModal();
+    } else {
+      dialog.close();
+      setIsSearchModalOpen(false);
+    }
+  }, [isSearchModalOpen]);
+
+  const closeDialog = () => {
+    const dialog = searchModalDialog.current;
+    if (!dialog) {
+      return;
+    }
+    dialog.close();
+    setIsSearchModalOpen(false);
+  };
+
+  const closeDialogViaBackdrop = (e: React.MouseEvent<HTMLDialogElement>) => {
+    const dialog = searchModalDialog.current;
+    if (!dialog) {
+      return;
+    }
+    if (e.target === dialog) {
+      dialog.close();
+      setIsSearchModalOpen(false);
+    }
+  };
+
+  const onFormSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    setSearchError(null);
+
+    // Validate with Zod
+    const validation = searchQuerySchema.safeParse({
+      query: searchQuery,
+    });
+
+    if (!validation.success) {
+      const errors = validation.error.issues.map((issue) => issue.message);
+      setSearchError(errors.join(", "));
+      return;
+    }
+
+    const baseRoute = `/search?q=`;
+    const query = searchQuery.toLowerCase().replaceAll(" ", "+");
+    let searchParams = "";
+
+    // Appending filters as query params
+    if (Object.entries(appliedFilters).length > 0) {
+      searchParams =
+        "&" + new URLSearchParams(appliedFilters).toString().toLowerCase();
+    }
+
+    const fullRoute = baseRoute + query + searchParams;
+    router.push(fullRoute);
+    return;
+  };
+
+  return (
+    <dialog
+      ref={searchModalDialog}
+      className={styles.modalContainer}
+      onClick={closeDialogViaBackdrop}
+    >
+      <form className={styles.formContainer} onSubmit={onFormSubmit}>
+        {/* Header */}
+        <header className={styles.header}>
+          <input
+            type="text"
+            name="search-query"
+            autoFocus={true}
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            placeholder="Search documentation..."
+            className={clsx(styles.searchInput, {
+              [styles.inputError]: searchError,
+            })}
+          />
+
+          <X
+            size={44}
+            className={clsx("md:!hidden cursor-pointer", styles.exitIcon)}
+            onClick={closeDialog}
+          />
+        </header>
+
+        {searchError && <p className={styles.errorMessage}>{searchError}</p>}
+        {/* <SearchFilters
+          appliedFilters={appliedFilters}
+          setAppliedFilters={setAppliedFilters}
+        /> */}
+      </form>
+    </dialog>
+  );
+};
+
+export default SearchModal;

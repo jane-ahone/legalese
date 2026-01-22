@@ -1,7 +1,19 @@
+import {
+  SeverityValue,
+  EntityValue,
+  ActionValue,
+  IntentValue,
+} from "@/data/constants";
+
 export enum ContentCategories {
   PARTS = "Part",
   CHAP = "Chapter",
 }
+
+export type FilterOptionsType = {
+  value: string;
+  title: string;
+};
 
 export interface NavItem {
   id: string;
@@ -94,17 +106,19 @@ export interface TocChapter {
 }
 
 export interface FilterTypes {
-  book: string;
-  chapter: string;
-  part: string;
-  offense: string;
+  book: string[];
+  chapter: string[];
+  part: string[];
+  offense: SeverityValue[];
   has_fine: boolean;
+  fine?: number;
   minimum_fine: number;
   maximum_fine: number;
   has_imprisonment: boolean;
+  imprisonment?: number;
   min_imprisonment: number;
   max_imprisonment: number;
-  entity_involved: string;
-  action_type: string;
-  intent: string;
+  entity_involved: EntityValue[];
+  action_type: ActionValue[];
+  intent: IntentValue[];
 }
