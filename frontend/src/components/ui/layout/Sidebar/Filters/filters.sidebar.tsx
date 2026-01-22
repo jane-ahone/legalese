@@ -1,7 +1,6 @@
-import React, { useMemo, useState } from "react";
+import React, { useState } from "react";
 import { ChevronDown } from "lucide-react";
 import styles from "./filters.sidebar.module.css";
-import navigationData from "@/data/data.json";
 import {
   initialFilterState,
   books,
@@ -19,6 +18,7 @@ import {
   FilterConfig,
 } from "./types";
 import { FilterTypes } from "@/types/types";
+import ActiveFilters from "./active-filter.component";
 
 const FilterGroup = ({
   id,
@@ -102,25 +102,25 @@ const filterConfig: FilterConfig = [
   {
     id: "book",
     label: "Book",
-    type: "checkbox",
+    type: "checkbox-multi",
     options: books,
   },
   {
     id: "part",
     label: "Part",
-    type: "checkbox",
+    type: "checkbox-multi",
     options: parts,
   },
   {
     id: "chapter",
     label: "Chapter",
-    type: "checkbox",
+    type: "checkbox-multi",
     options: parts,
   },
   {
     id: "offense",
     label: "Offense Severity",
-    type: "checkbox",
+    type: "checkbox-multi",
     options: severities,
   },
   {
@@ -152,19 +152,19 @@ const filterConfig: FilterConfig = [
   {
     id: "entity_involved",
     label: "Entity Involved",
-    type: "checkbox",
+    type: "checkbox-multi",
     options: entities,
   },
   {
     id: "action_type",
     label: "Action Type",
-    type: "checkbox",
+    type: "checkbox-multi",
     options: actions,
   },
   {
     id: "intent",
     label: "Intent",
-    type: "checkbox",
+    type: "checkbox-multi",
     options: intentLevels,
   },
 ];
@@ -195,25 +195,23 @@ export default function FilterSidebar() {
 
   console.log("Filters, ", filters);
 
-  const derivedParts = useMemo(() => {
-    if (selectedBook !== null) {
-      return navigationData[selectedBook].parts;
-    } else {
-      return null;
-    }
-  }, [selectedBook]);
+  //   const derivedParts = useMemo(() => {
+  //     if (selectedBook !== null) {
+  //       return navigationData[selectedBook].parts;
+  //     } else {
+  //       return null;
+  //     }
+  //   }, [selectedBook]);
 
-  const derivedChapters = useMemo(() => {
-    if (selectedBook !== null && selectedPart !== null) {
-      return navigationData[selectedBook].parts[selectedPart].chapters;
-    } else {
-      return null;
-    }
-  }, [selectedBook, selectedPart]);
+  //   const derivedChapters = useMemo(() => {
+  //     if (selectedBook !== null && selectedPart !== null) {
+  //       return navigationData[selectedBook].parts[selectedPart].chapters;
+  //     } else {
+  //       return null;
+  //     }
+  //   }, [selectedBook, selectedPart]);
 
-  console.log(filters);
-
-  const toggleSection = (section: string) => {
+  const toggleSection = (section: FilterNames) => {
     setOpenSections((prev) => ({
       ...prev,
       [section]: !prev[section],
@@ -250,48 +248,74 @@ export default function FilterSidebar() {
     setFilters(initialFilterState);
   };
 
-  const activeFiltersCount = useMemo(() => {
-    return Object.values(filters).filter(
-      (value) => value !== "" && value !== 0 && value !== false,
-    ).length;
-  }, [filters]);
+  // Handler to remove individual filter
+  const removeFilter = (key: FilterNames, value?: string | number) => {
+    setFilters((prev) => {
+      const current = prev[key];
 
-  const isChecked = (
-    filterValue: number | boolean | string[] | undefined,
-    optionValue: string,
-  ): boolean => {
-    if (Array.isArray(filterValue)) {
-      return filterValue.includes(optionValue);
-    }
-    if (typeof filterValue === "string") {
-      return filterValue === optionValue;
-    }
-    if (typeof filterValue === "number") {
-      return filterValue.toString() === optionValue;
-    }
-    return false;
+      // Handle array filters
+      if (Array.isArray(current) && typeof value === "string") {
+        return {
+          ...prev,
+          [key]: current.filter((v) => v !== value),
+        };
+      }
+
+      // Handle range filters
+      if (key === "minimum_fine" || key === "maximum_fine") {
+        return {
+          ...prev,
+          minimum_fine: 0,
+          maximum_fine: 0,
+        };
+      }
+
+      if (key === "min_imprisonment" || key === "max_imprisonment") {
+        return {
+          ...prev,
+          min_imprisonment: 0,
+          max_imprisonment: 0,
+        };
+      }
+
+      // Handle boolean filters
+      if (typeof current === "boolean") {
+        return {
+          ...prev,
+          [key]: false,
+        };
+      }
+
+      return prev;
+    });
   };
   return (
     <aside className={styles.sidebar}>
       <h1 className={styles.headerTitleSidebar}>Filters</h1>
-      {/* Filter Controls */}
+
       <menu className={styles.sidebarControls}>
+        <ActiveFilters filters={filters} onRemove={removeFilter} />
         <button className={styles.resetButton} onClick={resetFilters}>
-          Reset Filters {activeFiltersCount > 0 && `(${activeFiltersCount})`}
-        </button>
-        <button className={styles.resetButton} onClick={resetFilters}>
-          Apply Filters {activeFiltersCount > 0 && `(${activeFiltersCount})`}
+          Reset Filters
         </button>
       </menu>
-      {/* Filters */}
+
       <div className={styles.filtersContainer}>
         {filterConfig.map((config) => {
-          // Calculate active count based on filter type
           const getActiveCount = () => {
             if (config.type === "range") {
-              return filters[config.minKey] || filters[config.maxKey] ? 1 : 0;
+              const minValue = filters[config.minKey as keyof FilterTypes];
+              const maxValue = filters[config.maxKey as keyof FilterTypes];
+              return minValue || maxValue ? 1 : 0;
             }
-            return filters[config.id] ? 1 : 0;
+            if (config.type === "boolean") {
+              return filters[config.id] ? 1 : 0;
+            }
+            if (config.type === "checkbox-multi") {
+              const filterValue = filters[config.id];
+              return Array.isArray(filterValue) ? filterValue.length : 0;
+            }
+            return 0;
           };
 
           return (
@@ -303,16 +327,17 @@ export default function FilterSidebar() {
               onToggle={toggleSection}
               activeCount={getActiveCount()}
             >
-              {config.type === "checkbox" &&
+              {config.type === "checkbox-multi" &&
                 config.options?.map((option) => {
                   const label = option.title;
                   const value = option.value;
+                  const filterArray = filters[config.id] as string[];
 
                   return (
                     <CheckboxOption
                       key={value}
                       label={label}
-                      checked={isChecked(filters[config.id], value)}
+                      checked={filterArray.includes(value)}
                       onChange={() =>
                         handleFilterChange(config.id, option.value)
                       }
@@ -320,36 +345,29 @@ export default function FilterSidebar() {
                   );
                 })}
 
-              {config.type === "text" && (
-                <input
-                  type="text"
-                  value={filters[config.id]}
-                  onChange={(e) =>
-                    handleFilterChange(config.id, e.target.value)
-                  }
-                  placeholder={config.placeholder}
-                  className="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
-                />
-              )}
-
               {config.type === "boolean" && (
                 <CheckboxOption
                   label={config.checkboxLabel}
-                  checked={isChecked(filters[config.id])}
+                  checked={filters[config.id] as boolean}
                   onChange={() =>
                     handleFilterChange(config.id, !filters[config.id])
                   }
                 />
               )}
+              {config.type === "range" &&
+                (() => {
+                  const minKey = config.minKey as keyof FilterTypes;
+                  const maxKey = config.maxKey as keyof FilterTypes;
 
-              {config.type === "range" && (
-                <RangeInput
-                  minValue={filters[config.minKey]}
-                  maxValue={filters[config.maxKey]}
-                  onMinChange={(v) => handleFilterChange(config.minKey, v)}
-                  onMaxChange={(v) => handleFilterChange(config.maxKey, v)}
-                />
-              )}
+                  return (
+                    <RangeInput
+                      minValue={filters[minKey] as number}
+                      maxValue={filters[maxKey] as number}
+                      onMinChange={(v) => handleFilterChange(minKey, v)}
+                      onMaxChange={(v) => handleFilterChange(maxKey, v)}
+                    />
+                  );
+                })()}
             </FilterGroup>
           );
         })}

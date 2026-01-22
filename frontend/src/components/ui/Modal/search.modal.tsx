@@ -2,7 +2,7 @@
 
 import { useState, Dispatch, SetStateAction, useRef, useEffect } from "react";
 import styles from "./searchmodal.module.css";
-import { X } from "lucide-react";
+import { Search, X } from "lucide-react";
 import clsx from "clsx";
 import { useRouter } from "next/navigation";
 import z from "zod";
@@ -120,11 +120,12 @@ const SearchModal = ({ isSearchModalOpen, setIsSearchModalOpen }: Props) => {
           />
         </header>
 
+        <button role="submit" className={styles.searchButton}>
+          <Search size={16} className={styles.searchIcon} />
+          Find
+        </button>
+
         {searchError && <p className={styles.errorMessage}>{searchError}</p>}
-        {/* <SearchFilters
-          appliedFilters={appliedFilters}
-          setAppliedFilters={setAppliedFilters}
-        /> */}
       </form>
     </dialog>
   );
