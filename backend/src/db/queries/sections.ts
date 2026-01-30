@@ -1,4 +1,4 @@
-import { eq, sql, and } from "drizzle-orm";
+import { eq, sql, and, SQL } from "drizzle-orm";
 import { db } from "../connection/connectLocalDBDrizzle.mjs";
 import { Book, Parts, Chapters, Sections } from "../types.js";
 import {
@@ -19,6 +19,12 @@ export type SearchResult = {
   sectionNum: Sections["sectionNum"];
   sectionTitle: Sections["title"];
   description: Sections["description"];
+  hasFine: Sections["hasFine"];
+  minFine: Sections["minFine"];
+  maxFine: Sections["maxFine"];
+  hasImprisonment: Sections["hasImprisonment"];
+  minImprisonment: Sections["minImprisonment"];
+  maxImprisonment: Sections["maxImprisonment"];
   lawReferences: Sections["lawReferences"];
 };
 
@@ -33,7 +39,7 @@ export type SearchResultWithRRF = SearchResult & {
 // Fetch sections
 
 export const getSection = async (
-  sectionNum: number
+  sectionNum: number,
 ): Promise<SearchResult | null> => {
   const sectionQuery = await db
     .select({
@@ -45,6 +51,12 @@ export const getSection = async (
       sectionNum: sectionsTable.sectionNum,
       sectionTitle: sectionsTable.title,
       description: sectionsTable.description,
+      hasFine: sectionsTable.hasFine,
+      minFine: sectionsTable.minFine,
+      maxFine: sectionsTable.maxFine,
+      hasImprisonment: sectionsTable.hasImprisonment,
+      minImprisonment: sectionsTable.minImprisonment,
+      maxImprisonment: sectionsTable.maxImprisonment,
       lawReferences: sectionsTable.lawReferences,
     })
     .from(sectionsTable)
@@ -63,7 +75,7 @@ export const getSection = async (
 export const getSectionsByChapter = (
   bookId: number,
   partNum: number,
-  chapNum: number
+  chapNum: number,
 ) => {
   const chapterQuery = db
     .select({
@@ -90,14 +102,14 @@ export const getSectionsByChapter = (
       and(
         eq(booksTable.bookId, bookId),
         eq(partsTable.partNum, partNum),
-        eq(chaptersTable.chapNum, chapNum)
-      )
+        eq(chaptersTable.chapNum, chapNum),
+      ),
     )
     .groupBy(
       chaptersTable.chapNum,
       chaptersTable.title,
       chaptersTable.subChapter,
-      chaptersTable.subTitle
+      chaptersTable.subTitle,
     )
     .orderBy(chaptersTable.chapNum, chaptersTable.subChapter);
 };
@@ -105,7 +117,7 @@ export const getSectionsByChapter = (
 export const getSectionHeadingByChapter = (
   bookId: number,
   partNum: number,
-  chapNum: number
+  chapNum: number,
 ) => {
   const tocQuery = db
     .select({
@@ -131,46 +143,50 @@ export const getSectionHeadingByChapter = (
       and(
         eq(booksTable.bookId, bookId),
         eq(partsTable.partNum, partNum),
-        eq(chaptersTable.chapNum, chapNum)
-      )
+        eq(chaptersTable.chapNum, chapNum),
+      ),
     )
     .groupBy(
       chaptersTable.chapNum,
       chaptersTable.title,
       chaptersTable.subChapter,
-      chaptersTable.subTitle
+      chaptersTable.subTitle,
     )
     .orderBy(chaptersTable.chapNum, chaptersTable.subChapter);
 };
 
 // FTS
 
-export const getFTSMatch = async (
-  searchTerm: string,
-  baseFilterQuery: string
-) => {
-  const response = await db.execute<SearchResultWithRank>(sql`
+export const getFTSMatch = async (searchTerm: string, baseFilterQuery: SQL) => {
+  try {
+    const response = await db.execute<SearchResultWithRank>(sql`
     SELECT 
-	  p.book_id as "bookId", 
+	    p.book_id as "bookId", 
       p.part_num as "partNum",  
       p.title as "partTitle", 
       c.chap_num as "chapNum",
       s.section_num as "sectionNum",
       s.title as "sectionTitle",
-      s.description,
+      s.description, 
+      s.has_fine as "hasFine",
+      s.min_fine as "minFine",
+      s.max_fine as "maxFine",
+      s.has_imprisonment as "hasImprisonment",
+      s.min_imprisonment as "minImprisonment",
+      s.max_imprisonment as "maxImprisonment",
       s.law_references as "lawReferences", 
       ts_rank(s.search_vector, query,1) AS rank
     FROM tbl_p_sections s
-    INNER JOIN tbl_p_chapters c
-        ON s.chap_id = c.chap_id
-    INNER JOIN tbl_p_parts p 
-        ON c.part_id = p.part_id
-    INNER JOIN tbl_p_books b
-        ON p.book_id = b.book_id
+    INNER JOIN tbl_p_chapters c ON s.chap_id = c.chap_id
+    INNER JOIN tbl_p_parts p ON c.part_id = p.part_id
+    INNER JOIN tbl_p_books b ON p.book_id = b.book_id
     CROSS JOIN websearch_to_tsquery('english', ${searchTerm}) AS query
-    WHERE s.search_vector @@ query ${sql.raw(baseFilterQuery)}
+    WHERE s.search_vector @@ query ${baseFilterQuery}
     ORDER BY rank DESC
     LIMIT 40;`);
 
-  return response.rows;
+    return response.rows;
+  } catch {
+    return null;
+  }
 };

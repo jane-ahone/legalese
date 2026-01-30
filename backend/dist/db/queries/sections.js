@@ -13,6 +13,12 @@ export const getSection = async (sectionNum) => {
         sectionNum: sectionsTable.sectionNum,
         sectionTitle: sectionsTable.title,
         description: sectionsTable.description,
+        hasFine: sectionsTable.hasFine,
+        minFine: sectionsTable.minFine,
+        maxFine: sectionsTable.maxFine,
+        hasImprisonment: sectionsTable.hasImprisonment,
+        minImprisonment: sectionsTable.minImprisonment,
+        maxImprisonment: sectionsTable.maxImprisonment,
         lawReferences: sectionsTable.lawReferences,
     })
         .from(sectionsTable)
@@ -79,27 +85,35 @@ export const getSectionHeadingByChapter = (bookId, partNum, chapNum) => {
 };
 // FTS
 export const getFTSMatch = async (searchTerm, baseFilterQuery) => {
-    const response = await db.execute(sql `
+    try {
+        const response = await db.execute(sql `
     SELECT 
-	  p.book_id as "bookId", 
+	    p.book_id as "bookId", 
       p.part_num as "partNum",  
       p.title as "partTitle", 
       c.chap_num as "chapNum",
       s.section_num as "sectionNum",
       s.title as "sectionTitle",
-      s.description,
+      s.description, 
+      s.has_fine as "hasFine",
+      s.min_fine as "minFine",
+      s.max_fine as "maxFine",
+      s.has_imprisonment as "hasImprisonment",
+      s.min_imprisonment as "minImprisonment",
+      s.max_imprisonment as "maxImprisonment",
       s.law_references as "lawReferences", 
       ts_rank(s.search_vector, query,1) AS rank
     FROM tbl_p_sections s
-    INNER JOIN tbl_p_chapters c
-        ON s.chap_id = c.chap_id
-    INNER JOIN tbl_p_parts p 
-        ON c.part_id = p.part_id
-    INNER JOIN tbl_p_books b
-        ON p.book_id = b.book_id
+    INNER JOIN tbl_p_chapters c ON s.chap_id = c.chap_id
+    INNER JOIN tbl_p_parts p ON c.part_id = p.part_id
+    INNER JOIN tbl_p_books b ON p.book_id = b.book_id
     CROSS JOIN websearch_to_tsquery('english', ${searchTerm}) AS query
-    WHERE s.search_vector @@ query ${sql.raw(baseFilterQuery)}
+    WHERE s.search_vector @@ query ${baseFilterQuery}
     ORDER BY rank DESC
     LIMIT 40;`);
-    return response.rows;
+        return response.rows;
+    }
+    catch {
+        return null;
+    }
 };
