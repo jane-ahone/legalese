@@ -14,7 +14,7 @@ import { FilterNames } from "./types";
 const getActiveFilters = (filters: FilterTypes) => {
   const active: Array<{
     key: FilterNames;
-    value: string | number;
+    value: string | number | boolean;
     displayKey: string;
     displayValue: string;
   }> = [];
@@ -137,7 +137,7 @@ const ActiveFilters = ({
   onRemove,
 }: {
   filters: FilterTypes;
-  onRemove: (key: FilterNames, value?: string | number) => void;
+  onRemove: (key: FilterNames, value?: string | number | boolean) => void;
 }) => {
   const activeFilters = getActiveFilters(filters);
 

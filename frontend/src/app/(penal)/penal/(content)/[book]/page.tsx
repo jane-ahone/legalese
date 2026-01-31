@@ -1,7 +1,7 @@
 "use client";
 
 import styles from "./page.module.css";
-import LinkCard from "@/components/patterns/PenalSectionSummaryCard";
+import LinkCard from "@/components/ui/Card/PenalSectionSummaryCard";
 import navigationData from "@/data/data.json";
 import { use } from "react";
 import { useRouter } from "next/navigation";

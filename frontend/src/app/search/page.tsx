@@ -1,316 +1,56 @@
-"use client";
+import SearchResultGrid from "@/components/pages/Search/search-results.grid";
+import { Suspense } from "react";
+import SearchResultHeader from "@/components/pages/Search/search-results.header";
+import SearchResultsSkeleton from "@/components/ui/Loaders/search-page.skeleton";
+import { SearchResults } from "@/types/types";
 
-// Have to do no results page
+async function fetchResults(searchParams): Promise<SearchResults | null> {
+  console.log(`process.env.NEXT_PUBLIC_API_LOCAL/search?${searchParams}`);
+  try {
+    const response = await fetch(
+      `${process.env.API_LOCAL}/search?${searchParams}`,
+      {
+        method: "GET",
+      },
+    );
 
-import React, { useEffect, useMemo, useState } from "react";
-import { Search, SidebarClose, X } from "lucide-react";
-import styles from "./SearchPage.module.css";
-import clsx from "clsx";
-import {
-  legislation,
-} from "@/data/constants";
-import Header from "@/components/ui/layout/Header/HeaderLanding";
-import FilterSidebar from "@/components/ui/layout/Sidebar/Filters/filters.sidebar";
+    if (!response.ok) {
+      console.error(response.status);
+      throw new Error(`Unsuccesful`);
+    }
 
+    return response.json();
+  } catch (error) {
+    console.error(error);
+    return null;
+  }
+}
 
-const mockResults = [
-  {
-    id: 1,
-    title: "Article 123",
-    subtitle: "Assault in the First Degree",
-    book: "Book 2",
-    chapter: "Chapter 5",
-    severity: "Felony",
-    category: "Violence",
-    description:
-      "A person commits assault in the first degree when they intentionally cause serious physical injury to another person by means of a deadly weapon or dangerous instrument.",
-    fine: "$5,000 - $10,000",
-    prison: "5-15 years",
-  },
-  {
-    id: 2,
-    title: "Article 245",
-    subtitle: "Grand Larceny",
-    book: "Book 2",
-    chapter: "Chapter 8",
-    severity: "Felony",
-    category: "Property Offence",
-    description:
-      "Theft of property exceeding $1,000 in value constitutes grand larceny. This includes taking property from another person without consent with intent to deprive.",
-    fine: "$2,000 - $5,000",
-    prison: "1-7 years",
-  },
-  {
-    id: 3,
-    title: "Article 89",
-    subtitle: "Disorderly Conduct",
-    book: "Book 2",
-    chapter: "Chapter 3",
-    severity: "Misdemeanor",
-    category: "Public Order",
-    description:
-      "Engaging in violent, tumultuous, or threatening behavior in a public place with intent to cause public inconvenience, annoyance, or alarm.",
-    fine: "$500 - $1,000",
-    prison: "Up to 90 days",
-  },
-  {
-    id: 4,
-    title: "Article 156",
-    subtitle: "Embezzlement",
-    book: "Book 2",
-    chapter: "Chapter 6",
-    severity: "Felony",
-    category: "Financial Crimes",
-    description:
-      "The fraudulent appropriation of property by a person to whom it has been entrusted, typically by an employee or fiduciary.",
-    fine: "$3,000 - $7,500",
-    prison: "2-10 years",
-  },
-  {
-    id: 5,
-    title: "Article 203",
-    subtitle: "Obstruction of Justice",
-    book: "Book 2",
-    chapter: "Chapter 9",
-    severity: "Felony",
-    category: "Public Order",
-    description:
-      "Knowingly and intentionally obstructing, impeding, or interfering with the administration of law or other governmental function.",
-    fine: "$1,500 - $5,000",
-    prison: "1-5 years",
-  },
-  {
-    id: 6,
-    title: "Article 78",
-    subtitle: "Criminal Trespass",
-    book: "Book 2",
-    chapter: "Chapter 2",
-    severity: "Misdemeanor",
-    category: "Property Offence",
-    description:
-      "Entering or remaining unlawfully in or upon premises when notified not to enter or remain, or when not licensed or privileged to do so.",
-    fine: "$250 - $750",
-    prison: "Up to 6 months",
-  },
-];
+export default async function SearchPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ [key: string]: string | string[] }>;
+}) {
+  const paramObjects = await searchParams;
+  const urlParams = new URLSearchParams();
 
+  Object.entries(paramObjects).forEach(([key, value]) => {
+    if (Array.isArray(value)) {
+      value.forEach((v) => urlParams.append(key, v));
+    } else {
+      urlParams.append(key, value);
+    }
+  });
 
+  const response = fetchResults(urlParams);
 
-export default function LegalSearchPage() {
-  const [isSidebarVisible, setIsSidebarVisible] = useState(true);
-  const [isLoading] = useState(false);
-  const [searchQuery, setSearchQuery] = useState("assault");
-  const [activeCategory, setActiveCategory] = useState("All");
-
-
-  useEffect(() => {});
-
-  // Pagination logic
-  const itemsPerPage = 9;
-  const [currentPage, setCurrentPage] = useState(1);
-  const totalPages = Math.ceil(mockResults.length / itemsPerPage);
-
-  const currentItems = useMemo(() => {
-    const start = (currentPage - 1) * itemsPerPage;
-    return mockResults.slice(start, start + itemsPerPage);
-  }, [currentPage]);
-
-  const goToPage = (page: number) => {
-    if (page >= 1 && page <= totalPages) setCurrentPage(page);
-  };
-
-  return isLoading ? (
-    <p>Loading</p>
-  ) : (
-    <div>
-      <Header
-        isHeaderSticky={true}
-        options={undefined}
-        addCustomSidebar={true}
-        isCustomSidebarOpen={isSidebarVisible}
-        setIsCustomSidebarOpen={setIsSidebarVisible}
-      />
-      <div className={styles.container}>
-        {/* Sidebar with Filters */}
-
-        {isSidebarVisible && <FilterSidebar />}
-
-        {/* Main Content */}
-        <main className={styles.mainContent}>
-          {/* Header */}
-          <header className={styles.header}>
-            <div className={styles.headerTop}>
-              <h1 className={styles.headerTitle}>
-                <SidebarClose
-                  size={20}
-                  className="cursor-pointer"
-                  onClick={() => setIsSidebarVisible((prev) => !prev)}
-                />
-                Search Results for &quot;Assault&quot;
-              </h1>
-              <p className={styles.headerSubtitle}>Found 36 results</p>
-            </div>
-
-            <div className={styles.searchWrapper}>
-              <Search size={18} className={styles.searchIcon} />
-              <input
-                className={styles.searchInput}
-                type="text"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search articles, chapters, or keywords..."
-              />
-              {searchQuery && (
-                <button
-                  className={styles.clearButton}
-                  onClick={() => setSearchQuery("")}
-                >
-                  <X size={16} />
-                </button>
-              )}
-            </div>
-          </header>
-
-          {/* Category Pills */}
-          <div className={styles.categoryBar}>
-            <div className={styles.categoryPills}>
-              {legislation.map((category) => (
-                <button
-                  key={category}
-                  className={clsx(styles.categoryPill, {
-                    [styles.categoryPillActive]: activeCategory === category,
-                  })}
-                  onClick={() => setActiveCategory(category)}
-                >
-                  {category} (0)
-                </button>
-              ))}
-            </div>
-          </div>
-
-          {/* Results Section */}
-          <div className={styles.resultsSection}>
-            <div className={styles.resultsGrid}>
-              {currentItems.map((result) => (
-                <article key={result.id} className={styles.resultCard}>
-                  <div className={styles.resultHeader}>
-                    <div className={styles.resultBadge}>
-                      {result.book} · {result.chapter}
-                    </div>
-
-                    <h3 className={styles.resultTitle}>{result.title}</h3>
-
-                    <div className={styles.resultSubtitle}>
-                      {result.subtitle}
-                    </div>
-                  </div>
-
-                  <p className={styles.resultDescription}>
-                    {result.description}
-                  </p>
-
-                  <div className={styles.resultDetails}>
-                    <div className={styles.detailRow}>
-                      <span className={styles.detailLabel}>Fine:</span>
-                      <span className={styles.detailValue}>{result.fine}</span>
-                    </div>
-                    <div className={styles.detailRow}>
-                      <span className={styles.detailLabel}>Prison:</span>
-                      <span className={styles.detailValue}>
-                        {result.prison}
-                      </span>
-                    </div>
-                  </div>
-
-                  <div className={styles.resultActions}>
-                    <button className={styles.actionButtonPrimary}>View</button>
-                  </div>
-                </article>
-              ))}
-            </div>
-
-            {/* Pagination - Make sticky footer */}
-            {totalPages > 1 && (
-              <div className="flex justify-center items-center gap-2 mt-8">
-                {/* First and Prev */}
-                <button
-                  onClick={() => goToPage(1)}
-                  disabled={currentPage === 1}
-                  className="px-2 py-1 rounded hover:bg-gray-200 disabled:opacity-40"
-                >
-                  «
-                </button>
-                <button
-                  onClick={() => goToPage(currentPage - 1)}
-                  disabled={currentPage === 1}
-                  className="px-2 py-1 rounded hover:bg-gray-200 disabled:opacity-40"
-                >
-                  ‹
-                </button>
-
-                {/* Page numbers */}
-                {Array.from({ length: totalPages }, (_, i) => i + 1)
-                  .filter(
-                    (page) =>
-                      page === 1 ||
-                      page === totalPages ||
-                      (page >= currentPage - 1 && page <= currentPage + 1),
-                  )
-                  .map((page, i, arr) => (
-                    <React.Fragment key={page}>
-                      {i > 0 && arr[i - 1] !== page - 1 && (
-                        <span className="px-1">…</span>
-                      )}
-                      <button
-                        onClick={() => goToPage(page)}
-                        className={`w-8 h-8 rounded-full ${
-                          currentPage === page
-                            ? "bg-[#4a2c5e] text-white"
-                            : "hover:bg-gray-200"
-                        }`}
-                      >
-                        {page}
-                      </button>
-                    </React.Fragment>
-                  ))}
-
-                {/* Next and Last */}
-                <button
-                  onClick={() => goToPage(currentPage + 1)}
-                  disabled={currentPage === totalPages}
-                  className="px-2 py-1 rounded hover:bg-gray-200 disabled:opacity-40"
-                >
-                  ›
-                </button>
-                <button
-                  onClick={() => goToPage(totalPages)}
-                  disabled={currentPage === totalPages}
-                  className="px-2 py-1 rounded hover:bg-gray-200 disabled:opacity-40"
-                >
-                  »
-                </button>
-
-                {/* Page dropdown */}
-                <div className="ml-4 flex items-center text-gray-600">
-                  Page
-                  <select
-                    value={currentPage}
-                    onChange={(e) => goToPage(Number(e.target.value))}
-                    className="mx-2 border rounded px-2 py-1"
-                  >
-                    {Array.from({ length: totalPages }, (_, i) => (
-                      <option key={i + 1} value={i + 1}>
-                        {i + 1}
-                      </option>
-                    ))}
-                  </select>
-                  of {totalPages}
-                </div>
-              </div>
-            )}
-          </div>
-        </main>
-      </div>
-    </div>
+  return (
+    <section>
+      <SearchResultHeader>
+        <Suspense fallback={<SearchResultsSkeleton />}>
+          <SearchResultGrid data={response} />
+        </Suspense>
+      </SearchResultHeader>
+    </section>
   );
 }

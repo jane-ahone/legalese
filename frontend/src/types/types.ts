@@ -10,6 +10,19 @@ export enum ContentCategories {
   CHAP = "Chapter",
 }
 
+// export interface SearchResult {
+//   id: number;
+//   title: string;
+//   subtitle: string;
+//   book: string;
+//   chapter: string;
+//   severity: string;
+//   category: string;
+//   description: string;
+//   fine: string;
+//   prison: string;
+// }
+
 export type FilterOptionsType = {
   value: string;
   title: string;
@@ -121,4 +134,34 @@ export interface FilterTypes {
   entity_involved: EntityValue[];
   action_type: ActionValue[];
   intent: IntentValue[];
+}
+
+export interface SearchResult {
+  bookId: number;
+  partNum: number;
+  partTitle: string;
+  chapNum: number;
+  chapterTitle: string;
+  sectionNum: number;
+  sectionTitle: string;
+  description: string;
+
+  // Fine details
+  hasFine: boolean;
+  minFine: number | null;
+  maxFine: number | null;
+
+  // Imprisonment details
+  hasImprisonment: boolean;
+  minImprisonment: number | null;
+  maxImprisonment: number | null;
+
+  // Metadata
+  lawReferences: string[]; // Assuming array of strings
+  rank: number;
+  rrf: number;
+}
+
+export interface SearchResults {
+  cb: SearchResult[];
 }

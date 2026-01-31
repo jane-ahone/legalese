@@ -1,0 +1,48 @@
+import styles from "./search-result.module.css";
+import { SearchResult } from "@/types/types";
+
+interface Props {
+  searchResult: SearchResult;
+}
+
+export default function SearchResultCard({ searchResult }: Props) {
+  return (
+    <article key={searchResult.bookId} className={styles.resultCard}>
+      <div className={styles.resultHeader}>
+        <div className={styles.resultBadge}>
+          Book {searchResult.bookId} · Part {searchResult.partNum} · Chapter{" "}
+          {searchResult.chapNum}
+        </div>
+
+        <h3 className={styles.resultTitle}>{searchResult.sectionNum}</h3>
+
+        <div className={styles.resultSubtitle}>{searchResult.sectionTitle}</div>
+      </div>
+
+      <p className={styles.resultDescription}>{searchResult.description}</p>
+
+      <div className={styles.resultDetails}>
+        {searchResult.hasFine && (
+          <div className={styles.detailRow}>
+            <span className={styles.detailLabel}>Fine:</span>
+            <span className={styles.detailValue}>
+              CFAF {searchResult.minFine} - {searchResult.maxFine}{" "}
+            </span>
+          </div>
+        )}
+        {searchResult.hasImprisonment && (
+          <div className={styles.detailRow}>
+            <span className={styles.detailLabel}>Prison:</span>
+            <span className={styles.detailValue}>
+              {searchResult.minImprisonment} - {searchResult.maxImprisonment}
+            </span>
+          </div>
+        )}
+      </div>
+
+      <div className={styles.resultActions}>
+        <button className={styles.actionButtonPrimary}>View</button>
+      </div>
+    </article>
+  );
+}

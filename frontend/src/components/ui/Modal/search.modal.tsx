@@ -13,11 +13,7 @@ interface Props {
 }
 
 const searchQuerySchema = z.object({
-  query: z
-    .string()
-    .min(1, "Search query cannot be empty")
-    .max(100, "Search query is too long")
-    .trim(),
+  query: z.string().max(100, "Search query is too long").trim(),
 });
 
 const SearchModal = ({ isSearchModalOpen, setIsSearchModalOpen }: Props) => {

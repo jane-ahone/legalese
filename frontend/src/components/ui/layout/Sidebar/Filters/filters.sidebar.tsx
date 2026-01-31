@@ -1,215 +1,41 @@
+"use client";
+
 import React, { useState } from "react";
-import { ChevronDown } from "lucide-react";
 import styles from "./filters.sidebar.module.css";
-import {
-  initialFilterState,
-  books,
-  severities,
-  entities,
-  actions,
-  intentLevels,
-  parts,
-} from "@/data/constants";
-import {
-  FilterProps,
-  CheckboxOptionProps,
-  RangeInputProps,
-  FilterNames,
-  FilterConfig,
-} from "./types";
+import { initialFilterState } from "@/data/constants";
+import { FilterNames } from "./types";
 import { FilterTypes } from "@/types/types";
 import ActiveFilters from "./active-filter.component";
-
-const FilterGroup = ({
-  id,
-  label,
-  isOpen,
-  onToggle,
-  activeCount,
-  children,
-}: FilterProps) => (
-  <div className={styles.filterGroup}>
-    <div className={styles.filterHeader} onClick={() => onToggle(id)}>
-      <div>
-        <span className={styles.filterLabel}>{label}</span>
-        {activeCount > 0 && (
-          <span className={styles.filterCount}>({activeCount})</span>
-        )}
-      </div>
-      <ChevronDown
-        size={16}
-        className={`${styles.filterChevron} ${
-          isOpen ? styles.filterChevronOpen : ""
-        }`}
-      />
-    </div>
-    <div
-      className={`${styles.filterContent} ${
-        isOpen ? styles.filterContentOpen : "max-h-0"
-      }`}
-    >
-      <div className={styles.filterOptions}>{children}</div>
-    </div>
-  </div>
-);
-
-const CheckboxOption = ({ label, checked, onChange }: CheckboxOptionProps) => (
-  <div className={styles.filterOption} onClick={onChange}>
-    <div
-      className={`${styles.filterCheckbox} ${
-        checked ? styles.filterCheckboxChecked : "border-gray-300"
-      }`}
-    >
-      {checked && <span className={styles.filterCheckmark}>✓</span>}
-    </div>
-    <span className={styles.filterOptionLabel}>{label}</span>
-  </div>
-);
-
-const RangeInput = ({
-  minValue,
-  maxValue,
-  onMinChange,
-  onMaxChange,
-  placeholder = { min: "Min", max: "Max" },
-}: RangeInputProps) => (
-  <div className="flex flex-col gap-4">
-    <div className={styles.rangeInputs}>
-      <span className={styles.rangeLabel}>Minimum </span>
-      <input
-        type="number"
-        value={minValue || ""}
-        onChange={(e) => onMinChange(parseInt(e.target.value) || 0)}
-        placeholder={placeholder.min}
-        className={styles.filterInput}
-      />
-    </div>
-
-    <div className={styles.rangeInputs}>
-      <span className={styles.rangeLabel}>Maximum</span>
-      <input
-        type="number"
-        value={maxValue || ""}
-        onChange={(e) => onMaxChange(parseInt(e.target.value) || 0)}
-        placeholder={placeholder.max}
-        className={styles.filterInput}
-      />
-    </div>
-  </div>
-);
-
-const filterConfig: FilterConfig = [
-  {
-    id: "book",
-    label: "Book",
-    type: "checkbox-multi",
-    options: books,
-  },
-  {
-    id: "part",
-    label: "Part",
-    type: "checkbox-multi",
-    options: parts,
-  },
-  {
-    id: "chapter",
-    label: "Chapter",
-    type: "checkbox-multi",
-    options: parts,
-  },
-  {
-    id: "offense",
-    label: "Offense Severity",
-    type: "checkbox-multi",
-    options: severities,
-  },
-  {
-    id: "has_fine",
-    label: "Has Fine",
-    type: "boolean",
-    checkboxLabel: "Only show offenses with fines",
-  },
-  {
-    id: "fine",
-    label: "Fine Range (CFAF)",
-    type: "range",
-    minKey: "minimum_fine",
-    maxKey: "maximum_fine",
-  },
-  {
-    id: "has_imprisonment",
-    label: "Has Imprisonment",
-    type: "boolean",
-    checkboxLabel: "Only show offenses with imprisonment",
-  },
-  {
-    id: "imprisonment",
-    label: "Imprisonment Range (months)",
-    type: "range",
-    minKey: "min_imprisonment",
-    maxKey: "max_imprisonment",
-  },
-  {
-    id: "entity_involved",
-    label: "Entity Involved",
-    type: "checkbox-multi",
-    options: entities,
-  },
-  {
-    id: "action_type",
-    label: "Action Type",
-    type: "checkbox-multi",
-    options: actions,
-  },
-  {
-    id: "intent",
-    label: "Intent",
-    type: "checkbox-multi",
-    options: intentLevels,
-  },
-];
+import { defaultFilterStates, filterConfig } from "./filters-sidebar.const";
+import {
+  CheckboxOption,
+  FilterGroup,
+  RangeInput,
+} from "./filters-sidebar.components";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 
 export default function FilterSidebar() {
-  const [openSections, setOpenSections] = useState<
-    Record<FilterNames, boolean>
-  >({
-    book: true,
-    chapter: false,
-    part: false,
-    offense: false,
-    has_fine: false,
-    fine: false,
-    minimum_fine: false,
-    maximum_fine: false,
-    imprisonment: false,
-    has_imprisonment: false,
-    min_imprisonment: false,
-    max_imprisonment: false,
-    entity_involved: false,
-    action_type: false,
-    intent: false,
-  });
-  const [selectedBook, setSelectedBook] = useState<number | null>(null);
-  const [selectedPart, setSelectedPart] = useState<number | null>(null);
+  const [openSections, setOpenSections] =
+    useState<Record<FilterNames, boolean>>(defaultFilterStates);
   const [filters, setFilters] = useState(initialFilterState);
+  const searchParams = useSearchParams();
+  const pathname = usePathname();
+  const { replace } = useRouter();
 
-  console.log("Filters, ", filters);
+  const createQueryString = (
+    name: string,
+    value: string | number | boolean,
+  ) => {
+    const params = new URLSearchParams(searchParams.toString());
 
-  //   const derivedParts = useMemo(() => {
-  //     if (selectedBook !== null) {
-  //       return navigationData[selectedBook].parts;
-  //     } else {
-  //       return null;
-  //     }
-  //   }, [selectedBook]);
+    if (value) {
+      params.set(name, value as string);
+    } else {
+      params.delete(name);
+    }
 
-  //   const derivedChapters = useMemo(() => {
-  //     if (selectedBook !== null && selectedPart !== null) {
-  //       return navigationData[selectedBook].parts[selectedPart].chapters;
-  //     } else {
-  //       return null;
-  //     }
-  //   }, [selectedBook, selectedPart]);
+    return params.toString();
+  };
 
   const toggleSection = (section: FilterNames) => {
     setOpenSections((prev) => ({
@@ -230,26 +56,29 @@ export default function FilterSidebar() {
           ? currentValue.filter((v) => v !== value) // Remove if exists
           : [...currentValue, value as any]; // Add if not exists
 
-        if (key === "book" && typeof value === "string") {
-          setSelectedBook(Number(value) - 1);
-        }
-        if (key === "part" && typeof value === "string") {
-          setSelectedPart(Number(value) - 1);
-        }
+        console.log(key, newArray);
 
         return { ...prev, [key]: newArray };
       }
+      console.log(key, value);
 
       // Handle primitive filters
       return { ...prev, [key]: value };
     });
+
+    const newUrl = `${pathname}?${createQueryString(key, value)}`;
+
+    replace(newUrl, { scroll: false });
   };
   const resetFilters = () => {
     setFilters(initialFilterState);
   };
 
   // Handler to remove individual filter
-  const removeFilter = (key: FilterNames, value?: string | number) => {
+  const removeFilter = (
+    key: FilterNames,
+    value?: string | number | boolean,
+  ) => {
     setFilters((prev) => {
       const current = prev[key];
 
