@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import styles from "./filters.sidebar.module.css";
 import { initialFilterState } from "@/data/constants";
 import { FilterNames } from "./types";
@@ -22,27 +22,81 @@ export default function FilterSidebar() {
   const pathname = usePathname();
   const { replace } = useRouter();
 
-  const createQueryString = (
-    name: string,
-    value: string | number | boolean,
-  ) => {
+  useEffect(() => {
+    const newFilters = { ...initialFilterState };
+
+    type ArrayFilterKeys =
+      | "book"
+      | "chapter"
+      | "part"
+      | "offense"
+      | "entity_involved"
+      | "action_type"
+      | "intent";
+
+    const arrayKeys: ArrayFilterKeys[] = [
+      "book",
+      "chapter",
+      "part",
+      "offense",
+      "entity_involved",
+      "action_type",
+      "intent",
+    ];
+
+    // parse multi-value arrays
+    arrayKeys.forEach((key) => {
+      newFilters[key] = searchParams.getAll(key);
+    });
+
+    // parse booleans
+    newFilters.has_fine = searchParams.get("has_fine") === "true";
+    newFilters.has_imprisonment =
+      searchParams.get("has_imprisonment") === "true";
+
+    // parse numbers
+    const numbers = [
+      "minimum_fine",
+      "maximum_fine",
+      "min_imprisonment",
+      "max_imprisonment",
+    ] as const;
+    numbers.forEach((key) => {
+      const value = searchParams.get(key);
+      if (value) newFilters[key] = Number(value);
+    });
+
+    setFilters(newFilters);
+  }, [searchParams]);
+
+  useEffect(() => {
     const params = new URLSearchParams(searchParams.toString());
 
-    if (value) {
-      params.set(name, value as string);
-    } else {
-      params.delete(name);
-    }
+    (Object.keys(filters) as Array<keyof typeof filters>).forEach((key) => {
+      params.delete(key);
+    });
 
-    return params.toString();
-  };
+    Object.entries(filters).forEach(([key, value]) => {
+      if (Array.isArray(value)) {
+        value.forEach((item) => params.append(key, String(item)));
+        return;
+      }
 
-  const toggleSection = (section: FilterNames) => {
-    setOpenSections((prev) => ({
-      ...prev,
-      [section]: !prev[section],
-    }));
-  };
+      if (value === undefined || value === null) return;
+
+      if (typeof value === "boolean") {
+        if (value) params.set(key, "true");
+        return;
+      }
+      if (typeof value === "number") {
+        if (!value) return;
+      }
+
+      params.set(key, String(value));
+    });
+
+    replace(`${pathname}?${params.toString()}`, { scroll: false });
+  }, [filters]);
 
   const handleFilterChange = (
     key: keyof FilterTypes,
@@ -50,31 +104,20 @@ export default function FilterSidebar() {
   ) => {
     setFilters((prev) => {
       const currentValue = prev[key];
-
-      if (Array.isArray(currentValue)) {
+      if (!Array.isArray(currentValue)) {
+        // Update primitive filters
+        return { ...prev, [key]: value };
+      } else {
         const newArray = currentValue.includes(value as any)
           ? currentValue.filter((v) => v !== value) // Remove if exists
           : [...currentValue, value as any]; // Add if not exists
 
-        console.log(key, newArray);
-
         return { ...prev, [key]: newArray };
       }
-      console.log(key, value);
-
-      // Handle primitive filters
-      return { ...prev, [key]: value };
     });
-
-    const newUrl = `${pathname}?${createQueryString(key, value)}`;
-
-    replace(newUrl, { scroll: false });
-  };
-  const resetFilters = () => {
-    setFilters(initialFilterState);
   };
 
-  // Handler to remove individual filter
+  // Remove individual filters
   const removeFilter = (
     key: FilterNames,
     value?: string | number | boolean,
@@ -82,7 +125,7 @@ export default function FilterSidebar() {
     setFilters((prev) => {
       const current = prev[key];
 
-      // Handle array filters
+      // Array filters
       if (Array.isArray(current) && typeof value === "string") {
         return {
           ...prev,
@@ -90,7 +133,7 @@ export default function FilterSidebar() {
         };
       }
 
-      // Handle range filters
+      // Range filters
       if (key === "minimum_fine" || key === "maximum_fine") {
         return {
           ...prev,
@@ -107,7 +150,7 @@ export default function FilterSidebar() {
         };
       }
 
-      // Handle boolean filters
+      // Boolean filters
       if (typeof current === "boolean") {
         return {
           ...prev,
@@ -118,6 +161,18 @@ export default function FilterSidebar() {
       return prev;
     });
   };
+
+  const toggleSection = (section: FilterNames) => {
+    setOpenSections((prev) => ({
+      ...prev,
+      [section]: !prev[section],
+    }));
+  };
+
+  const resetFilters = () => {
+    setFilters(initialFilterState);
+  };
+
   return (
     <aside className={styles.sidebar}>
       <h1 className={styles.headerTitleSidebar}>Filters</h1>

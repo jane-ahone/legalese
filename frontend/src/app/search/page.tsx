@@ -5,7 +5,6 @@ import SearchResultsSkeleton from "@/components/ui/Loaders/search-page.skeleton"
 import { SearchResults } from "@/types/types";
 
 async function fetchResults(searchParams): Promise<SearchResults | null> {
-  console.log(`process.env.NEXT_PUBLIC_API_LOCAL/search?${searchParams}`);
   try {
     const response = await fetch(
       `${process.env.API_LOCAL}/search?${searchParams}`,
@@ -45,12 +44,10 @@ export default async function SearchPage({
   const response = fetchResults(urlParams);
 
   return (
-    <section>
-      <SearchResultHeader>
-        <Suspense fallback={<SearchResultsSkeleton />}>
-          <SearchResultGrid data={response} />
-        </Suspense>
-      </SearchResultHeader>
-    </section>
+    <SearchResultHeader>
+      <Suspense fallback={<SearchResultsSkeleton />}>
+        <SearchResultGrid data={response} />
+      </Suspense>
+    </SearchResultHeader>
   );
 }

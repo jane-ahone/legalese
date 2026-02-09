@@ -14,7 +14,9 @@ export default function SearchResultCard({ searchResult }: Props) {
           {searchResult.chapNum}
         </div>
 
-        <h3 className={styles.resultTitle}>{searchResult.sectionNum}</h3>
+        <h3 className={styles.resultTitle}>
+          Section {searchResult.sectionNum}
+        </h3>
 
         <div className={styles.resultSubtitle}>{searchResult.sectionTitle}</div>
       </div>
@@ -26,7 +28,7 @@ export default function SearchResultCard({ searchResult }: Props) {
           <div className={styles.detailRow}>
             <span className={styles.detailLabel}>Fine:</span>
             <span className={styles.detailValue}>
-              CFAF {searchResult.minFine} - {searchResult.maxFine}{" "}
+              CFAF {searchResult.minFine} - CFAF {searchResult.maxFine}{" "}
             </span>
           </div>
         )}
@@ -34,7 +36,8 @@ export default function SearchResultCard({ searchResult }: Props) {
           <div className={styles.detailRow}>
             <span className={styles.detailLabel}>Prison:</span>
             <span className={styles.detailValue}>
-              {searchResult.minImprisonment} - {searchResult.maxImprisonment}
+              {searchResult.minImprisonment} - {searchResult.maxImprisonment}{" "}
+              (days)
             </span>
           </div>
         )}

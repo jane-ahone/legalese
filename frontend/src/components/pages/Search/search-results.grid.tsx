@@ -1,5 +1,3 @@
-// Have to do no results page
-
 "use client";
 
 import React, { use, useMemo, useState } from "react";
@@ -98,13 +96,11 @@ interface Props {
 }
 
 export default function SearchResultGrid({ data }: Props) {
-  const searchResults = use(data);
-
+  const [searchResults] = useState(use(data));
   if (searchResults === null) {
     throw new Error("Errr fetching results");
   }
 
-  console.log(searchResults);
   const searchParams = useSearchParams();
 
   const [activeCategory, setActiveCategory] = useState("All");
@@ -115,8 +111,6 @@ export default function SearchResultGrid({ data }: Props) {
       return [key, values.length === 1 ? values[0] : values];
     }),
   );
-
-  console.log("Search results", search);
 
   // Pagination
   const itemsPerPage = 5;
