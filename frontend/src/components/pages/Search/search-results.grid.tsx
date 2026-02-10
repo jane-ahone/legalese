@@ -6,7 +6,6 @@ import clsx from "clsx";
 import { legislation } from "@/data/constants";
 import SearchResultCard from "@/components/ui/Card/search-results.card";
 import PageControls from "@/components/ui/Pagination/page-controls.component";
-import { useSearchParams } from "next/navigation";
 import { SearchResults } from "@/types/types";
 import NoResults from "./not-found.page";
 
@@ -101,16 +100,7 @@ export default function SearchResultGrid({ data }: Props) {
     throw new Error("Errr fetching results");
   }
 
-  const searchParams = useSearchParams();
-
   const [activeCategory, setActiveCategory] = useState("All");
-
-  const search = Object.fromEntries(
-    [...searchParams.keys()].map((key) => {
-      const values = searchParams.getAll(key);
-      return [key, values.length === 1 ? values[0] : values];
-    }),
-  );
 
   // Pagination
   const itemsPerPage = 5;

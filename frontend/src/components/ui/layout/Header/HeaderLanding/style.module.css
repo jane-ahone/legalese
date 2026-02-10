@@ -43,6 +43,7 @@
   visibility: visible;
   opacity: 100;
   pointer-events: initial;
+  transform: translateX(0);
 }
 
 .logo {

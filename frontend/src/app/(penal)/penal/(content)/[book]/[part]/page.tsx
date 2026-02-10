@@ -18,7 +18,7 @@ export default async function Page({
 }: {
   params: { book: string; part: string };
 }) {
-  const { book, part } = params;
+  const { book, part } = await params;
 
   const bookId = Number(book.split("-")[1]) - 1;
   const partId = Number(part.split("-")[1]) - 1;

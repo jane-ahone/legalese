@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 
 interface FetchType<T> {
   data: T | any;
@@ -40,11 +40,8 @@ const useFetch = <T,>(url: string) => {
       }
     };
     fetchData();
-
-    setResults(results);
   }, []);
-
-  return <div></div>;
+  return state;
 };
 
 export default useFetch;

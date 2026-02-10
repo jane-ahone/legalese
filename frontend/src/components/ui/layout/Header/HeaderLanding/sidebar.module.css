@@ -1,0 +1,4 @@
+.modalContainer::backdrop {
+  background-color: #0000009f;
+  backdrop-filter: blur(2px);
+}
