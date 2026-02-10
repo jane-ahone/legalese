@@ -1,64 +1,23 @@
-/* Mobile-first base styles */
-
-.penalContainer {
-  padding: 1rem 1.25rem;
-}
-
 .gridOverlay {
   position: absolute;
   top: 0;
   left: 0;
   right: 0;
   bottom: 0;
-  background-image: linear-gradient(
-      rgba(255, 255, 255, 0.02) 1px,
-      transparent 1px
-    ),
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
     linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
   background-size: 50px 50px;
   pointer-events: none;
 }
 
-.lineBreak {
-  line-height: 1.5;
-}
-
-.penalModal {
-  background: rgba(0, 0, 0, 0.8);
-  position: fixed;
-  top: 0;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  z-index: 100;
-  transform: translateX(-100%);
-  opacity: 0;
-  visibility: hidden;
-  transition: transform 0.5s ease-in-out;
-}
-
-.penalModal.finalPosition {
-  transform: translateX(0);
-  opacity: 1;
-  visibility: visible;
-}
-
-.penal {
-  margin: 0 auto;
-  color: #333;
-  padding: 20px;
-}
-
-/* PenalSections - Mobile first */
-
 .popularSection,
 .versionSection {
   overflow: hidden;
-  /* margin: 10rem 0; */
   padding: 4rem 3rem;
 }
 
-.sectionTitlePop {
+.popularTitle {
   font-family: "Poppins";
   font-size: 3rem;
   font-weight: 700;
@@ -66,18 +25,19 @@
   margin-bottom: 0.5rem;
 }
 
-.sectionSubTitlePop {
+.popularSubTitle {
   font-family: "Poppins";
   font-size: 1.5rem;
 }
 
-.cardsGrid {
+.cardGrid {
   display: flex;
+  gap: 2rem;
   transition: transform 0.5s ease;
 }
 
 .cardContent {
-  flex: 0 0 calc(100% / 3);
+  flex: 0 0 clamp(200px, calc(100% / 3), calc(100% / 3));
 }
 
 .controls {
@@ -102,9 +62,6 @@
   cursor: default;
 }
 
-/* ========================================
-   BREAKPOINT: 640px (Small Tablets)
-   ======================================== */
 @media (min-width: 640px) {
   .penalContainer {
     padding: 1.5rem;
@@ -124,9 +81,6 @@
   }
 }
 
-/* ========================================
-   BREAKPOINT: 768px (Tablets)
-   ======================================== */
 @media (min-width: 768px) {
   .penalContainer {
     padding: 1.5rem;
@@ -147,9 +101,6 @@
   }
 }
 
-/* ========================================
-   BREAKPOINT: 1024px (Small Desktops)
-   ======================================== */
 @media (min-width: 1024px) {
   .penalContainer {
     padding: 2rem;
