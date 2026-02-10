@@ -120,8 +120,6 @@ export interface TocChapter {
 
 export interface FilterTypes {
   book: string[];
-  chapter: string[];
-  part: string[];
   offense: SeverityValue[];
   has_fine: boolean;
   fine?: number;

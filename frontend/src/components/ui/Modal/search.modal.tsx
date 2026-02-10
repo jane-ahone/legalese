@@ -2,7 +2,7 @@
 
 import { useState, Dispatch, SetStateAction, useRef, useEffect } from "react";
 import styles from "./searchmodal.module.css";
-import { Search, X } from "lucide-react";
+import { FileText, Search, X } from "lucide-react";
 import clsx from "clsx";
 import { useRouter } from "next/navigation";
 import z from "zod";
@@ -15,6 +15,15 @@ interface Props {
 const searchQuerySchema = z.object({
   query: z.string().max(100, "Search query is too long").trim(),
 });
+
+const SUGGESTED_SEARCHES = [
+  "Adultery",
+  "Theft",
+  "Assault",
+  "Fraud",
+  "Homicide",
+  "Cybercrime",
+];
 
 const SearchModal = ({ isSearchModalOpen, setIsSearchModalOpen }: Props) => {
   const router = useRouter();
@@ -103,7 +112,7 @@ const SearchModal = ({ isSearchModalOpen, setIsSearchModalOpen }: Props) => {
             autoFocus={true}
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Search documentation..."
+            placeholder="Search penal code..."
             className={clsx(styles.searchInput, {
               [styles.inputError]: searchError,
             })}
@@ -115,11 +124,28 @@ const SearchModal = ({ isSearchModalOpen, setIsSearchModalOpen }: Props) => {
             onClick={closeDialog}
           />
         </header>
-
         <button role="submit" className={styles.searchButton}>
           <Search size={16} className={styles.searchIcon} />
           Find
         </button>
+        {/* Suggestions */}
+        <div className={styles.suggestionsContainer}>
+          <p className={styles.categoryTitle}>Examples</p>
+          <ul className={styles.suggestionsList}>
+            {SUGGESTED_SEARCHES.map((item) => (
+              <li key={item}>
+                <button
+                  type="button"
+                  className={styles.suggestionItem}
+                  onClick={() => setSearchQuery(item)}
+                >
+                  <FileText size={18} className={styles.suggestionIcon} />
+                  <span>{item}</span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
 
         {searchError && <p className={styles.errorMessage}>{searchError}</p>}
       </form>

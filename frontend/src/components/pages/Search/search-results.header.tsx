@@ -5,7 +5,6 @@ import { Search, SidebarClose, X } from "lucide-react";
 import styles from "./SearchPage.module.css";
 import Header from "@/components/ui/layout/Header/HeaderLanding";
 import FilterSidebar from "@/components/ui/layout/Sidebar/Filters/filters.sidebar";
-import { useSearchParams } from "next/navigation";
 
 export default function SearchResultHeader({
   children,

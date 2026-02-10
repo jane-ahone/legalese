@@ -27,8 +27,6 @@ export default function FilterSidebar() {
 
     type ArrayFilterKeys =
       | "book"
-      | "chapter"
-      | "part"
       | "offense"
       | "entity_involved"
       | "action_type"
@@ -36,8 +34,6 @@ export default function FilterSidebar() {
 
     const arrayKeys: ArrayFilterKeys[] = [
       "book",
-      "chapter",
-      "part",
       "offense",
       "entity_involved",
       "action_type",
