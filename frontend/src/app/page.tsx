@@ -7,9 +7,9 @@ import Header from "@/components/ui/layout/Header/HeaderLanding";
 import { NavItem } from "@/types/types";
 
 const defaultHeaderOptions: NavItem[] = [
-  { id: "/penal", label: "Penal Code", isLink: true },
-  { id: "/labour", label: "Labour Code", isLink: true },
-  { id: "/constitution", label: "Constitution ", isLink: true },
+  { id: "./penal", label: "Penal Code", isLink: true },
+  { id: "./labour", label: "Labour Code", isLink: true },
+  { id: "./constitution", label: "Constitution ", isLink: true },
 ];
 
 export default function Home() {
@@ -64,9 +64,16 @@ export default function Home() {
           />
         </section>
 
-        <section className={styles.featureSection}>
+        {/* Accelerate your workflow */}
+
+        <section
+          className={clsx(
+            styles.featureSectionContainer,
+            styles.featureSectionPrimary,
+          )}
+        >
           <header className={styles.featureSectionHeader}>
-            <h2 className={styles.featureSectionHeaderText}>
+            <h2 className={styles.featureSectionTitle}>
               Accelerate your entire workflow
             </h2>
             <p className={styles.featureSectionDescription}>
@@ -105,13 +112,22 @@ export default function Home() {
           <div className={clsx(styles.orb, styles.orb3)}></div>
         </section>
 
-        {/* Clean Navigation */}
+        {/* Navigate a modern application */}
 
-        <section className={styles.featureSection2}>
+        <section
+          className={clsx(
+            styles.featureSectionContainer,
+            styles.featureSectionSecondary,
+          )}
+        >
           <header
-            className={clsx(styles.featureSectionHeader, styles.textGradient1)}
+            className={clsx(
+              styles.featureSectionHeader,
+              styles.textGradient,
+              styles.textGradientLightToDark,
+            )}
           >
-            <h2 className={styles.featureSectionHeaderText}>
+            <h2 className={styles.featureSectionTitle}>
               Navigate like it&apos;s a modern application
             </h2>
             <p className={styles.featureSectionDescription}>
@@ -119,7 +135,7 @@ export default function Home() {
               specific offenses
             </p>
           </header>
-          <div className={styles.featurePreview2}>
+          <div className={styles.featurePreviewSecondary}>
             <ul className={styles.featureDescription3}>
               <li>
                 <p>
@@ -132,7 +148,7 @@ export default function Home() {
               </li>
             </ul>
             <div className={styles.featurePreview3}>
-              <div className={styles.featureImage3}>
+              <div className={styles.featureImageSecondary}>
                 {/* <Image
                   width={300}
                   height={300}
@@ -144,13 +160,22 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Quick Search */}
+        {/* Search the code in milliseconds */}
 
-        <section className={clsx(styles.featureSection)}>
+        <section
+          className={clsx(
+            styles.featureSectionContainer,
+            styles.featureSectionSecondary,
+          )}
+        >
           <header
-            className={clsx(styles.featureSectionHeader, styles.textGradient1)}
+            className={clsx(
+              styles.featureSectionHeader,
+              styles.textGradient,
+              styles.textGradientLightToDark,
+            )}
           >
-            <h2 className={styles.featureSectionHeaderText}>
+            <h2 className={styles.featureSectionTitle}>
               Search the entire code in milliseconds
             </h2>
             <p className={styles.featureSectionDescription}>
@@ -159,7 +184,7 @@ export default function Home() {
             </p>
           </header>
 
-          <div className={styles.featureList1}>
+          <div className={styles.featureListTertiary}>
             <ul className={styles.featureDescriptionCntr1}>
               <li className={styles.featureItem1}>
                 <h3 className={styles.featureTitle1}>
