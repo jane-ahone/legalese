@@ -66,15 +66,16 @@ export default function Home() {
               Navigate the complete penal code, labor laws and constitution with
               precision.
             </p>
-
-            <Link href="/penal" className={styles.cta}>
-              Get Started
-              <ArrowRight />
-            </Link>
-            <button className={styles.cta}>
-              <Search />
-              Browse Code
-            </button>
+            <div className="flex gap-4">
+              <Link href="/penal" className={styles.cta}>
+                <span>Get Started</span>
+                <ArrowRight width={20} />
+              </Link>
+              <button className={styles.cta}>
+                <span>Browse Code</span>
+                <Search width={20} />
+              </button>
+            </div>
 
             <p className={styles.heroDisclaimer}>
               This is not legal advice - purely a reference tool for reading
