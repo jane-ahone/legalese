@@ -1,5 +1,5 @@
 "use client";
-import styles from "./SearchResultsSkeleton.module.css";
+import styles from "./skeleton.module.css";
 
 interface Props {
   variant?: string;

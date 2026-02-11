@@ -4,7 +4,9 @@ import SearchResultHeader from "@/components/pages/Search/search-results.header"
 import SearchResultsSkeleton from "@/components/ui/Loaders/search-page.skeleton";
 import { SearchResults } from "@/types/types";
 
-async function fetchResults(searchParams): Promise<SearchResults | null> {
+async function fetchResults(
+  searchParams: URLSearchParams,
+): Promise<SearchResults | null> {
   try {
     const response = await fetch(
       `${process.env.API_LOCAL}/search?${searchParams}`,

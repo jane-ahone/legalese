@@ -1,6 +1,5 @@
 import {
   books,
-  parts,
   severities,
   entities,
   actions,
@@ -15,18 +14,7 @@ export const filterConfig: FilterConfig = [
     type: "checkbox-multi",
     options: books,
   },
-  {
-    id: "part",
-    label: "Part",
-    type: "checkbox-multi",
-    options: parts,
-  },
-  {
-    id: "chapter",
-    label: "Chapter",
-    type: "checkbox-multi",
-    options: parts,
-  },
+
   {
     id: "offense",
     label: "Offense Severity",
@@ -80,19 +68,17 @@ export const filterConfig: FilterConfig = [
 ];
 
 export const defaultFilterStates: Record<FilterNames, boolean> = {
-    book: true,
-    chapter: false,
-    part: false,
-    offense: false,
-    has_fine: false,
-    fine: false,
-    minimum_fine: false,
-    maximum_fine: false,
-    imprisonment: false,
-    has_imprisonment: false,
-    min_imprisonment: false,
-    max_imprisonment: false,
-    entity_involved: false,
-    action_type: false,
-    intent: false,
-  }
+  book: true,
+  offense: false,
+  has_fine: false,
+  fine: false,
+  minimum_fine: false,
+  maximum_fine: false,
+  imprisonment: false,
+  has_imprisonment: false,
+  min_imprisonment: false,
+  max_imprisonment: false,
+  entity_involved: false,
+  action_type: false,
+  intent: false,
+};

@@ -1,6 +1,5 @@
 import {
   books,
-  parts,
   severities,
   entities,
   actions,
@@ -22,8 +21,6 @@ const getActiveFilters = (filters: FilterTypes) => {
   // Handle array filters (multi-select)
   const arrayFilters: Array<FilterNames> = [
     "book",
-    "chapter",
-    "part",
     "offense",
     "entity_involved",
     "action_type",
@@ -109,9 +106,7 @@ const getDisplayTitle = (key: FilterNames, value: string): string => {
     case "book":
       options = books;
       break;
-    case "part":
-      options = parts;
-      break;
+
     case "offense":
       options = severities;
       break;

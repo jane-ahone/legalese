@@ -25,34 +25,50 @@ export default function Home() {
 
         <section className={styles.hero}>
           <div className={styles.heroBlur}>
-            <h2 className={clsx("lg:hidden", styles.heroTitle)}>
-              Explore Cameroon&apos;s Penal Code Effortlessly
-            </h2>
+            {/* Mobile */}
+
+            <div className={clsx("lg:hidden", styles.heroTitle)}>
+              <h2 className="">Master </h2>
+              <h2 className="">Cameroon&apos;s</h2>
+              <h2 className="">Legal Landscape</h2>
+            </div>
 
             <p className={clsx("lg:hidden", styles.heroDescription)}>
               Search through the complete penal code quickly and easily. No more
-              flipping through thick books or hundred page PDFs
+              flipping through thick books or hundred page PDFs.
             </p>
 
+            {/* Desktop */}
+            {/* 
             <div className={clsx("hidden lg:flex", styles.heroDiv)}>
               <h2 className={styles.heroTitle}>
-                Explore Cameroon&apos;s Penal Code Effortlessly
+                Master Cameroon&apos;s Legal Landscape
               </h2>
 
               <p className={styles.heroDescription}>
                 Search through the complete penal code quickly and easily. No
                 more flipping through thick books or hundred page PDFs
               </p>
+            </div> */}
+
+            <div className={clsx("hidden lg:block", styles.heroTitle)}>
+              <h2 className="">Master </h2>
+              <h2 className="">Cameroon&apos;s Legal Landscape</h2>
             </div>
-            <div className={styles.ctaCntr}>
-              <Link href="/penal" className={styles.cta}>
-                Get Started
-              </Link>
-              <p className={styles.heroDisclaimer}>
-                This is not legal advice - purely a reference tool for reading
-                actual legal text
-              </p>
-            </div>
+
+            <p className={clsx("hidden lg:block", styles.heroDescription)}>
+              Navigate the complete penal code, labor laws and constitution with
+              precision.
+            </p>
+
+            <Link href="/penal" className={styles.cta}>
+              Get Started
+            </Link>
+
+            <p className={styles.heroDisclaimer}>
+              This is not legal advice - purely a reference tool for reading
+              actual legal text
+            </p>
           </div>
 
           <Image

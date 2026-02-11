@@ -16,7 +16,7 @@ export async function generateStaticParams() {
 export default async function Page({
   params,
 }: {
-  params: { book: string; part: string };
+  params: Promise<{ book: string; part: string }>;
 }) {
   const { book, part } = await params;
 
