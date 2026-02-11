@@ -1,7 +1,13 @@
 import Image from "next/image";
 import styles from "./page.module.css";
 import Link from "next/link";
-import { ChevronRight, ChevronRightCircle, Plus } from "lucide-react";
+import {
+  ArrowRight,
+  ChevronRight,
+  ChevronRightCircle,
+  Plus,
+  Search,
+} from "lucide-react";
 import clsx from "clsx";
 import Header from "@/components/ui/layout/Header/HeaderLanding";
 import { NavItem } from "@/types/types";
@@ -63,7 +69,12 @@ export default function Home() {
 
             <Link href="/penal" className={styles.cta}>
               Get Started
+              <ArrowRight />
             </Link>
+            <button className={styles.cta}>
+              <Search />
+              Browse Code
+            </button>
 
             <p className={styles.heroDisclaimer}>
               This is not legal advice - purely a reference tool for reading
