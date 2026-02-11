@@ -77,14 +77,8 @@
 
 .cta:hover {
   background: rgba(237, 236, 231, 0.25);
-  border-color: var(--gold-light);
-  transform: translateY(-2px);
-}
-
-.cta:hover {
-  background: rgba(255, 255, 255, 0.9);
-  transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+  border-color: var(--app-brown);
+  transform: translateY(2px);
 }
 
 .cta:active {
@@ -454,7 +448,7 @@
   }
 
   .heroTitle {
-    flex-grow: 1;
+    font-size: 3.5rem;
     grid-column: 1;
     grid-row: 2;
   }
@@ -476,7 +470,9 @@
   }
 
   .heroDisclaimer {
-    grid-column: 1 / 4;
+    font-size: 0.95rem;
+    text-align: left;
+    grid-column: 1;
     grid-row: 5;
   }
 
