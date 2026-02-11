@@ -62,7 +62,7 @@ export default function HeaderSidebar({
     >
       <nav
         className={clsx(
-          "fixed top-0 right-0 h-screen w-full sm:w-96 bg-[#1b1b1b] text-white transition-all duration-500 ease-in-out z-[10000]",
+          "fixed top-0  h-screen sm:w-96 bg-[#1b1b1b] text-white transition-all duration-500 ease-in-out z-[10000]",
           className,
         )}
         id="headerSidebar"

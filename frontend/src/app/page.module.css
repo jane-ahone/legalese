@@ -96,7 +96,7 @@
 /* Features */
 .featureSectionContainer {
   text-align: center;
-  padding: 4rem 8rem;
+  padding: 1.5rem;
   color: white;
   backdrop-filter: blur(3.5px);
   background: rgb(14, 11, 11);
@@ -115,6 +115,7 @@
   justify-content: space-between;
   align-items: center;
   gap: 0.5rem;
+  margin-bottom: 2rem;
 }
 
 .featureSectionTitle {
@@ -137,6 +138,7 @@
   display: grid;
   row-gap: 1.5rem;
   grid-template-columns: repeat(1, 1fr);
+  justify-items: center;
   position: relative;
   z-index: 10;
 }
@@ -260,6 +262,8 @@
   color: transparent;
   background: linear-gradient(180deg, #ffffff, #d4d4d4, #a8a8a8, #7a7a7a);
   background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
 .textGradient2 {
@@ -463,6 +467,9 @@
     grid-row: 5;
   }
 
+  .featureSectionContainer {
+    padding: 4rem 8rem;
+  }
   .featureSection {
     height: 110vh;
   }

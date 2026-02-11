@@ -1,3 +1,4 @@
+"use client";
 import Image from "next/image";
 import styles from "./page.module.css";
 import Link from "next/link";
@@ -11,6 +12,7 @@ import {
 import clsx from "clsx";
 import Header from "@/components/ui/layout/Header/HeaderLanding";
 import { NavItem } from "@/types/types";
+import { useState } from "react";
 
 const defaultHeaderOptions: NavItem[] = [
   { id: "./penal", label: "Penal Code", isLink: true },
@@ -19,11 +21,17 @@ const defaultHeaderOptions: NavItem[] = [
 ];
 
 export default function Home() {
+  const [isSearchBarOpen, setIsSearchBarOpen] = useState(false);
+
+  const searchBarTriggerHandler = () => {
+    setIsSearchBarOpen((prev) => !prev);
+  };
   return (
     <>
       <Header
         isHeaderFixed={true}
         options={defaultHeaderOptions}
+        searchBarTriggerState={isSearchBarOpen}
         addCustomSidebar={false}
       />
       <main>
@@ -49,7 +57,7 @@ export default function Home() {
                 <span>Get Started</span>
                 <ArrowRight width={20} />
               </Link>
-              <button className={styles.cta}>
+              <button className={styles.cta} onClick={searchBarTriggerHandler}>
                 <span>Browse Code</span>
                 <Search width={20} />
               </button>
@@ -78,7 +86,13 @@ export default function Home() {
             styles.featureSectionPrimary,
           )}
         >
-          <header className={styles.featureSectionHeader}>
+          <header
+            className={clsx(
+              styles.featureSectionHeader,
+              styles.textGradient,
+              styles.textGradientLightToDark,
+            )}
+          >
             <h2 className={styles.featureSectionTitle}>
               Accelerate your entire workflow
             </h2>
