@@ -1,0 +1,169 @@
+.noResults {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  text-align: center;
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+.iconWrapper {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background-color: var(--app-cream);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 24px;
+}
+
+.icon {
+  color: var(--app-brown);
+}
+
+.title {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--foreground);
+  margin: 0 0 12px 0;
+}
+
+.description {
+  font-size: 14px;
+  color: var(--app-grey);
+  line-height: 1.6;
+  margin: 0 0 32px 0;
+}
+
+.suggestions {
+  width: 100%;
+  background-color: #fff;
+  border: 1px solid #e5e5e5;
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 24px;
+  text-align: left;
+}
+
+.suggestionTitle {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--foreground);
+  margin: 0 0 12px 0;
+}
+
+.suggestionList {
+  margin: 0;
+  padding-left: 20px;
+  list-style: none;
+}
+
+.suggestionList li {
+  font-size: 13px;
+  color: var(--app-grey);
+  line-height: 1.8;
+  position: relative;
+}
+
+.suggestionList li::before {
+  content: "•";
+  color: var(--app-brown);
+  font-weight: bold;
+  position: absolute;
+  left: -16px;
+}
+
+.resetButton {
+  padding: 10px 24px;
+  font-size: 13px;
+  font-weight: 500;
+  border: none;
+  border-radius: 6px;
+  background-color: var(--app-brown);
+  color: #fff;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.resetButton:hover {
+  background-color: #2a2020;
+}
+
+/* Tablet */
+@media (max-width: 768px) {
+  .noResults {
+    padding: 40px 16px;
+  }
+
+  .iconWrapper {
+    width: 64px;
+    height: 64px;
+    margin-bottom: 20px;
+  }
+
+  .icon {
+    width: 48px;
+    height: 48px;
+  }
+
+  .title {
+    font-size: 18px;
+  }
+
+  .description {
+    font-size: 13px;
+    margin-bottom: 24px;
+  }
+
+  .suggestions {
+    padding: 16px;
+  }
+}
+
+/* Small Mobile */
+@media (max-width: 480px) {
+  .noResults {
+    padding: 32px 12px;
+  }
+
+  .iconWrapper {
+    width: 56px;
+    height: 56px;
+    margin-bottom: 16px;
+  }
+
+  .icon {
+    width: 40px;
+    height: 40px;
+  }
+
+  .title {
+    font-size: 16px;
+    margin-bottom: 8px;
+  }
+
+  .description {
+    font-size: 12px;
+    margin-bottom: 20px;
+  }
+
+  .suggestions {
+    padding: 14px;
+  }
+
+  .suggestionTitle {
+    font-size: 12px;
+  }
+
+  .suggestionList li {
+    font-size: 12px;
+  }
+
+  .resetButton {
+    font-size: 12px;
+    padding: 8px 20px;
+  }
+}

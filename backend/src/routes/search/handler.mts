@@ -6,30 +6,28 @@ import {
 import { EXCLUDED_WORDS, getSynonymns } from "../../db/queries/synonyms.js";
 
 export async function fetchReferencedSections(
-  sections: SearchResultWithRank[]
+  sections: SearchResultWithRank[],
 ) {
   let newSections: SearchResultWithRank[] = [];
 
   const existingSections = new Set(
-    sections.map((section) => section.sectionNum)
+    sections.map((section) => section.sectionNum),
   );
 
   // Recursive function to fetch section and its references
   async function fetchWithReferences(
     sectionNum: number,
     rank: number,
-    depth: number
+    depth: number,
   ): Promise<void> {
     // Exit function after fetching twice
     if (depth >= 3) {
       return;
     }
-
     // Exit if reference has been fetched
     if (existingSections.has(sectionNum)) {
       return;
     }
-
     const response = await getSection(sectionNum);
 
     if (response === null) {
@@ -53,7 +51,7 @@ export async function fetchReferencedSections(
     }
   }
 
-  // Process all sections
+  // Iterate function
   for (const section of sections) {
     if (section.lawReferences && section.lawReferences.length > 0) {
       for (const reference of section.lawReferences) {
@@ -69,7 +67,7 @@ export async function fetchReferencedSections(
 
 export function calculateReciprocalRankFusion(
   section: SearchResultWithRank,
-  rank: number
+  rank: number,
 ) {
   const k = 60;
   const reciprocalRank = 1 / (k + rank);
@@ -82,10 +80,10 @@ export function calculateReciprocalRankFusion(
 
 export function combineRetrievers(
   fts: SearchResultWithRRF[],
-  vs: SearchResultWithRRF[]
+  vs: SearchResultWithRRF[],
 ) {
   const sectionMap = new Map(
-    fts.map((section) => [section.sectionNum, section])
+    fts.map((section) => [section.sectionNum, section]),
   );
 
   vs.forEach((section) => {
@@ -106,14 +104,14 @@ export function combineRetrievers(
 
 export function reciprocalRankFusion(
   fts: SearchResultWithRank[],
-  vs: SearchResultWithRank[]
+  vs: SearchResultWithRank[],
 ) {
   const ftsRRF = fts.map((section, index) =>
-    calculateReciprocalRankFusion(section, index + 1)
+    calculateReciprocalRankFusion(section, index + 1),
   );
 
   const vsRRF = vs.map((section, index) =>
-    calculateReciprocalRankFusion(section, index + 1)
+    calculateReciprocalRankFusion(section, index + 1),
   );
 
   let combinedResult = Array.from(combineRetrievers(ftsRRF, vsRRF).values());
@@ -131,7 +129,7 @@ function escapeRegex(str: string): string {
 
 export async function titleBoosting(
   query: string,
-  fts: SearchResultWithRank[]
+  fts: SearchResultWithRank[],
 ): Promise<SearchResultWithRank[]> {
   const queryWords = query
     .trim()
@@ -152,7 +150,7 @@ export async function titleBoosting(
 
   // Create regexes once
   const termRegexes = Array.from(expandedTerms).map(
-    (term) => new RegExp(`\\b${escapeRegex(term)}\\b`, "i")
+    (term) => new RegExp(`\\b${escapeRegex(term)}\\b`, "i"),
   );
 
   // Apply boost

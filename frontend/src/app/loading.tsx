@@ -12,11 +12,6 @@ export default function LoadingPage() {
           Legalese
         </h1>
 
-        {/* Loading text */}
-        <p className="text-gray-400 text-base sm:text-lg md:text-xl tracking-wide mb-8 sm:mb-12 px-4">
-          ...
-        </p>
-
         {/* Loading animation */}
         <div
           className="flex items-center justify-center space-x-2 sm:space-x-3 mb-8"

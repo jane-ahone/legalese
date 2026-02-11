@@ -31,7 +31,7 @@ export async function fetchReferencedSections(sections) {
             }
         }
     }
-    // Process all sections
+    // Iterate function
     for (const section of sections) {
         if (section.lawReferences && section.lawReferences.length > 0) {
             for (const reference of section.lawReferences) {

@@ -11,7 +11,7 @@ import {
 } from "react";
 import styles from "./style.module.css";
 import SearchModal from "@/components/ui/Modal/search.modal";
-import { BotMessageSquareIcon, Search, X } from "lucide-react";
+import { BotMessageSquareIcon, Search } from "lucide-react";
 import { Menu } from "@/components/ui/Icon";
 import HeaderSidebar from "./sidebar";
 import { NavItem } from "@/types/types";
@@ -48,8 +48,8 @@ const MenuToggle = ({
 }: MenuToggleProps) => {
   return (
     <span className="flex items-center">
-      {!isHeaderSidebarOpen ? (
-        // Menu Butoon
+      {!isHeaderSidebarOpen && (
+        // Menu button
         <button
           onClick={() => setIsHeaderSidebarOpen(true)}
           aria-label="Open navigation menu"
@@ -58,21 +58,11 @@ const MenuToggle = ({
           ref={ref}
         >
           <Menu width={20} className={styles.menuButton} />
-        </button>
-      ) : (
-        // Exit button
-        <button
-          onClick={() => setIsHeaderSidebarOpen(false)}
-          aria-label="Close navigation menu"
-          aria-controls="headerSidebar"
-          aria-expanded="true"
-        >
-          <X width={20} className={styles.menuButton} />
+          <span className={clsx("ml-2 hidden sm:inline", styles.menuText)}>
+            Menu
+          </span>
         </button>
       )}
-      <span className={clsx("ml-4 hidden sm:inline", styles.menuText)}>
-        {!isHeaderSidebarOpen ? "Menu" : "Exit"}
-      </span>
     </span>
   );
 };
@@ -92,6 +82,7 @@ export default function Header({
   const headerRef = useRef<HTMLElement>(null);
   const searchButtonRef = useRef<HTMLButtonElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const sidebarRef = useRef<HTMLDialogElement>(null);
 
   const HeaderActions = () => {
     return (
@@ -110,6 +101,14 @@ export default function Header({
       </>
     );
   };
+
+  useEffect(() => {
+    if (isHeaderSidebarOpen) {
+      sidebarRef.current?.showModal();
+    } else {
+      sidebarRef.current?.close();
+    }
+  }, [isHeaderSidebarOpen]);
 
   // Observer - Run only when fixed
   useEffect(() => {
@@ -214,7 +213,9 @@ export default function Header({
       {!addCustomSidebar && options && (
         <HeaderSidebar
           navItems={options}
-          className={clsx("left-full opacity-0 invisible pointer-events-none", {
+          ref={sidebarRef}
+          setIsHeaderSidebarOpen={setIsHeaderSidebarOpen}
+          className={clsx("opacity-0 invisible pointer-events-none", {
             [styles.mobileSidebarVisibility]: isHeaderSidebarOpen,
           })}
         />

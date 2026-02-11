@@ -8,7 +8,7 @@ export default function SidebarLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const [isSidebarOpen, setIsSidebarOpen] = useState(true);
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
 
   // Close sidebar when clicking outside on mobile
   useEffect(() => {

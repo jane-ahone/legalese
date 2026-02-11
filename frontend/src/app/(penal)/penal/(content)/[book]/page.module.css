@@ -21,15 +21,16 @@
 .bookTitle {
   font-size: 1.25rem;
   font-weight: bold;
-  padding: 1.5rem 0;
+  margin: 1rem;
   color: #222;
   line-height: 2;
   text-align: center;
 }
 
 .bookContent {
-  text-align: justify;
+  text-align: center;
   font-size: 0.9rem;
+  margin: 1rem;
   line-height: 1.4;
   color: #555;
 }
@@ -42,6 +43,7 @@
   }
 
   .bookContent {
+    text-align: center;
     font-size: 0.95rem;
   }
 }

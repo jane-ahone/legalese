@@ -1,18 +1,31 @@
 import { getSynonymns } from "../../../db/queries/synonyms.js";
-import { filterColumnMapping } from "../../../types.js";
-// Convert params to string, joined together by AND
-export const filterParamsToString = (filters) => {
-    let baseFilterQuery = "";
-    if (filters) {
-        const filtersArray = Object.entries(filters);
-        for (let index = 0; index < filtersArray.length; index++) {
-            const element = filtersArray[index];
-            const string = `${filterColumnMapping[element[0]]} = ${element[1]} `;
-            baseFilterQuery = baseFilterQuery.concat("AND ", string);
+import { sql } from "drizzle-orm";
+import { filterColumnMapping } from "../validation.js";
+// Convert query params to string, joined together by AND
+// in preparation to be queried
+export function buildSafeSqlFilters(filters) {
+    const chunks = [];
+    Object.keys(filters).forEach((key) => {
+        const value = filters[key];
+        const dbColumn = filterColumnMapping[key];
+        if (value !== undefined && dbColumn) {
+            // Handle Ranges (Min/Max) specifically
+            if (key.startsWith("minimum_") || key.startsWith("min_")) {
+                chunks.push(sql.raw(`${dbColumn} >= ${value}`));
+            }
+            else if (key.startsWith("maximum_") || key.startsWith("max_")) {
+                chunks.push(sql.raw(`${dbColumn} <= ${value}`));
+            }
+            else {
+                chunks.push(sql `${sql.raw(dbColumn)} IN ${value}`);
+            }
         }
+    });
+    if (chunks.length === 0) {
+        return sql ``;
     }
-    return baseFilterQuery;
-};
+    return sql ` AND ${sql.join(chunks, sql ` AND `)}`;
+}
 // Expand query and separate words using OR
 export const prepareQuery = async (searchTerm) => {
     const searchWords = searchTerm.split(" ");

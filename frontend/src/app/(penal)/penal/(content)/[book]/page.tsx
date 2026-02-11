@@ -1,45 +1,31 @@
-"use client";
-
 import styles from "./page.module.css";
-import LinkCard from "@/components/patterns/PenalSectionSummaryCard";
+import LinkCard from "@/components/ui/Card/PenalSectionSummaryCard";
 import navigationData from "@/data/data.json";
-import { use } from "react";
-import { useRouter } from "next/navigation";
 import { ContentCategories } from "@/types/types";
-import * as z from "zod";
 
-const bookNum = z.number().int().min(1).max(2);
+export const dynamicParams = false;
 
 const routeProcessing = (route: string) => {
-  const routeNum = route.split("book-");
-  const num = Number(routeNum[1]);
-  return num;
+  const parts = route.split("book-");
+  return Number(parts[1]);
 };
 
-const page = ({ params }: { params: Promise<{ book: string }> }) => {
-  const { book } = use(params);
-  const router = useRouter();
+const Page = async ({ params }: { params: Promise<{ book: string }> }) => {
+  const { book } = await params;
 
-  const selectedBook = routeProcessing(book);
+  const selectedBookNum = routeProcessing(book);
 
-  try {
-    bookNum.parse(selectedBook);
-  } catch (error) {
-    console.error(error);
-    router.push("/not-found");
-  }
+  const bookData = navigationData[selectedBookNum - 1];
 
   return (
     <section className={styles.section}>
       <p className={styles.bookTitle}>
-        Book {selectedBook}: {navigationData[selectedBook - 1].title}
+        Book {selectedBookNum}: {bookData.title}
       </p>
-      <p className={styles.bookContent}>
-        {navigationData[selectedBook - 1].desc}
-      </p>
+      <p className={styles.bookContent}>{bookData.desc}</p>
 
       <section className={styles.cardSection}>
-        {navigationData[selectedBook - 1].parts.map((data, index) => (
+        {bookData.parts.map((data, index) => (
           <LinkCard
             key={index}
             type={ContentCategories.PARTS}
@@ -53,4 +39,4 @@ const page = ({ params }: { params: Promise<{ book: string }> }) => {
   );
 };
 
-export default page;
+export default Page;

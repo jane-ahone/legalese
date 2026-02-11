@@ -2,8 +2,6 @@ import { FilterOptionsType, FilterTypes } from "@/types/types";
 
 export const initialFilterState: FilterTypes = {
   book: [],
-  chapter: [],
-  part: [],
   offense: [],
   has_fine: false,
   minimum_fine: 0,

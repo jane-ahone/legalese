@@ -1,10 +1,10 @@
 import { FilterOptionsType, FilterTypes } from "@/types/types";
 
 export interface FilterProps {
-  id: string;
+  id: FilterNames;
   label: string;
   isOpen: boolean;
-  onToggle: (id: string) => void;
+  onToggle: (id: FilterNames) => void;
   activeCount: number;
   children: React.ReactNode;
 }
@@ -15,7 +15,7 @@ type FilterConfigItem =
   | {
       id: FilterNames;
       label: string;
-      type: "checkbox";
+      type: "checkbox-multi";
       options: FilterOptionsType[];
     }
   | {
