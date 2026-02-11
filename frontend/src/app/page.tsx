@@ -168,12 +168,7 @@ export default function Home() {
 
         {/* Search the code in milliseconds */}
 
-        <section
-          className={clsx(
-            styles.featureSectionContainer,
-            styles.featureSectionSecondary,
-          )}
-        >
+        <section className={clsx(styles.featureSectionContainer)}>
           <header
             className={clsx(
               styles.featureSectionHeader,

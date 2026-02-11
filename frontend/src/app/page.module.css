@@ -96,29 +96,17 @@
 /* Features */
 .featureSectionContainer {
   text-align: center;
-  padding: 0 2rem 2rem 2rem;
+  padding: 4rem 8rem;
   color: white;
   backdrop-filter: blur(3.5px);
   background: rgb(14, 11, 11);
   background-blend-mode: overlay;
-  display: flex;
-  flex-direction: column;
-  position: relative;
-  isolation: isolate;
   overflow: hidden;
+  isolation: isolate;
 }
+
 .featureSectionPrimary {
-  text-align: center;
-  padding: 0 2rem 2rem 2rem;
-  color: white;
-  backdrop-filter: blur(3.5px);
-  background: rgb(14, 11, 11);
-  background-blend-mode: overlay;
-  display: flex;
-  flex-direction: column;
   position: relative;
-  isolation: isolate;
-  overflow: hidden;
 }
 
 .featureSectionHeader {
@@ -165,7 +153,6 @@
 }
 
 .featureSectionSecondary {
-  padding: 0 8rem;
   background: #1c1616;
 }
 .featurePreviewSecondary {
@@ -474,10 +461,6 @@
     text-align: left;
     grid-column: 1;
     grid-row: 5;
-  }
-
-  .featureSectionSecondary {
-    height: 110vh;
   }
 
   .featureSection {
