@@ -32,6 +32,7 @@ interface HeaderProps {
   isHeaderFixed?: boolean;
   addCustomSidebar?: boolean;
   isCustomSidebarOpen?: boolean;
+  searchBarTriggerState?: boolean;
   setIsCustomSidebarOpen?: Dispatch<SetStateAction<boolean>>;
 }
 
@@ -67,16 +68,39 @@ const MenuToggle = ({
   );
 };
 
+type HeaderActionsProps = {
+  toggleSearchBar: () => void;
+};
+
+const HeaderActions = ({ toggleSearchBar }: HeaderActionsProps) => {
+  return (
+    <>
+      <div className={clsx(styles.navButtons)}>
+        <button className={styles.searchCntr} onClick={toggleSearchBar}>
+          <Search width={14} color="white" />
+          <p className="hidden lg:block">Search or jump to...</p>
+        </button>
+
+        <button className={clsx(styles.askAICntr)}>
+          <span className="hidden lg:block">Ask AI</span>
+          <BotMessageSquareIcon width={14} />
+        </button>
+      </div>
+    </>
+  );
+};
+
 export default function Header({
   options,
   isHeaderFixed = false,
   isHeaderSticky,
   addCustomSidebar,
   isCustomSidebarOpen,
+  searchBarTriggerState = false,
   setIsCustomSidebarOpen,
 }: HeaderProps) {
   const [scrolled, setScrolled] = useState(false);
-  const [isSearchBarOpen, setIsSearchBarOpen] = useState(false);
+  const [isSearchBarOpen, setIsSearchBarOpen] = useState(searchBarTriggerState);
   const [isHeaderSidebarOpen, setIsHeaderSidebarOpen] = useState(false);
   const [openDropdowns, setOpenDropdowns] = useState<Set<string>>(new Set());
   const headerRef = useRef<HTMLElement>(null);
@@ -84,23 +108,20 @@ export default function Header({
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const sidebarRef = useRef<HTMLDialogElement>(null);
 
-  const HeaderActions = () => {
-    return (
-      <>
-        <div className={clsx(styles.navButtons)}>
-          <button className={styles.searchCntr} onClick={toggleSearchBar}>
-            <Search width={14} color="white" />
-            <p className="hidden lg:block">Search or jump to...</p>
-          </button>
+  // Toggle Functions
 
-          <button className={clsx(styles.askAICntr)}>
-            <span className="hidden lg:block">Ask AI</span>
-            <BotMessageSquareIcon width={14} />
-          </button>
-        </div>
-      </>
-    );
+  const toggleSearchBar = () => {
+    if (isSearchBarOpen) {
+      setIsSearchBarOpen(false);
+      searchButtonRef.current?.focus();
+    } else {
+      setIsSearchBarOpen(true);
+    }
   };
+
+  useEffect(() => {
+    setIsSearchBarOpen(searchBarTriggerState);
+  }, [searchBarTriggerState]);
 
   useEffect(() => {
     if (isHeaderSidebarOpen) {
@@ -147,17 +168,6 @@ export default function Header({
     return () => window.removeEventListener("keydown", handleEscape);
   }, [isSearchBarOpen, isHeaderSidebarOpen]);
 
-  // Toggle Functions
-
-  const toggleSearchBar = () => {
-    if (isSearchBarOpen) {
-      setIsSearchBarOpen(false);
-      searchButtonRef.current?.focus();
-    } else {
-      setIsSearchBarOpen(true);
-    }
-  };
-
   const toggleDropdown = (id: string) => {
     const newOpenDropdowns = new Set(openDropdowns);
     if (newOpenDropdowns.has(id)) {
@@ -184,7 +194,7 @@ export default function Header({
           <Link href="/">Legalese</Link>
         </h1>
         <span className="flex items-center gap-3 sm:gap-4 relative">
-          <HeaderActions />
+          <HeaderActions toggleSearchBar={toggleSearchBar} />
 
           {/* Header Sidebar Controls */}
           {!addCustomSidebar && (
@@ -252,7 +262,7 @@ export default function Header({
           <Link href="/">Legalese</Link>
         </h1>
 
-        <HeaderActions />
+        <HeaderActions toggleSearchBar={toggleSearchBar} />
       </div>
 
       {/* Desktop - Hidden when custom sidebar is added*/}
@@ -311,7 +321,7 @@ export default function Header({
           </ul>
         </nav>
 
-        <HeaderActions />
+        <HeaderActions toggleSearchBar={toggleSearchBar} />
       </div>
 
       <SearchModal

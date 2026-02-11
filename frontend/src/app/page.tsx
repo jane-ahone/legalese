@@ -1,3 +1,4 @@
+"use client";
 import Image from "next/image";
 import styles from "./page.module.css";
 import Link from "next/link";
@@ -11,6 +12,7 @@ import {
 import clsx from "clsx";
 import Header from "@/components/ui/layout/Header/HeaderLanding";
 import { NavItem } from "@/types/types";
+import { useState } from "react";
 
 const defaultHeaderOptions: NavItem[] = [
   { id: "./penal", label: "Penal Code", isLink: true },
@@ -19,11 +21,17 @@ const defaultHeaderOptions: NavItem[] = [
 ];
 
 export default function Home() {
+  const [isSearchBarOpen, setIsSearchBarOpen] = useState(false);
+
+  const searchBarTriggerHandler = () => {
+    setIsSearchBarOpen((prev) => !prev);
+  };
   return (
     <>
       <Header
         isHeaderFixed={true}
         options={defaultHeaderOptions}
+        searchBarTriggerState={isSearchBarOpen}
         addCustomSidebar={false}
       />
       <main>
@@ -33,48 +41,27 @@ export default function Home() {
           <div className={styles.heroBlur}>
             {/* Mobile */}
 
-            <div className={clsx("lg:hidden", styles.heroTitle)}>
+            <div className={clsx(styles.heroTitle)}>
               <h2 className="">Master </h2>
               <h2 className="">Cameroon&apos;s</h2>
               <h2 className="">Legal Landscape</h2>
             </div>
 
-            <p className={clsx("lg:hidden", styles.heroDescription)}>
+            <p className={clsx(styles.heroDescription)}>
               Search through the complete penal code quickly and easily. No more
               flipping through thick books or hundred page PDFs.
             </p>
 
-            {/* Desktop */}
-            {/* 
-            <div className={clsx("hidden lg:flex", styles.heroDiv)}>
-              <h2 className={styles.heroTitle}>
-                Master Cameroon&apos;s Legal Landscape
-              </h2>
-
-              <p className={styles.heroDescription}>
-                Search through the complete penal code quickly and easily. No
-                more flipping through thick books or hundred page PDFs
-              </p>
-            </div> */}
-
-            <div className={clsx("hidden lg:block", styles.heroTitle)}>
-              <h2 className="">Master </h2>
-              <h2 className="">Cameroon&apos;s Legal Landscape</h2>
+            <div className={styles.ctaDiv}>
+              <Link href="/penal" className={styles.cta}>
+                <span>Get Started</span>
+                <ArrowRight width={20} />
+              </Link>
+              <button className={styles.cta} onClick={searchBarTriggerHandler}>
+                <span>Browse Code</span>
+                <Search width={20} />
+              </button>
             </div>
-
-            <p className={clsx("hidden lg:block", styles.heroDescription)}>
-              Navigate the complete penal code, labor laws and constitution with
-              precision.
-            </p>
-
-            <Link href="/penal" className={styles.cta}>
-              Get Started
-              <ArrowRight />
-            </Link>
-            <button className={styles.cta}>
-              <Search />
-              Browse Code
-            </button>
 
             <p className={styles.heroDisclaimer}>
               This is not legal advice - purely a reference tool for reading
@@ -99,7 +86,13 @@ export default function Home() {
             styles.featureSectionPrimary,
           )}
         >
-          <header className={styles.featureSectionHeader}>
+          <header
+            className={clsx(
+              styles.featureSectionHeader,
+              styles.textGradient,
+              styles.textGradientLightToDark,
+            )}
+          >
             <h2 className={styles.featureSectionTitle}>
               Accelerate your entire workflow
             </h2>
@@ -189,12 +182,7 @@ export default function Home() {
 
         {/* Search the code in milliseconds */}
 
-        <section
-          className={clsx(
-            styles.featureSectionContainer,
-            styles.featureSectionSecondary,
-          )}
-        >
+        <section className={clsx(styles.featureSectionContainer)}>
           <header
             className={clsx(
               styles.featureSectionHeader,
