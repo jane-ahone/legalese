@@ -33,40 +33,18 @@ export default function Home() {
           <div className={styles.heroBlur}>
             {/* Mobile */}
 
-            <div className={clsx("lg:hidden", styles.heroTitle)}>
+            <div className={clsx(styles.heroTitle)}>
               <h2 className="">Master </h2>
               <h2 className="">Cameroon&apos;s</h2>
               <h2 className="">Legal Landscape</h2>
             </div>
 
-            <p className={clsx("lg:hidden", styles.heroDescription)}>
+            <p className={clsx(styles.heroDescription)}>
               Search through the complete penal code quickly and easily. No more
               flipping through thick books or hundred page PDFs.
             </p>
 
-            {/* Desktop */}
-            {/* 
-            <div className={clsx("hidden lg:flex", styles.heroDiv)}>
-              <h2 className={styles.heroTitle}>
-                Master Cameroon&apos;s Legal Landscape
-              </h2>
-
-              <p className={styles.heroDescription}>
-                Search through the complete penal code quickly and easily. No
-                more flipping through thick books or hundred page PDFs
-              </p>
-            </div> */}
-
-            <div className={clsx("hidden lg:block", styles.heroTitle)}>
-              <h2 className="">Master </h2>
-              <h2 className="">Cameroon&apos;s Legal Landscape</h2>
-            </div>
-
-            <p className={clsx("hidden lg:block", styles.heroDescription)}>
-              Navigate the complete penal code, labor laws and constitution with
-              precision.
-            </p>
-            <div className="flex gap-4">
+            <div className={styles.ctaDiv}>
               <Link href="/penal" className={styles.cta}>
                 <span>Get Started</span>
                 <ArrowRight width={20} />
