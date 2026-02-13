@@ -43,14 +43,13 @@ const ChapterTemplate = () => {
   // Fetch next route
   const data = determineNavigationUrls(pathname);
 
-  // Fetch chapter
-  useEffect(() => {
+  const fetchChapter = () => {
     (async () => {
-      // Reset states when starting a new fetch
       setIsLoading(true);
       setError(null);
 
-      const url = `${process.env.NEXT_PUBLIC_BACKEND_URL}/fetch-section`;
+      const url = `${process.env.NEXT_PUBLIC_API_LOCAL}/sections`;
+      console.log(url);
 
       try {
         const response = await fetch(url, {
@@ -74,12 +73,17 @@ const ChapterTemplate = () => {
       } catch (error) {
         console.error(error);
         setError(
-          error instanceof Error ? error.message : "Failed to load chapter"
+          error instanceof Error ? error.message : "Failed to load chapter",
         );
       } finally {
         setIsLoading(false);
       }
     })();
+  };
+
+  // Fetch chapter
+  useEffect(() => {
+    fetchChapter();
   }, [selectedBook, selectedPart, selectedChapter]);
 
   // Sample tags data
@@ -111,7 +115,7 @@ const ChapterTemplate = () => {
         <div className={styles.errorContainer}>
           <h2>Error Loading Chapter</h2>
           <p>{error}</p>
-          <button onClick={() => window.location.reload()}>Try Again</button>
+          <button onClick={() => fetchChapter()}>Try Again</button>
         </div>
       </div>
     );
@@ -119,6 +123,7 @@ const ChapterTemplate = () => {
 
   return (
     <div className={styles.container}>
+      {/* Main content */}
       <article className={styles.chapter}>
         <header className={styles.header}>
           <nav className={styles.breadcrumb}>
@@ -217,8 +222,7 @@ const ChapterTemplate = () => {
       </article>
 
       {/* Table of Contents */}
-
-      <aside className={clsx(styles.tocSidebar, "hidden lg:block")}>
+      <aside className={clsx(styles.tocSidebar)}>
         <h3 className={styles.tocTitle}>Table of Contents</h3>
         <ul className={styles.tocList}>
           {toc?.map((data, index) => (

@@ -52,7 +52,7 @@
 }
 
 /* Tablet and above */
-@media (min-width: 769px) {
+@media (min-width: 768px) {
   .chapterNum {
     font-size: 0.8125rem;
   }
@@ -69,8 +69,7 @@
   }
 
   .section {
-    height: 300px;
-    justify-content: center;
+    height: 100%;
   }
 }
 

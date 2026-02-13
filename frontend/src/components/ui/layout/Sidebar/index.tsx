@@ -10,7 +10,6 @@ import { usePathname } from "next/navigation";
 import { ContentCategories } from "@/types/types";
 
 // Props
-
 interface OptionType {
   id: string;
   prefix: string;
@@ -21,7 +20,6 @@ interface OptionType {
   onToggle?: () => void;
   onLinkClick: () => void;
 }
-
 interface IterateType {
   iteratee: unknown;
   prefix: string;
@@ -31,7 +29,6 @@ interface IterateType {
   setOpenMap: Dispatch<SetStateAction<Record<string, boolean>>>;
   onLinkClick: () => void;
 }
-
 interface SidebarMainProps {
   isOpen?: boolean;
   closeSidebar: () => void;
@@ -111,7 +108,6 @@ function iterate({
 }
 
 // Renders each option
-
 const Options = ({
   prefix,
   num,
@@ -148,15 +144,13 @@ const Sidebar = ({ isOpen, closeSidebar }: SidebarMainProps) => {
   const pathname = usePathname();
   const [openMap, setOpenMap] = useState<Record<string, boolean>>({});
 
-  // Keyboard navigation
-
   // Open current section in sidebar when navigated to
   const deconstructUrl = (url: string) => {
     const splitUrl = url.split("/penal/");
 
     if (splitUrl.length >= 2) {
       const result = splitUrl[1].match(
-        /^book-\d+(?:\/part-\d+(?:\/chapter-\d+)?)?$/
+        /^book-\d+(?:\/part-\d+(?:\/chapter-\d+)?)?$/,
       );
 
       if (result) {
@@ -205,7 +199,7 @@ const Sidebar = ({ isOpen, closeSidebar }: SidebarMainProps) => {
       className={clsx(
         styles.sidebar,
         "hidden lg:block", // Hidden on mobile by default
-        isOpen && styles.sidebarOpen // Show when open on mobile
+        isOpen && styles.sidebarOpen, // Show when open on mobile
       )}
     >
       {/* Mobile close button */}
