@@ -5,7 +5,7 @@
 import clsx from "clsx";
 import styles from "./page.module.css";
 import { usePathname, useRouter } from "next/navigation";
-import React, { useEffect, useState } from "react";
+import React, { Fragment, useEffect, useState } from "react";
 import { Chapter, ChaptersResponse, TocChapter } from "@/types/types";
 import { ChevronLeft, ChevronRight, Home } from "lucide-react";
 import { determineNavigationUrls, isUrlValid } from "@/utils/determineNextUrl";
@@ -49,7 +49,6 @@ const ChapterTemplate = () => {
       setError(null);
 
       const url = `${process.env.NEXT_PUBLIC_API_LOCAL}/sections`;
-      console.log(url);
 
       try {
         const response = await fetch(url, {
@@ -128,8 +127,8 @@ const ChapterTemplate = () => {
         <header className={styles.header}>
           <nav className={styles.breadcrumb}>
             <p>
-              <Home width={16} /> / Book {selectedBook} / Part {selectedPart} /
-              Chapter {selectedChapter}
+              <Home width={16} /> / Penal / Book {selectedBook} / Part{" "}
+              {selectedPart} / Chapter {selectedChapter}
             </p>
           </nav>
           <h1 className={styles.title}>
@@ -138,20 +137,20 @@ const ChapterTemplate = () => {
         </header>
 
         <div className={styles.content}>
-          {/* <section id="introduction" className={styles.section}>
-            <p className={styles.lead}>summary</p>
-          </section> */}
-
           {/* Render sections */}
-          <section id="death" className={styles.section}>
+          <section className={styles.section}>
             {chapters?.map((chapter, index) => (
-              <React.Fragment key={index}>
+              <Fragment key={index}>
                 {chapter.sub_chapter && (
-                  <h2 className={styles.sectionTitle} key={`chapter-${index}`}>
+                  <h2
+                    className={clsx(styles.sectionTitle, styles.scrollOffset)}
+                    id={`sub-chapter-${chapter.sub_chapter}`}
+                    key={`sub-chapter-${chapter.sub_chapter}`}
+                  >
                     {chapter.sub_chapter} : {chapter.subchapter_title}
                   </h2>
                 )}
-
+                {/* Section heading e.g Section 131 */}
                 {chapter.sections.map((data, sIndex) => (
                   <article
                     id={`section-${data.section_num}`}
@@ -161,7 +160,9 @@ const ChapterTemplate = () => {
                     <h3 className={styles.subsectionTitle}>
                       Section {data.section_num}: {data.section_title}
                     </h3>
-                    <p style={{ whiteSpace: "pre-wrap" }}>{data.description}</p>
+                    <p className={styles.sectionDescription}>
+                      {data.description}
+                    </p>
 
                     {/* render sub section if exists */}
                     {data.sub_section && (
@@ -170,14 +171,14 @@ const ChapterTemplate = () => {
                           Section {data.section_num} - {data.sub_section}:{" "}
                           {data.subsection_title}
                         </h3>
-                        <p style={{ whiteSpace: "pre-wrap" }}>
+                        <p className={styles.sectionDescription}>
                           {data.sub_description}
                         </p>
                       </article>
                     )}
                   </article>
                 ))}
-              </React.Fragment>
+              </Fragment>
             ))}
 
             {/* Navigation button */}
@@ -228,9 +229,13 @@ const ChapterTemplate = () => {
           {toc?.map((data, index) => (
             <li key={index}>
               {data.sub_chapter && (
-                <button className={clsx(data.sub_chapter)}>
+                <Link
+                  className={clsx("scroll-smooth")}
+                  key={`sub-chapter-${data.sub_chapter}`}
+                  href={`#sub-chapter-${data.sub_chapter}`}
+                >
                   {data.sub_chapter}: {data.subchapter_title}
-                </button>
+                </Link>
               )}
               <ul>
                 {data.sections.map((section, sectionIndex) => (
