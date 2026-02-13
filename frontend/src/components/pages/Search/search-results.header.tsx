@@ -1,8 +1,7 @@
-// Have to do no results page
 "use client";
 import React, { useState } from "react";
 import { Search, SidebarClose, X } from "lucide-react";
-import styles from "./SearchPage.module.css";
+import styles from "./search-results.module.css";
 import Header from "@/components/ui/layout/Header/HeaderLanding";
 import FilterSidebar from "@/components/ui/layout/Sidebar/Filters/filters.sidebar";
 

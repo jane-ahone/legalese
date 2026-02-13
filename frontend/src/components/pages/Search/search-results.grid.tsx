@@ -1,7 +1,7 @@
 "use client";
 
-import React, { use, useMemo, useState } from "react";
-import styles from "./SearchPage.module.css";
+import { use, useMemo, useState } from "react";
+import styles from "./search-results.module.css";
 import clsx from "clsx";
 import { legislation } from "@/data/constants";
 import SearchResultCard from "@/components/ui/Card/search-results.card";

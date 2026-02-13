@@ -3,7 +3,7 @@
 // To do - Caching,
 
 import clsx from "clsx";
-import styles from "./ChapterTemplate.module.css";
+import styles from "./page.module.css";
 import { usePathname, useRouter } from "next/navigation";
 import React, { useEffect, useState } from "react";
 import { Chapter, ChaptersResponse, TocChapter } from "@/types/types";
