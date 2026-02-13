@@ -41,8 +41,14 @@ export default function SearchResultHeader({
               </h1>
             </div>
 
-            <div className={styles.searchWrapper}>
-              <Search size={18} className={styles.searchIcon} />
+            <form className={styles.searchWrapper}>
+              <button type="submit">
+                <Search
+                  size={18}
+                  className={styles.searchIcon}
+                  aria-label="submit query"
+                />
+              </button>
               <input
                 className={styles.searchInput}
                 type="text"
@@ -58,7 +64,7 @@ export default function SearchResultHeader({
                   <X size={16} />
                 </button>
               )}
-            </div>
+            </form>
           </header>
 
           {children}
