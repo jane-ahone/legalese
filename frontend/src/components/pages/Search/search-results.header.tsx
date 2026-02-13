@@ -7,11 +7,13 @@ import FilterSidebar from "@/components/ui/layout/Sidebar/Filters/filters.sideba
 
 export default function SearchResultHeader({
   children,
+  query,
 }: {
   children: React.ReactNode;
+  query: string;
 }) {
   const [isSidebarVisible, setIsSidebarVisible] = useState(true);
-  const [searchQuery, setSearchQuery] = useState("assault");
+  const [searchQuery, setSearchQuery] = useState(query ?? "");
 
   return (
     <div>
@@ -20,6 +22,7 @@ export default function SearchResultHeader({
         options={undefined}
         addCustomSidebar={true}
         isCustomSidebarOpen={isSidebarVisible}
+        hideSearchbar={true}
         setIsCustomSidebarOpen={setIsSidebarVisible}
       />
       <div className={styles.container}>
@@ -35,9 +38,7 @@ export default function SearchResultHeader({
                   className="cursor-pointer"
                   onClick={() => setIsSidebarVisible((prev) => !prev)}
                 />
-                Search Results for &quot;Assault&quot;
               </h1>
-              <p className={styles.headerSubtitle}>Found 36 results</p>
             </div>
 
             <div className={styles.searchWrapper}>

@@ -31,6 +31,7 @@ interface HeaderProps {
   isHeaderSticky?: boolean;
   isHeaderFixed?: boolean;
   addCustomSidebar?: boolean;
+  hideSearchbar?: boolean;
   isCustomSidebarOpen?: boolean;
   searchBarTriggerState?: boolean;
   setIsCustomSidebarOpen?: Dispatch<SetStateAction<boolean>>;
@@ -97,6 +98,7 @@ export default function Header({
   addCustomSidebar,
   isCustomSidebarOpen,
   searchBarTriggerState = false,
+  hideSearchbar = false,
   setIsCustomSidebarOpen,
 }: HeaderProps) {
   const [scrolled, setScrolled] = useState(false);
@@ -262,7 +264,7 @@ export default function Header({
           <Link href="/">Legalese</Link>
         </h1>
 
-        <HeaderActions toggleSearchBar={toggleSearchBar} />
+        {!hideSearchbar && <HeaderActions toggleSearchBar={toggleSearchBar} />}
       </div>
 
       {/* Desktop - Hidden when custom sidebar is added*/}
@@ -321,13 +323,15 @@ export default function Header({
           </ul>
         </nav>
 
-        <HeaderActions toggleSearchBar={toggleSearchBar} />
+        {!hideSearchbar && <HeaderActions toggleSearchBar={toggleSearchBar} />}
       </div>
 
-      <SearchModal
-        isSearchModalOpen={isSearchBarOpen}
-        setIsSearchModalOpen={setIsSearchBarOpen}
-      />
+      {!hideSearchbar && (
+        <SearchModal
+          isSearchModalOpen={isSearchBarOpen}
+          setIsSearchModalOpen={setIsSearchBarOpen}
+        />
+      )}
 
       <div role="status" aria-live="polite" className="sr-only">
         {isHeaderSidebarOpen && "Navigation menu opened"}

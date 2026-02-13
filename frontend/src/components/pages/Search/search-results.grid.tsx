@@ -92,9 +92,10 @@ const mockResults = [
 
 interface Props {
   data: Promise<SearchResults | null>;
+  searchQuery: string;
 }
 
-export default function SearchResultGrid({ data }: Props) {
+export default function SearchResultGrid({ data, searchQuery }: Props) {
   const [searchResults] = useState(use(data));
   if (searchResults === null) {
     throw new Error("Errr fetching results");
@@ -114,6 +115,21 @@ export default function SearchResultGrid({ data }: Props) {
 
   return searchResults.cb.length > 0 ? (
     <>
+      <div className={styles.header}>
+        <div
+          className={clsx(
+            "flex items-center justify-between",
+            styles.headerTop,
+          )}
+        >
+          <h1 className={styles.headerTitle}>
+            Search Results for &quot;{searchQuery}&quot;
+          </h1>
+          <p className={styles.headerSubtitle}>
+            Found {searchResults.cb.length} results
+          </p>
+        </div>
+      </div>
       {/* Category Pills */}
       <div className={styles.categoryBar}>
         <div className={styles.categoryPills}>
