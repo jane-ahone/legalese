@@ -5,6 +5,28 @@ interface Props {
   searchResult: SearchResult;
 }
 
+export function formatMoney(amount: number): string {
+  return amount.toLocaleString("en-US");
+}
+
+export function formatSentence(days: number): string {
+  if (days === -1) {
+    return "Life imprisonment";
+  }
+
+  if (days < 30) {
+    return days === 1 ? "1 day" : `${days} days`;
+  }
+
+  if (days < 365) {
+    const months = Math.floor(days / 30);
+    return months === 1 ? "1 month" : `${months} months`;
+  }
+
+  const years = Math.floor(days / 365);
+  return years === 1 ? "1 year" : `${years} years`;
+}
+
 export default function SearchResultCard({ searchResult }: Props) {
   return (
     <article key={searchResult.bookId} className={styles.resultCard}>
@@ -28,7 +50,8 @@ export default function SearchResultCard({ searchResult }: Props) {
           <span className={styles.detailLabel}>Fine:</span>
           {searchResult.hasFine ? (
             <span className={styles.detailValue}>
-              CFAF {searchResult.minFine} - CFAF {searchResult.maxFine}{" "}
+              CFAF {formatMoney(searchResult.minFine!)} - CFAF{" "}
+              {formatMoney(searchResult.maxFine!)}{" "}
             </span>
           ) : (
             <span className={styles.detailValue}>None</span>
@@ -40,13 +63,8 @@ export default function SearchResultCard({ searchResult }: Props) {
 
           {searchResult.hasFine ? (
             <span className={styles.detailValue}>
-              {searchResult.minImprisonment === -1
-                ? "Life Imprisonment"
-                : searchResult.minImprisonment}{" "}
-              -{" "}
-              {searchResult.maxImprisonment === -1
-                ? "Life Imprisonment"
-                : searchResult.maxImprisonment}{" "}
+              {formatSentence(searchResult.minImprisonment!)} - {""}
+              {formatSentence(searchResult.maxImprisonment!)}
             </span>
           ) : (
             <span className={styles.detailValue}>None</span>
