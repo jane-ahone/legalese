@@ -26,7 +26,6 @@
   transition: all 0.2s;
   display: flex;
   flex-direction: column;
-  height: 400px;
 }
 
 .resultCard:hover {
@@ -64,6 +63,7 @@
 }
 
 .resultDescription {
+  white-space: pre-wrap;
   margin: 0 0 16px 0;
   color: var(--app-grey);
   font-size: 13px;
