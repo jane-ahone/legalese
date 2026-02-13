@@ -38,8 +38,8 @@ export default async function SearchPage({
   searchParams: Promise<SearchParams>;
 }) {
   const paramObjects = await searchParams;
-
   const urlParams = new URLSearchParams();
+  const searchKey = urlParams.toString();
 
   Object.entries(paramObjects).forEach(([key, value]) => {
     if (Array.isArray(value)) {
@@ -48,13 +48,16 @@ export default async function SearchPage({
       urlParams.append(key, value);
     }
   });
-
   const response = fetchResults(urlParams);
 
   return (
     <SearchResultHeader query={paramObjects.q}>
-      <Suspense fallback={<SearchResultsSkeleton />}>
-        <SearchResultGrid data={response} searchQuery={paramObjects.q} />
+      <Suspense key={searchKey} fallback={<SearchResultsSkeleton />}>
+        <SearchResultGrid
+          key={paramObjects.q}
+          data={response}
+          searchQuery={paramObjects.q}
+        />
       </Suspense>
     </SearchResultHeader>
   );

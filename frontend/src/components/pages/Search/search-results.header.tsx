@@ -1,9 +1,10 @@
 "use client";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Search, SidebarClose, X } from "lucide-react";
 import styles from "./search-results.module.css";
 import Header from "@/components/ui/layout/Header/HeaderLanding";
 import FilterSidebar from "@/components/ui/layout/Sidebar/Filters/filters.sidebar";
+import { useRouter, useSearchParams } from "next/navigation";
 
 export default function SearchResultHeader({
   children,
@@ -12,8 +13,23 @@ export default function SearchResultHeader({
   children: React.ReactNode;
   query: string;
 }) {
+  const searchParams = useSearchParams();
+  const router = useRouter();
   const [isSidebarVisible, setIsSidebarVisible] = useState(true);
   const [searchQuery, setSearchQuery] = useState(query ?? "");
+
+  useEffect(() => {
+    setSearchQuery(query ?? "");
+  }, [query]);
+
+  const submitSearchQuery = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const currentSearchParams = new URLSearchParams(searchParams);
+    currentSearchParams.set("q", searchQuery);
+    const route = `/search?${currentSearchParams.toString()}`;
+    router.push(route);
+    return;
+  };
 
   return (
     <div>
@@ -41,7 +57,7 @@ export default function SearchResultHeader({
               </h1>
             </div>
 
-            <form className={styles.searchWrapper}>
+            <form className={styles.searchWrapper} onSubmit={submitSearchQuery}>
               <button type="submit">
                 <Search
                   size={18}

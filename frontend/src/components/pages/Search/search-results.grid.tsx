@@ -96,14 +96,13 @@ interface Props {
 }
 
 export default function SearchResultGrid({ data, searchQuery }: Props) {
-  const [searchResults] = useState(use(data));
+  const searchResults = use(data);
   const resultsRef = useRef<HTMLDivElement>(null);
+  const [activeCategory, setActiveCategory] = useState("All");
+
   if (searchResults === null) {
     throw new Error("Errr fetching results");
   }
-  console.log(data);
-
-  const [activeCategory, setActiveCategory] = useState("All");
 
   // Pagination
   const itemsPerPage = 9;
@@ -117,7 +116,7 @@ export default function SearchResultGrid({ data, searchQuery }: Props) {
   const currentItems = useMemo(() => {
     const start = (currentPage - 1) * itemsPerPage;
     return searchResults.cb.slice(start, start + itemsPerPage);
-  }, [currentPage]);
+  }, [currentPage, searchResults, itemsPerPage]);
 
   useEffect(() => {
     window.scrollTo({ top: 130, behavior: "smooth" });
@@ -177,7 +176,7 @@ export default function SearchResultGrid({ data, searchQuery }: Props) {
       <div className={styles.resultsSection}>
         <div className={styles.resultsGrid}>
           {currentItems.map((result) => (
-            <SearchResultCard key={result.bookId} searchResult={result} />
+            <SearchResultCard key={result.sectionNum} searchResult={result} />
           ))}
         </div>
 
