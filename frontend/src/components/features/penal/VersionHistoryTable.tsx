@@ -49,9 +49,9 @@ const VersionHistoryTable = () => {
   return (
     <section className={styles.versionSection}>
       <div className={styles.container}>
-        <h2 className={styles.sectionTitle}>Version history</h2>
+        <h2 className={styles.sectionTitle}>Penal Code Revisions</h2>
         <p className={styles.sectionSubTitle}>
-          Overview of history of the penal code
+          An overview of all revisions of the penal code
         </p>
         <table className={styles.table}>
           <tbody className={styles.tableBody}>

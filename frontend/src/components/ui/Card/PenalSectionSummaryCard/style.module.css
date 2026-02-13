@@ -5,28 +5,20 @@
   padding: 1.5rem;
   border-radius: 1rem;
   border: 1px solid rgba(0, 0, 0, 0.2);
-}
-
-.externalLink {
-  flex-shrink: 0;
-  align-self: flex-end;
-  cursor: pointer;
   transition: all 0.2s ease;
-  color: #6b7280;
-  opacity: 0.8;
+  cursor: pointer;
 }
 
-.externalLink:hover {
-  color: #1f2937;
-  opacity: 1;
-  transform: translateX(2px);
+.section:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
 }
 
-.externalLink:active {
-  transform: translateX(4px);
+.section:active {
+  transform: translateY(0);
 }
 
-.chapterNum {
+.destinationNum {
   display: flex;
   justify-content: space-between;
   font-size: 0.875rem;
@@ -37,7 +29,7 @@
   color: #6b7280;
 }
 
-.chapterTitle {
+.destinationTitle {
   font-size: 1.125rem;
   font-weight: 600;
   line-height: 1.4;
@@ -45,7 +37,7 @@
   color: #1f2937;
 }
 
-.chapterDescription {
+.destinationDescription {
   font-size: 0.9375rem;
   line-height: 1.7;
   color: #6b7280;
@@ -53,17 +45,17 @@
 
 /* Tablet and above */
 @media (min-width: 768px) {
-  .chapterNum {
+  .destinationNum {
     font-size: 0.8125rem;
   }
 
-  .chapterTitle {
+  .destinationTitle {
     font-size: 1.25rem;
     line-height: 1.5;
     margin-bottom: 1rem;
   }
 
-  .chapterDescription {
+  .destinationDescription {
     font-size: 1rem;
     line-height: 1.8;
   }
@@ -75,25 +67,17 @@
 
 /* Desktop and above */
 @media (min-width: 1024px) {
-  .chapterTitle {
-    max-height: 100px;
+  .destinationTitle {
     font-size: 1.25rem;
-  }
-  .section {
-    height: 400px;
+    overflow: hidden;
+    text-wrap: nowrap;
+    max-width: 25ch;
+    text-overflow: ellipsis;
   }
 }
 
 @media (min-width: 1440px) {
-  .section {
-    height: 100px;
-  }
-
-  .chapterTitle {
-    height: 100px;
+  .destinationTitle {
     font-size: 1.25rem;
-  }
-  .section {
-    height: 350px;
   }
 }
