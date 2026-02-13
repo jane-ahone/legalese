@@ -189,6 +189,6 @@ export default function SearchResultGrid({ data, searchQuery }: Props) {
       </div>
     </>
   ) : (
-    <NoResults searchQuery="Living Life" />
+    <NoResults searchQuery={searchQuery} />
   );
 }
