@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect } from "react";
+import Link from "next/link";
 import styles from "./error.module.css";
+import { Home } from "lucide-react";
 
 export default function Error({
   error,
@@ -10,13 +11,11 @@ export default function Error({
   error: Error & { digest?: string };
   reset: () => void;
 }) {
-  useEffect(() => {
-    // Log the error to an error reporting service
-    console.error(error);
-  }, [error]);
-
   return (
     <div className={styles.errorContainer}>
+      <Link href="/penal" className={styles.homeRoute}>
+        <Home /> Return Home
+      </Link>
       <div className={styles.errorIcon}>
         <svg
           width="64"
