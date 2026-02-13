@@ -14,22 +14,21 @@ const Page = async ({ params }: { params: Promise<{ book: string }> }) => {
   const { book } = await params;
 
   const selectedBookNum = routeProcessing(book);
-
   const bookData = navigationData[selectedBookNum - 1];
 
   return (
     <section className={styles.section}>
-      <p className={styles.bookTitle}>
+      <p className={styles.title}>
         Book {selectedBookNum}: {bookData.title}
       </p>
-      <p className={styles.bookContent}>{bookData.desc}</p>
+      <p className={styles.content}>{bookData.desc}</p>
 
       <section className={styles.cardSection}>
         {bookData.parts.map((data, index) => (
           <LinkCard
             key={index}
             type={ContentCategories.PARTS}
-            partNumber={index + 1}
+            parentNumber={index + 1}
             title={data.title}
             description={data.description!}
           />

@@ -339,6 +339,7 @@
 }
 
 .resultDescription {
+  white-space: pre-wrap;
   margin: 0 0 16px 0;
   color: var(--app-grey);
   font-size: 13px;

@@ -30,7 +30,6 @@ const SearchModal = ({ isSearchModalOpen, setIsSearchModalOpen }: Props) => {
   const searchModalDialog = useRef<HTMLDialogElement | null>(null);
 
   const [searchQuery, setSearchQuery] = useState("");
-  // const [appliedFilters, setAppliedFilters] = useState({});
   const [appliedFilters] = useState({});
   const [searchError, setSearchError] = useState<string | null>(null);
 
@@ -111,6 +110,7 @@ const SearchModal = ({ isSearchModalOpen, setIsSearchModalOpen }: Props) => {
             name="search-query"
             autoFocus={true}
             value={searchQuery}
+            onFocus={() => router.prefetch("/search")}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search penal code..."
             className={clsx(styles.searchInput, {
@@ -118,13 +118,15 @@ const SearchModal = ({ isSearchModalOpen, setIsSearchModalOpen }: Props) => {
             })}
           />
 
-          <X
-            size={44}
-            className={clsx("md:!hidden cursor-pointer", styles.exitIcon)}
+          <button
+            type="button"
             onClick={closeDialog}
-          />
+            className="md:!hidden cursor-pointer"
+          >
+            <X size={44} className={styles.exitIcon} />
+          </button>
         </header>
-        <button role="submit" className={styles.searchButton}>
+        <button type="submit" className={styles.searchButton}>
           <Search size={16} className={styles.searchIcon} />
           Find
         </button>

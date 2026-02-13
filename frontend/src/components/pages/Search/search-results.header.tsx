@@ -1,18 +1,19 @@
-// Have to do no results page
 "use client";
 import React, { useState } from "react";
 import { Search, SidebarClose, X } from "lucide-react";
-import styles from "./SearchPage.module.css";
+import styles from "./search-results.module.css";
 import Header from "@/components/ui/layout/Header/HeaderLanding";
 import FilterSidebar from "@/components/ui/layout/Sidebar/Filters/filters.sidebar";
 
 export default function SearchResultHeader({
   children,
+  query,
 }: {
   children: React.ReactNode;
+  query: string;
 }) {
   const [isSidebarVisible, setIsSidebarVisible] = useState(true);
-  const [searchQuery, setSearchQuery] = useState("assault");
+  const [searchQuery, setSearchQuery] = useState(query ?? "");
 
   return (
     <div>
@@ -21,6 +22,7 @@ export default function SearchResultHeader({
         options={undefined}
         addCustomSidebar={true}
         isCustomSidebarOpen={isSidebarVisible}
+        hideSearchbar={true}
         setIsCustomSidebarOpen={setIsSidebarVisible}
       />
       <div className={styles.container}>
@@ -36,13 +38,17 @@ export default function SearchResultHeader({
                   className="cursor-pointer"
                   onClick={() => setIsSidebarVisible((prev) => !prev)}
                 />
-                Search Results for &quot;Assault&quot;
               </h1>
-              <p className={styles.headerSubtitle}>Found 36 results</p>
             </div>
 
-            <div className={styles.searchWrapper}>
-              <Search size={18} className={styles.searchIcon} />
+            <form className={styles.searchWrapper}>
+              <button type="submit">
+                <Search
+                  size={18}
+                  className={styles.searchIcon}
+                  aria-label="submit query"
+                />
+              </button>
               <input
                 className={styles.searchInput}
                 type="text"
@@ -58,7 +64,7 @@ export default function SearchResultHeader({
                   <X size={16} />
                 </button>
               )}
-            </div>
+            </form>
           </header>
 
           {children}

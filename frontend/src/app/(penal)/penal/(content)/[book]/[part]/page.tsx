@@ -25,10 +25,10 @@ export default async function Page({
 
   return (
     <section className={styles.section}>
-      <p className={styles.bookTitle}>
+      <p className={styles.title}>
         Part {partId + 1}: {navigationData[bookId].parts[partId].title}
       </p>
-      <p className={styles.bookContent}>
+      <p className={styles.content}>
         {navigationData[bookId].parts[partId].description}
       </p>
 
@@ -37,7 +37,7 @@ export default async function Page({
           <LinkCard
             key={index}
             type={ContentCategories.CHAP}
-            partNumber={index + 1}
+            parentNumber={index + 1}
             title={data.title}
             description={data.description}
           />

@@ -24,23 +24,34 @@ export default function SearchResultCard({ searchResult }: Props) {
       <p className={styles.resultDescription}>{searchResult.description}</p>
 
       <div className={styles.resultDetails}>
-        {searchResult.hasFine && (
-          <div className={styles.detailRow}>
-            <span className={styles.detailLabel}>Fine:</span>
+        <div className={styles.detailRow}>
+          <span className={styles.detailLabel}>Fine:</span>
+          {searchResult.hasFine ? (
             <span className={styles.detailValue}>
               CFAF {searchResult.minFine} - CFAF {searchResult.maxFine}{" "}
             </span>
-          </div>
-        )}
-        {searchResult.hasImprisonment && (
-          <div className={styles.detailRow}>
-            <span className={styles.detailLabel}>Prison:</span>
+          ) : (
+            <span className={styles.detailValue}>None</span>
+          )}
+        </div>
+
+        <div className={styles.detailRow}>
+          <span className={styles.detailLabel}>Imprisonment:</span>
+
+          {searchResult.hasFine ? (
             <span className={styles.detailValue}>
-              {searchResult.minImprisonment} - {searchResult.maxImprisonment}{" "}
-              (days)
+              {searchResult.minImprisonment === -1
+                ? "Life Imprisonment"
+                : searchResult.minImprisonment}{" "}
+              -{" "}
+              {searchResult.maxImprisonment === -1
+                ? "Life Imprisonment"
+                : searchResult.maxImprisonment}{" "}
             </span>
-          </div>
-        )}
+          ) : (
+            <span className={styles.detailValue}>None</span>
+          )}
+        </div>
       </div>
 
       <div className={styles.resultActions}>

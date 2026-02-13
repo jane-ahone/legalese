@@ -1,4 +1,4 @@
-import styles from "./NoResults.module.css";
+import styles from "./not-found.module.css";
 
 interface Props {
   searchQuery: string;

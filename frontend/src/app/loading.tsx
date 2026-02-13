@@ -7,11 +7,6 @@ export default function LoadingPage() {
       aria-label="Loading legal resources"
     >
       <div className="text-center max-w-4xl w-full">
-        {/* Logo */}
-        <h1 className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-light italic tracking-tight text-white mb-6 sm:mb-8">
-          Legalese
-        </h1>
-
         {/* Loading animation */}
         <div
           className="flex items-center justify-center space-x-2 sm:space-x-3 mb-8"

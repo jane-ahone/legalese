@@ -27,12 +27,18 @@ async function fetchResults(
   }
 }
 
+type SearchParams = {
+  q: string;
+  [key: string]: string | string[];
+};
+
 export default async function SearchPage({
   searchParams,
 }: {
-  searchParams: Promise<{ [key: string]: string | string[] }>;
+  searchParams: Promise<SearchParams>;
 }) {
   const paramObjects = await searchParams;
+
   const urlParams = new URLSearchParams();
 
   Object.entries(paramObjects).forEach(([key, value]) => {
@@ -46,9 +52,9 @@ export default async function SearchPage({
   const response = fetchResults(urlParams);
 
   return (
-    <SearchResultHeader>
+    <SearchResultHeader query={paramObjects.q}>
       <Suspense fallback={<SearchResultsSkeleton />}>
-        <SearchResultGrid data={response} />
+        <SearchResultGrid data={response} searchQuery={paramObjects.q} />
       </Suspense>
     </SearchResultHeader>
   );

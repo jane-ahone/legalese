@@ -58,7 +58,7 @@ export default function SidebarLayout({
           />
         </div>
 
-        <div className="md:ml-0">{children}</div>
+        <div className="md:ml-0 w-full">{children}</div>
       </main>
     </div>
   );

@@ -1,9 +1,9 @@
-import React from "react";
+import { Dispatch, Fragment, SetStateAction } from "react";
 
 interface Props {
   totalPages: number;
   currentPage: number;
-  setCurrentPage: React.Dispatch<React.SetStateAction<number>>;
+  setCurrentPage: Dispatch<SetStateAction<number>>;
 }
 
 const PageControls = ({ totalPages, currentPage, setCurrentPage }: Props) => {
@@ -40,7 +40,7 @@ const PageControls = ({ totalPages, currentPage, setCurrentPage }: Props) => {
                 (page >= currentPage - 1 && page <= currentPage + 1),
             )
             .map((page, i, arr) => (
-              <React.Fragment key={page}>
+              <Fragment key={page}>
                 {i > 0 && arr[i - 1] !== page - 1 && (
                   <span className="px-1">…</span>
                 )}
@@ -48,13 +48,13 @@ const PageControls = ({ totalPages, currentPage, setCurrentPage }: Props) => {
                   onClick={() => goToPage(page)}
                   className={`w-8 h-8 rounded-full ${
                     currentPage === page
-                      ? "bg-[#4a2c5e] text-white"
+                      ? "bg-[#0e0613] text-white"
                       : "hover:bg-gray-200"
                   }`}
                 >
                   {page}
                 </button>
-              </React.Fragment>
+              </Fragment>
             ))}
 
           {/* Next and Last */}
@@ -72,23 +72,6 @@ const PageControls = ({ totalPages, currentPage, setCurrentPage }: Props) => {
           >
             »
           </button>
-
-          {/* Page dropdown */}
-          <div className="ml-4 flex items-center text-gray-600">
-            Page
-            <select
-              value={currentPage}
-              onChange={(e) => goToPage(Number(e.target.value))}
-              className="mx-2 border rounded px-2 py-1"
-            >
-              {Array.from({ length: totalPages }, (_, i) => (
-                <option key={i + 1} value={i + 1}>
-                  {i + 1}
-                </option>
-              ))}
-            </select>
-            of {totalPages}
-          </div>
         </div>
       )}
     </div>
