@@ -1,6 +1,0 @@
-node_modules
-./db/connectDb.mjs
-.env
-drizzle
-fastapi_retrieval/*
-text-processing
