@@ -15,6 +15,12 @@ export async function vectorSearch(q) {
     section_num as "sectionNum", 
     title as "sectionTitle", 
     description, 
+    has_fine as "hasFine",
+    min_fine as "minFine",
+    max_fine as "maxFine",
+    has_imprisonment as "hasImprisonment",
+    min_imprisonment as "minImprisonment",
+    max_imprisonment as "maxImprisonment",
     law_references as "lawReferences",
     1 - (embeddings <=> $1::vector) as similarity 
   FROM tbl_p_sections 

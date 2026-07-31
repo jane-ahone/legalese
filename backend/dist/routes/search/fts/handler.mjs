@@ -9,7 +9,6 @@ export function buildSafeSqlFilters(filters) {
         const value = filters[key];
         const dbColumn = filterColumnMapping[key];
         if (value !== undefined && dbColumn) {
-            // Handle Ranges (Min/Max) specifically
             if (key.startsWith("minimum_") || key.startsWith("min_")) {
                 chunks.push(sql.raw(`${dbColumn} >= ${value}`));
             }

@@ -14,7 +14,6 @@ export function buildSafeSqlFilters(filters: Filters): SQL {
     const dbColumn = filterColumnMapping[key];
 
     if (value !== undefined && dbColumn) {
-      // Handle Ranges (Min/Max) specifically
       if (key.startsWith("minimum_") || key.startsWith("min_")) {
         chunks.push(sql.raw(`${dbColumn} >= ${value}`));
       } else if (key.startsWith("maximum_") || key.startsWith("max_")) {
@@ -33,7 +32,6 @@ export function buildSafeSqlFilters(filters: Filters): SQL {
 }
 
 // Expand query and separate words using OR
-
 export const prepareQuery = async (searchTerm: string) => {
   const searchWords = searchTerm.split(" ");
 

@@ -33,6 +33,7 @@ router.post("/", async (req, res) => {
                 'sub_section', s.sub_section,
                 'subsection_title', s.sub_title,
                 'sub_description', s.sub_description
+                'tags', s.tags
             )
             ORDER BY s.section_num
         ) AS sections
