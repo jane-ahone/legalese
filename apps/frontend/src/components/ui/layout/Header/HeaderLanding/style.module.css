@@ -50,6 +50,8 @@
   font-size: 1.25rem;
   font-weight: 800;
   z-index: 1001;
+  position: absolute;
+  left: 50%;
 }
 
 .menuButton {
@@ -177,6 +179,8 @@
   }
 
   .logo {
+    position: relative;
+    left: 0;
     font-size: 1.5rem;
   }
 

@@ -1,0 +1,8 @@
+ openai
+ pandas 
+ dotenv
+ numpy 
+ tiktoken
+ psycopg2
+ pgvector
+ dotenv

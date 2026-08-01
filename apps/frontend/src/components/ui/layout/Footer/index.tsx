@@ -11,8 +11,8 @@ const Footer = () => {
             </a>
           </li>
           <li className={styles.navItem}>
-            <a className={styles.navLink} href="/constitution">
-              Constitution
+            <a className={styles.navLink} href="/criminal">
+              Criminal Procedure Code
             </a>
           </li>
           <li className={styles.navItem}>
