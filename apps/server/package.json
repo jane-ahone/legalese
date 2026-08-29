@@ -7,7 +7,7 @@
   "type": "module",
   "main": "index.mjs",
   "scripts": {
-    "build": "rmdir /s /q dist && tsc",
+    "build": "rm -rf dist && tsc",
     "start": "nodemon dist/index.mjs",
     "dev": "npm run build && npm run start",
     "db:generate": "drizzle-kit generate",
