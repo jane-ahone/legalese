@@ -2,7 +2,7 @@ name: legalese
 services:
   postgres:
     container_name: legalese_postgres
-    image: postgres:18.1-alpine3.23
+    image: legalese_db:local
     build: .
     restart: always
     environment:

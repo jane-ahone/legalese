@@ -5,8 +5,10 @@
   "main": "index.js",
   "scripts": {
     "build": "tsc",
+    "dev":"tsx src/index.ts",
     "generate": "npx drizzle-kit generate",
-    "migrate": "npx drizzle-kit migrate"
+    "migrate": "npx drizzle-kit migrate",
+    "seed": "tsx src/seed.ts data/data.xlsx"
   },
   "keywords": [],
   "author": "",
@@ -15,8 +17,10 @@
   "dependencies": {
     "dotenv": "^17.4.2",
     "drizzle-orm": "1.0.0-rc.4",
+    "openai": "^6.49.0",
     "pg": "^8.22.0",
-    "utils": "workspace:*"
+    "utils": "workspace:*",
+    "xlsx": "^0.18.5"
   },
   "devDependencies": {
     "@types/pg": "^8.20.0",

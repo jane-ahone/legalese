@@ -1,7 +1,7 @@
 {
   "version": "8",
   "dialect": "postgres",
-  "id": "b4b5a4e9-92fa-4dcc-99ea-90d064c6a0c3",
+  "id": "c783f7c8-a52a-40e0-9523-79980b11bde8",
   "prevIds": [
     "00000000-0000-0000-0000-000000000000"
   ],
@@ -109,6 +109,12 @@
     {
       "isRlsEnabled": false,
       "name": "tbl_p_sections",
+      "entityType": "tables",
+      "schema": "public"
+    },
+    {
+      "isRlsEnabled": false,
+      "name": "tbl_p_subsections",
       "entityType": "tables",
       "schema": "public"
     },
@@ -343,7 +349,7 @@
     {
       "type": "varchar(255)",
       "typeSchema": null,
-      "notNull": true,
+      "notNull": false,
       "dimensions": 0,
       "default": null,
       "generated": null,
@@ -401,32 +407,6 @@
       "generated": null,
       "identity": null,
       "name": "chap_id",
-      "entityType": "columns",
-      "schema": "public",
-      "table": "tbl_p_sections"
-    },
-    {
-      "type": "integer",
-      "typeSchema": null,
-      "notNull": true,
-      "dimensions": 0,
-      "default": null,
-      "generated": null,
-      "identity": null,
-      "name": "parent_section_id",
-      "entityType": "columns",
-      "schema": "public",
-      "table": "tbl_p_sections"
-    },
-    {
-      "type": "integer",
-      "typeSchema": null,
-      "notNull": true,
-      "dimensions": 0,
-      "default": null,
-      "generated": null,
-      "identity": null,
-      "name": "level",
       "entityType": "columns",
       "schema": "public",
       "table": "tbl_p_sections"
@@ -627,20 +607,7 @@
       "table": "tbl_p_sections"
     },
     {
-      "type": "tsvector",
-      "typeSchema": null,
-      "notNull": false,
-      "dimensions": 0,
-      "default": null,
-      "generated": null,
-      "identity": null,
-      "name": "search_vector",
-      "entityType": "columns",
-      "schema": "public",
-      "table": "tbl_p_sections"
-    },
-    {
-      "type": "vector(1536)",
+      "type": "halfvec(3072)",
       "typeSchema": null,
       "notNull": false,
       "dimensions": 0,
@@ -651,6 +618,266 @@
       "entityType": "columns",
       "schema": "public",
       "table": "tbl_p_sections"
+    },
+    {
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "subsection_id",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "tbl_p_subsections"
+    },
+    {
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "section_id",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "tbl_p_subsections"
+    },
+    {
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "chap_id",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "tbl_p_subsections"
+    },
+    {
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "section_num",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "tbl_p_subsections"
+    },
+    {
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "sub_section",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "tbl_p_subsections"
+    },
+    {
+      "type": "varchar(150)",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "title",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "tbl_p_subsections"
+    },
+    {
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "description",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "tbl_p_subsections"
+    },
+    {
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 1,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "tags",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "tbl_p_subsections"
+    },
+    {
+      "type": "boolean",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "has_fine",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "tbl_p_subsections"
+    },
+    {
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "max_fine",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "tbl_p_subsections"
+    },
+    {
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "min_fine",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "tbl_p_subsections"
+    },
+    {
+      "type": "boolean",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "has_imprisonment",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "tbl_p_subsections"
+    },
+    {
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "min_imprisonment",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "tbl_p_subsections"
+    },
+    {
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "max_imprisonment",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "tbl_p_subsections"
+    },
+    {
+      "type": "entity_involved",
+      "typeSchema": "public",
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "entity_involved",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "tbl_p_subsections"
+    },
+    {
+      "type": "action_type",
+      "typeSchema": "public",
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "action_type",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "tbl_p_subsections"
+    },
+    {
+      "type": "intent",
+      "typeSchema": "public",
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "intent",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "tbl_p_subsections"
+    },
+    {
+      "type": "offense_category",
+      "typeSchema": "public",
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "offense",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "tbl_p_subsections"
+    },
+    {
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 1,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "law_references",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "tbl_p_subsections"
+    },
+    {
+      "type": "halfvec(3072)",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "embeddings",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "tbl_p_subsections"
     },
     {
       "type": "text",
@@ -677,27 +904,6 @@
       "entityType": "columns",
       "schema": "public",
       "table": "tbl_p_synonyms"
-    },
-    {
-      "nameExplicit": true,
-      "columns": [
-        {
-          "value": "search_vector",
-          "isExpression": false,
-          "asc": true,
-          "nullsFirst": false,
-          "opclass": null
-        }
-      ],
-      "isUnique": false,
-      "where": null,
-      "with": "",
-      "method": "gin",
-      "concurrently": false,
-      "name": "idx_search",
-      "entityType": "indexes",
-      "schema": "public",
-      "table": "tbl_p_sections"
     },
     {
       "nameExplicit": false,
@@ -751,9 +957,9 @@
       "table": "tbl_p_sections"
     },
     {
-      "nameExplicit": true,
+      "nameExplicit": false,
       "columns": [
-        "parent_section_id"
+        "section_id"
       ],
       "schemaTo": "public",
       "tableTo": "tbl_p_sections",
@@ -762,10 +968,27 @@
       ],
       "onUpdate": "NO ACTION",
       "onDelete": "NO ACTION",
-      "name": "self_sectionid_fk",
+      "name": "tbl_p_subsections_section_id_tbl_p_sections_section_id_fkey",
       "entityType": "fks",
       "schema": "public",
-      "table": "tbl_p_sections"
+      "table": "tbl_p_subsections"
+    },
+    {
+      "nameExplicit": false,
+      "columns": [
+        "chap_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "tbl_p_chapters",
+      "columnsTo": [
+        "chap_id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "name": "tbl_p_subsections_chap_id_tbl_p_chapters_chap_id_fkey",
+      "entityType": "fks",
+      "schema": "public",
+      "table": "tbl_p_subsections"
     },
     {
       "columns": [
@@ -809,6 +1032,16 @@
     },
     {
       "columns": [
+        "subsection_id"
+      ],
+      "nameExplicit": false,
+      "name": "tbl_p_subsections_pkey",
+      "schema": "public",
+      "table": "tbl_p_subsections",
+      "entityType": "pks"
+    },
+    {
+      "columns": [
         "base_word"
       ],
       "nameExplicit": false,
@@ -816,6 +1049,19 @@
       "schema": "public",
       "table": "tbl_p_synonyms",
       "entityType": "pks"
+    },
+    {
+      "nameExplicit": true,
+      "columns": [
+        "chap_id",
+        "section_num",
+        "sub_section"
+      ],
+      "nullsNotDistinct": false,
+      "name": "unique_chapter_section_subsection",
+      "entityType": "uniques",
+      "schema": "public",
+      "table": "tbl_p_subsections"
     }
   ],
   "renames": []
