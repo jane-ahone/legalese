@@ -110,7 +110,7 @@ export const subSectionsTable = pgTable(
     chapId: integer("chap_id").references(() => chaptersTable.chapId),
 
     sectionNum: integer("section_num").notNull(),
-    subSection: text("sub_section"),
+    subSection: integer("sub_section"),
     title: varchar("title", { length: 150 }),
     description: text("description"),
     tags: text("tags").array(),

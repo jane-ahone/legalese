@@ -11,7 +11,7 @@ import {
   ENTITY_INVOLVED_VALUES,
   INTENT_VALUES,
   OFFENSE_CATEGORY_VALUES,
-} from "./src/constants.js";
+} from "./constants.js";
 
 export type Book = InferSelectModel<typeof booksTable>;
 export type NewBook = InferInsertModel<typeof booksTable>;

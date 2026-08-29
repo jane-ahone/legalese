@@ -194,7 +194,7 @@ async function seedSections(tx: any, rows: any[]): Promise<Map<string, { section
 
   // 2. Batch generate embeddings
   console.log(`   Generating embeddings via OpenAI (text-embedding-3-large, 3072 dims)...`);
-  // const embeddings = await generateEmbeddingsBatch(textsToEmbed);
+  const embeddings = await generateEmbeddingsBatch(textsToEmbed);
 
   // 3. Prepare records for database insertion
   const records = rows.map((row, idx) => {
@@ -225,7 +225,7 @@ async function seedSections(tx: any, rows: any[]): Promise<Map<string, { section
       intent: row.intent || null,
       offenseCategory: row.offense_category || row.offenseCategory || null,
       lawReferences: parseIntArray(row.law_references ?? row.lawReferences) || [],
-      // embeddings: embeddings[idx],
+      embeddings: embeddings[idx],
     };
   });
 
@@ -268,7 +268,7 @@ async function seedSubSections(
 
   // 2. Batch generate embeddings
   console.log(`   Generating embeddings via OpenAI (text-embedding-3-large, 3072 dims)...`);
-  // const embeddings = await generateEmbeddingsBatch(textsToEmbed);
+  const embeddings = await generateEmbeddingsBatch(textsToEmbed);
 
   // 3. Prepare records for insertion
   const records = validRows.map((row, idx) => {
@@ -296,7 +296,7 @@ async function seedSubSections(
       intent: row.intent || row.sub_intent || null,
       offenseCategory: row.offense || row.offenseCategory || row.sub_offense || null,
       lawReferences: parseIntArray(row.law_references ?? row.lawReferences ?? row.sub_law_references),
-      // embeddings: embeddings[idx],
+      embeddings: embeddings[idx],
     };
   });
 

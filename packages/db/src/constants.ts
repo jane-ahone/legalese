@@ -1,5 +1,3 @@
-//Change db entries to lowercase
-
 export const ENTITY_INVOLVED_VALUES = [
   "person",
   "public_officer",
