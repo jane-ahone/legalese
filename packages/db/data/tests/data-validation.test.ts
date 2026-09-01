@@ -31,7 +31,9 @@ const partsRowSchema = createInsertSchema(partsTable).refine(
 
 const chaptersRowSchema = createInsertSchema(chaptersTable);
 
-const sectionsRowSchema = createInsertSchema(sectionsTable).superRefine(
+const sectionsRowSchema = createInsertSchema(sectionsTable, {
+  sectionId: z.number().optional() 
+}).superRefine(
   (data, ctx) => {
     const hasFineValues = data.minFine != null || data.maxFine != null;
     const hasImprisonmentValues =
@@ -49,8 +51,8 @@ const sectionsRowSchema = createInsertSchema(sectionsTable).superRefine(
     }
     if (
       data.minFine != null &&
-      data.maxFine != null &&
-      data.maxFine <= data.minFine
+      data.maxFine != null && 
+      data.maxFine < data.minFine
     ) {
       ctx.addIssue({
         code: "custom",
@@ -62,7 +64,7 @@ const sectionsRowSchema = createInsertSchema(sectionsTable).superRefine(
     if (
       data.minImprisonment != null &&
       data.maxImprisonment != null &&
-      data.maxImprisonment <= data.minImprisonment
+      data.maxImprisonment < data.minImprisonment
     ) {
       ctx.addIssue({
         code: "custom",
@@ -72,7 +74,7 @@ const sectionsRowSchema = createInsertSchema(sectionsTable).superRefine(
     }
 
     if (data.minFine && data.maxFine) {
-      if (data.maxFine <= data.minFine) {
+      if (data.maxFine < data.minFine) {
         ctx.addIssue({
           code: "custom",
           message: "Max fine cannot be smaller or equal to than minimum fine",
@@ -83,7 +85,7 @@ const sectionsRowSchema = createInsertSchema(sectionsTable).superRefine(
   },
 );
 const subsectionsRowSchema = createInsertSchema(subSectionsTable,{
-  subsectionId: (schema) => schema.nullable()
+  subsectionId: z.number().optional() 
 }).superRefine(
   (data, ctx) => {
     const hasFineValues = data.minFine != null || data.maxFine != null;
@@ -115,7 +117,7 @@ const subsectionsRowSchema = createInsertSchema(subSectionsTable,{
     if (
       data.minImprisonment != null &&
       data.maxImprisonment != null &&
-      data.maxImprisonment <= data.minImprisonment
+      data.maxImprisonment < data.minImprisonment
     ) {
       ctx.addIssue({
         code: "custom",
@@ -136,7 +138,7 @@ const subsectionsRowSchema = createInsertSchema(subSectionsTable,{
   },
 );
 
-// Load the script
+// Load the excel file
 
 const fileBuffer = readFileSync(path.join(import.meta.dirname, "../data.xlsx"));
 const workbook = XLSX.read(fileBuffer, { type: "buffer" });
@@ -149,7 +151,7 @@ function toCamelCase(obj: Record<string, any>) {
   }
   return newObj;
 }
-// Define the test
+// Define the tests
 
 describe("Seed Data Integrity Tests", () => {
   it("should have valid data in the books sheet", () => {

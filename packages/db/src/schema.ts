@@ -9,6 +9,7 @@ import {
   pgEnum,
   unique,
   halfvec,
+  numeric,
 } from "drizzle-orm/pg-core";
 import {
   ENTITY_INVOLVED_VALUES,
@@ -90,8 +91,8 @@ export const sectionsTable = pgTable(
     maxFine: integer("max_fine"),
     minFine: integer("min_fine"),
     hasImprisonment: boolean("has_imprisonment"),
-    minImprisonment: integer("min_imprisonment"),
-    maxImprisonment: integer("max_imprisonment"),
+    minImprisonment: numeric("min_imprisonment"),
+    maxImprisonment: numeric("max_imprisonment"),
     entityInvolved: entityInvolvedEnum("entity_involved"),
     actionType: actionTypeEnum("action_type"),
     intent: intentEnum("intent"),
@@ -119,8 +120,8 @@ export const subSectionsTable = pgTable(
     maxFine: integer("max_fine"),
     minFine: integer("min_fine"),
     hasImprisonment: boolean("has_imprisonment"),
-    minImprisonment: integer("min_imprisonment"),
-    maxImprisonment: integer("max_imprisonment"),
+    minImprisonment: numeric("min_imprisonment"),
+    maxImprisonment: numeric("max_imprisonment"),
 
     entityInvolved: entityInvolvedEnum("entity_involved"),
     actionType: actionTypeEnum("action_type"),

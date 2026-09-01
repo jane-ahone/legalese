@@ -74,6 +74,9 @@ function parseBoolean(val: any): boolean | null {
  */
 function parseInteger(val: any): number | null {
   if (val === null || val === undefined || val === "") return null;
+  if (val === Infinity || val === "Infinity") {
+    return Infinity;
+  }
   const n = parseInt(String(val), 10);
   return isNaN(n) ? null : n;
 }
@@ -161,8 +164,8 @@ async function seedChapters(tx: any, rows: any[]) {
   if (!rows.length) return;
   console.log(`⏳ Seeding ${rows.length} chapters...`);
 
-  const records = rows.map((row,idx) => ({
-    chapId: idx+1,
+  const records = rows.map((row, idx) => ({
+    chapId: idx + 1,
     partId: parseInteger(row.part_id || row.partId)!,
     chapNum: parseInteger(row.chap_num || row.chapNum)!,
     title: String(row.title || "").trim(),
