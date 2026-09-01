@@ -1,7 +1,7 @@
 {
   "version": "8",
   "dialect": "postgres",
-  "id": "c783f7c8-a52a-40e0-9523-79980b11bde8",
+  "id": "24d995bb-a4b5-487a-a102-31b445fad98a",
   "prevIds": [
     "00000000-0000-0000-0000-000000000000"
   ],
@@ -223,7 +223,7 @@
     {
       "type": "integer",
       "typeSchema": null,
-      "notNull": true,
+      "notNull": false,
       "dimensions": 0,
       "default": null,
       "generated": null,
@@ -236,7 +236,7 @@
     {
       "type": "varchar(255)",
       "typeSchema": null,
-      "notNull": true,
+      "notNull": false,
       "dimensions": 0,
       "default": null,
       "generated": null,
@@ -516,7 +516,7 @@
       "table": "tbl_p_sections"
     },
     {
-      "type": "integer",
+      "type": "numeric",
       "typeSchema": null,
       "notNull": false,
       "dimensions": 0,
@@ -529,7 +529,7 @@
       "table": "tbl_p_sections"
     },
     {
-      "type": "integer",
+      "type": "numeric",
       "typeSchema": null,
       "notNull": false,
       "dimensions": 0,
@@ -672,7 +672,7 @@
       "table": "tbl_p_subsections"
     },
     {
-      "type": "text",
+      "type": "integer",
       "typeSchema": null,
       "notNull": false,
       "dimensions": 0,
@@ -776,7 +776,7 @@
       "table": "tbl_p_subsections"
     },
     {
-      "type": "integer",
+      "type": "numeric",
       "typeSchema": null,
       "notNull": false,
       "dimensions": 0,
@@ -789,7 +789,7 @@
       "table": "tbl_p_subsections"
     },
     {
-      "type": "integer",
+      "type": "numeric",
       "typeSchema": null,
       "notNull": false,
       "dimensions": 0,

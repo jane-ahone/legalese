@@ -96,3 +96,7 @@ In the Mbeka Radio README, as its own section after Decisions. Something like: w
 ---
 
 If you want, paste the current Legalese README and I'll rewrite it as a worked example you can pattern the others on.
+
+
+CREATE EXTENSION IF NOT EXISTS vector;
+CREATE EXTENSION IF NOT EXISTS pg_textsearch;
