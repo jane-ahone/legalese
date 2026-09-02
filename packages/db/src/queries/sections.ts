@@ -5,8 +5,9 @@ import {
   chaptersTable,
   partsTable,
   sectionsTable,
+  subSectionsTable,
 } from '../schema.js'
-import { db } from "../index.js";
+import { db } from "../db.js";
 
 // Types
 
@@ -73,9 +74,7 @@ export const getSection = async (
 };
 
 export const getSectionsByChapter = (
-  bookId: number,
-  partNum: number,
-  chapNum: number,
+  chapId: number,
 ) => {
   const chapterQuery = db
     .select({
@@ -89,20 +88,21 @@ export const getSectionsByChapter = (
           'section_num', ${sectionsTable.sectionNum},
           'section_title', ${sectionsTable.title},
           'description', ${sectionsTable.description},
+          'sub_section', ${subSectionsTable.subSection},
+          'subsection_title', ${subSectionsTable.title},
+          'sub_description', ${subSectionsTable.description}
         )
         ORDER BY ${sectionsTable.sectionNum}
       )
     `.as("sections"),
     })
-    .from(partsTable)
-    .innerJoin(chaptersTable, eq(partsTable.partId, chaptersTable.partId))
-    .innerJoin(booksTable, eq(partsTable.bookId, booksTable.bookId))
+    .from(chaptersTable)
     .innerJoin(sectionsTable, eq(chaptersTable.chapId, sectionsTable.chapId))
+    .innerJoin(subSectionsTable, eq(chaptersTable.chapId, subSectionsTable.chapId))
     .where(
       and(
-        eq(booksTable.bookId, bookId),
-        eq(partsTable.partNum, partNum),
-        eq(chaptersTable.chapNum, chapNum),
+        eq(sectionsTable.chapId, chapId),
+        eq(subSectionsTable.chapId, chapId),
       ),
     )
     .groupBy(
@@ -112,12 +112,12 @@ export const getSectionsByChapter = (
       chaptersTable.subTitle,
     )
     .orderBy(chaptersTable.chapNum, chaptersTable.subChapter);
+
+  return chapterQuery
 };
 
-export const getSectionHeadingByChapter = (
-  bookId: number,
-  partNum: number,
-  chapNum: number,
+export const getListofSectionsByChapter = (
+  chapId: number,
 ) => {
   const tocQuery = db
     .select({
@@ -130,20 +130,20 @@ export const getSectionHeadingByChapter = (
         json_build_object(
           'section_num', ${sectionsTable.sectionNum},
           'section_title', ${sectionsTable.title}
+          'sub_section', ${subSectionsTable.subSection},
+          'subsection_title', ${subSectionsTable.title},
         )
         ORDER BY ${sectionsTable.sectionNum}
       )
     `.as("sections"),
     })
-    .from(partsTable)
-    .innerJoin(chaptersTable, eq(partsTable.partId, chaptersTable.partId))
-    .innerJoin(booksTable, eq(partsTable.bookId, booksTable.bookId))
+    .from(chaptersTable)
     .innerJoin(sectionsTable, eq(chaptersTable.chapId, sectionsTable.chapId))
+    .innerJoin(subSectionsTable, eq(chaptersTable.chapId, subSectionsTable.chapId))
     .where(
       and(
-        eq(booksTable.bookId, bookId),
-        eq(partsTable.partNum, partNum),
-        eq(chaptersTable.chapNum, chapNum),
+        eq(sectionsTable.chapId, chapId),
+        eq(subSectionsTable.chapId, chapId),
       ),
     )
     .groupBy(
@@ -153,6 +153,8 @@ export const getSectionHeadingByChapter = (
       chaptersTable.subTitle,
     )
     .orderBy(chaptersTable.chapNum, chaptersTable.subChapter);
+
+  return tocQuery
 };
 
 // FTS

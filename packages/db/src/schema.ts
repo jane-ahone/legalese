@@ -5,7 +5,6 @@ import {
   text,
   boolean,
   customType,
-  index,
   pgEnum,
   unique,
   halfvec,

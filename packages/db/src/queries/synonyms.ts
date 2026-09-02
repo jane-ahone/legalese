@@ -1,6 +1,6 @@
 import { eq } from "drizzle-orm";
-import { db } from "../connection/connectLocalDBDrizzle.mjs";
-import { synonymsTable } from "../../schema.js";
+import { db } from "../db.js";
+import { synonymsTable } from "../schema.js";
 
 export const EXCLUDED_WORDS = new Set([
   // STOP WORDS - Too generic, appear everywhere

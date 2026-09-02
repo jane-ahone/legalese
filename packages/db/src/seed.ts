@@ -2,7 +2,7 @@ import { readFileSync } from "fs";
 import * as XLSX from "xlsx";
 import OpenAI from "openai";
 import { config } from "dotenv";
-import { db } from "./index.js";
+import { db } from "./db.js";
 import {
   booksTable,
   partsTable,

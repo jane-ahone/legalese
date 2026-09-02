@@ -1,7 +1,8 @@
-import { drizzle } from "drizzle-orm/node-postgres";
-import getEnvOrThrow from "../../utils";
-
-
-const DATABASE_URL = getEnvOrThrow("DATABASE_URL");
-
-export const db = drizzle(DATABASE_URL);
+export * from './db.js'
+export * from './schema.js'
+export * from './types.js'
+export * from './constants.js'
+export * from './queries/sections.js'
+export * from './queries/synonyms.js'
+export * from './queries/parts.js'
+export * from './queries/chapters.js'
